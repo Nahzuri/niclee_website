@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 01 // Multi-Species Daisyworld</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   NIC LEE VISUAL STYLE TOKENS (v2.0, Batlow scheme)
+   8 neutrals, 5 type styles, 6 spacings. No monospace on page.
+   ========================================================= */
+:root{
+  --paper:#ffffff; --tint:#f0f0f0; --dark:#2b2b2b;
+  --rule:#d9d9d9; --stroke:#949494;
+  --muted:#767676; --text:#4a4a4a; --ink:#1f1f1f;
+  --sans:"Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"EB Garamond","Adobe Garamond Pro",Garamond,Georgia,serif;
+  --fs-label:11px; --fs-small:13px; --fs-body:17px; --fs-head:22px; --fs-title:38px;
+  --track:.12em;
+  --s1:4px; --s2:8px; --s3:16px; --s4:32px; --s5:64px; --s6:128px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#000000; --tint:#161616; --dark:#1c1c1c;
+    --rule:#2e2e2e; --stroke:#6b6b6b;
+    --muted:#8c8c8c; --text:#c8c8c8; --ink:#f2f2f2;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#000000; --tint:#161616; --dark:#1c1c1c;
+  --rule:#2e2e2e; --stroke:#6b6b6b;
+  --muted:#8c8c8c; --text:#c8c8c8; --ink:#f2f2f2;
+  color-scheme:dark;
+}
+
+/* ---------- five type styles ---------- */
+.t-title{font-family:var(--sans);font-weight:300;font-size:clamp(29px,4vw,var(--fs-title));line-height:1.1;letter-spacing:var(--track);text-transform:uppercase;color:var(--ink);margin:0}
+.t-head{font-family:var(--serif);font-weight:400;font-size:var(--fs-head);line-height:1.3;color:var(--ink);margin:0}
+.t-body{font-family:var(--serif);font-size:var(--fs-body);line-height:1.55;color:var(--text)}
+.t-small{font-family:var(--serif);font-size:var(--fs-small);line-height:1.45;color:var(--muted)}
+.t-label{font-family:var(--sans);font-weight:400;font-size:var(--fs-label);line-height:1.3;letter-spacing:var(--track);text-transform:uppercase;color:var(--ink)}
+.i{font-style:italic}
+.on-rule{border-top:1px solid var(--rule);padding-top:var(--s2)}
+.num{font-variant-numeric:lining-nums tabular-nums}
+
+/* ---------- base layout ---------- */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--serif);font-size:var(--fs-body);line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+a{color:inherit}
+p{margin:0 0 var(--s3)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--s4)}
+@media (max-width:640px){.wrap{padding:0 var(--s3)}}
+.measure{max-width:68ch}
+
+header.fig-top{padding:var(--s5) 0 var(--s4);border-bottom:1px solid var(--rule)}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);flex-wrap:wrap}
+.top-meta{margin-top:var(--s2)}
+.intro{margin-top:var(--s4);margin-bottom:0}
+
+/* ---------- controls (neutral chrome only) ---------- */
+.btn{font-family:var(--sans);font-size:var(--fs-label);letter-spacing:var(--track);text-transform:uppercase;border:1px solid var(--rule);background:none;color:var(--ink);padding:7px 12px;cursor:pointer;border-radius:2px;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+
+.panel-controls{padding:var(--s4) 0 var(--s3);border-bottom:1px solid var(--rule);display:grid;gap:var(--s3)}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4);align-items:flex-end}
+.ctrl{display:flex;flex-direction:column;gap:6px}
+.ctrl .t-label{color:var(--muted)}
+
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--sans);font-size:11px;letter-spacing:.06em;padding:7px 11px;border:none;background:none;color:var(--muted);cursor:pointer;border-right:1px solid var(--rule);white-space:nowrap}
+.seg button:last-child{border-right:none}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.slider-wrap{display:flex;align-items:center;gap:12px;min-width:210px}
+.slider-val{font-family:var(--serif);font-size:var(--fs-small);color:var(--ink);min-width:44px;text-align:right;font-variant-numeric:lining-nums tabular-nums}
+input[type="range"]{-webkit-appearance:none;appearance:none;flex:1;height:1px;background:var(--stroke);outline:none;cursor:pointer;margin:10px 0}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--ink);cursor:pointer}
+input[type="range"]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--ink);cursor:pointer}
+
+.trace-bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.trace-bar .t-label{color:var(--muted);margin-right:4px}
+.pill{font-family:var(--serif);font-size:var(--fs-small);font-style:italic;border:1px solid var(--rule);background:none;color:var(--muted);padding:4px 11px;border-radius:2px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s,color .15s}
+.pill:hover{border-color:var(--stroke);color:var(--ink)}
+.pill i{width:8px;height:8px;border-radius:1px;display:block;opacity:.35}
+.pill[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+.pill[aria-pressed="true"] i{opacity:1}
+
+/* ---------- summary metrics strip ---------- */
+.summary-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3) var(--s4);padding:var(--s4) 0 var(--s3)}
+@media (max-width:860px){.summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.summary-strip{grid-template-columns:1fr}}
+.stat{border-top:1px solid var(--rule);padding-top:var(--s2)}
+.stat .t-label{color:var(--muted);display:block;margin-bottom:4px}
+.stat .val{font-family:var(--serif);font-size:var(--fs-head);line-height:1.2;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.stat .sub{margin-top:3px;font-variant-numeric:lining-nums tabular-nums}
+
+/* ---------- charts (frameless, Tufte / style guide) ---------- */
+.fig-section{padding:var(--s4) 0}
+.fig-head{color:var(--ink);margin-bottom:var(--s2)}
+.chart .ttl{font-style:italic;color:var(--ink);font-size:var(--fs-body);margin:0}
+.chart .cap{margin:3px 0 var(--s3);max-width:78ch}
+.chart .plot{width:100%;position:relative}
+.chart svg{display:block;overflow:visible}
+.chart svg text{font-family:var(--serif);font-size:var(--fs-small);fill:var(--muted);font-variant-numeric:lining-nums tabular-nums}
+.chart svg text.lab{fill:var(--text)}
+.chart svg text.ink{fill:var(--ink)}
+.chart svg text.it{font-style:italic}
+.chart svg .ax{stroke:var(--stroke);stroke-width:1;fill:none}
+.chart svg .grid{stroke:var(--rule);stroke-width:1}
+.chart svg .ev{stroke:var(--rule);stroke-width:1}
+
+.legend-inline{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:0 0 var(--s3);font-size:var(--fs-small);color:var(--text)}
+.legend-inline span{display:inline-flex;align-items:center;gap:7px}
+.legend-inline i.sol{width:16px;height:2px;display:block}
+.legend-inline i.dash{width:16px;height:0;border-top:1.5px dashed var(--muted);display:block}
+.legend-inline i.dot{width:16px;height:0;border-top:1.25px dashed var(--stroke);display:block}
+
+/* ---------- composition panel ---------- */
+.comp-grid{display:grid;grid-template-columns:1fr 240px;gap:var(--s4);align-items:end;margin-top:var(--s3)}
+@media (max-width:780px){.comp-grid{grid-template-columns:1fr}}
+.legend .lt{font-size:var(--fs-small);font-style:italic;color:var(--ink);margin-bottom:6px}
+.legend .lb{height:6px;border-radius:1px;position:relative}
+.legend .lv{display:flex;justify-content:space-between;font-size:var(--fs-small);color:var(--muted);margin-top:4px;font-variant-numeric:lining-nums}
+
+/* ---------- collapsible data table ---------- */
+.data-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--rule)}
+details{flex:1;min-width:260px}
+summary{cursor:pointer;font-family:var(--sans);font-size:var(--fs-label);letter-spacing:var(--track);text-transform:uppercase;color:var(--muted)}
+summary:hover{color:var(--ink)}
+.tablewrap{overflow-x:auto;margin-top:var(--s2)}
+details table{width:100%;border-collapse:collapse;font-size:var(--fs-small);font-variant-numeric:lining-nums tabular-nums}
+details th,details td{text-align:left;padding:5px 10px 5px 0;border-top:1px solid var(--rule);white-space:nowrap}
+details th{font-weight:400;color:var(--muted);font-style:italic}
+details td{color:var(--text)}
+
+/* ---------- methodology / footer ---------- */
+.notes{padding:var(--s4) 0 var(--s5);border-top:1px solid var(--rule)}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s3) var(--s4);margin-top:var(--s3)}
+.notes-grid .t-label{display:block;color:var(--muted);margin-bottom:4px}
+
+/* ---------- tooltip ---------- */
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--paper);border:1px solid var(--rule);box-shadow:0 6px 20px -8px rgba(0,0,0,.22);padding:8px 11px;border-radius:2px;font-size:var(--fs-small);color:var(--text);opacity:0;transition:opacity .1s;font-variant-numeric:lining-nums tabular-nums;max-width:260px}
+.tip.on{opacity:1}
+.tip b{font-weight:400;color:var(--ink);display:block;font-style:italic;margin-bottom:3px}
+.tip .row{display:flex;gap:8px;align-items:center;line-height:1.4}
+.tip .row i{width:10px;height:2px;display:block;flex:0 0 auto}
+.tip .sep{border-top:1px solid var(--rule);margin:4px 0}
+</style>
+</head>
+<body>
+
+<header class="fig-top">
+  <div class="wrap">
+    <div class="top-row">
+      <div>
+        <h1 class="t-title">Paper 01 // Multi-Species Daisyworld</h1>
+        <div class="t-small top-meta">Figure 2 &middot; Well-mixed <em>N</em>-species radiative balance with optional <em>r</em>-selected opportunist &middot; Batlow scheme</div>
+      </div>
+      <button class="btn" id="themeBtn" type="button">Black page</button>
+    </div>
+    <p class="t-body measure intro">A non-spatial extension of Watson &amp; Lovelock (1983) across <em>N</em> native species spanning dark to bright albedos (0.20&ndash;0.80). Use the controls below to compare steady-state regulation across solar luminosity with time-domain trajectories&mdash;and to test whether a fast-colonizing <em>r</em>-selected monoculture can maximize power transiently while collapsing biodiversity and long-term resilience.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- CONTROLS -->
+  <section class="panel-controls" aria-label="Simulation controls">
+    <div class="ctrl-row">
+      <div class="ctrl">
+        <span class="t-label">Mode</span>
+        <div class="seg" id="modeSeg">
+          <button type="button" data-mode="sweep" aria-pressed="true">Luminosity sweep</button>
+          <button type="button" data-mode="ramp" aria-pressed="false">Time &middot; warming ramp</button>
+          <button type="button" data-mode="fixed" aria-pressed="false">Time &middot; fixed L</button>
+        </div>
+      </div>
+
+      <div class="ctrl">
+        <span class="t-label">Community</span>
+        <div class="seg" id="rSeg">
+          <button type="button" data-r="0" aria-pressed="true">Native guild</button>
+          <button type="button" data-r="1" aria-pressed="false">+ r-selected monoculture</button>
+        </div>
+      </div>
+
+      <div class="ctrl">
+        <span class="t-label">Native species (N)</span>
+        <div class="slider-wrap">
+          <input type="range" id="nSlider" min="2" max="20" step="1" value="10" aria-label="Number of native species">
+          <span class="slider-val" id="nVal">10</span>
+        </div>
+      </div>
+
+      <div class="ctrl">
+        <span class="t-label" id="lLabel">Inspect luminosity (L)</span>
+        <div class="slider-wrap">
+          <input type="range" id="lSlider" min="0.55" max="1.75" step="0.01" value="0.80" aria-label="Solar luminosity or time cursor">
+          <span class="slider-val" id="lVal">0.80</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ctrl-row" style="justify-content:space-between;align-items:center">
+      <div class="trace-bar" id="traceBar">
+        <span class="t-label">Traces</span>
+      </div>
+      <div class="ctrl" style="flex-direction:row;align-items:center;gap:10px">
+        <span class="t-label">Diversity metric</span>
+        <div class="seg" id="divSeg">
+          <button type="button" data-div="shannon_h" aria-pressed="true">Shannon H&prime;</button>
+          <button type="button" data-div="n_eff" aria-pressed="false">Effective species</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY METRICS -->
+  <section class="summary-strip" id="summaryStrip" aria-label="Run summary"></section>
+
+  <!-- PRIMARY SYNCHRONIZED SMALL MULTIPLES -->
+  <section class="fig-section chart">
+    <div class="t-small on-rule fig-head">Figure 2a &middot; Synchronized Thermodynamic &amp; Ecological Traces</div>
+    <p class="ttl" id="chartTitle">emergent thermal regulation &amp; energy capture across solar luminosity</p>
+    <p class="t-small cap" id="chartFinding"></p>
+    <div class="legend-inline" id="mainLegend"></div>
+    <div class="plot" id="chMulti"></div>
+  </section>
+
+  <!-- SPECIES ALBEDO COMPOSITION -->
+  <section class="fig-section chart" style="padding-top:var(--s2)">
+    <div class="t-small on-rule fig-head">Figure 2b &middot; Community Albedo Distribution at Inspected State</div>
+    <p class="ttl">species abundance across the albedo spectrum</p>
+    <p class="t-small cap" id="compFinding"></p>
+    <div class="comp-grid">
+      <div class="plot" id="chComp"></div>
+      <div>
+        <div class="legend">
+          <div class="lt">native species albedo</div>
+          <div class="lb" id="batlowBar"></div>
+          <div class="lv"><span>0.20 (dark)</span><span>0.80 (bright)</span></div>
+          <p class="t-small" style="margin-top:10px">Hover or click any point above to inspect the live community breakdown. Bare soil albedo is 0.50; the optional <em>r</em>-selected opportunist sits at 0.28.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="data-bar">
+      <details id="tbData"><summary>View data</summary></details>
+      <button class="btn" id="csvBtn" type="button">Download CSV</button>
+    </div>
+  </section>
+
+  <!-- MODEL NOTES -->
+  <section class="notes">
+    <div class="t-small on-rule fig-head">Model Specification &amp; Alignment Notes</div>
+    <div class="notes-grid">
+      <div>
+        <span class="t-label">Radiative balance</span>
+        <p class="t-small" style="color:var(--text)">Exact Watson &amp; Lovelock (1983) radiative coupling (<em>S</em> = 917 W/m&sup2;, <em>A</em><sub>g</sub> = 0.50, <em>q</em> = 2.06&times;10<sup>9</sup> K<sup>4</sup>, <em>T</em><sub>opt</sub> = 22.5&ordm;C) on a well-mixed domain, integrated via 4th-order Runge-Kutta (<em>dt</em> = 0.2). Setting <em>N</em> = 2 and &eta; = 0 recovers the original model identically.</p>
+      </div>
+      <div>
+        <span class="t-label">Coexistence &amp; perturbation</span>
+        <p class="t-small" style="color:var(--text)">Mild conspecific self-limitation (&eta; = 0.06) permits multi-species coexistence while conserving bare ground <em>x</em> = 1 &minus; &sum;&alpha;<sub>i</sub>. The <em>r</em>-selected opportunist combines rapid growth (1.9&times;), minimal self-thinning, and asymmetric shading with a fixed dark albedo (0.28) and narrower thermal niche.</p>
+      </div>
+      <div>
+        <span class="t-label">Energetic metrics &amp; color</span>
+        <p class="t-small" style="color:var(--text)"><em>F</em><sub>bio</sub> measures solar flux absorbed by living cover; <em>P</em><sub>met</sub> weights absorbed flux by active growth turnover (intermediate-efficiency power, Odum &amp; Pinkerton 1955); <em>F</em><sub>planet</sub> tracks total planetary absorption; &sigma;<sub>heat</sub> tracks horizontal radiative-convective entropy production. Colormap: Crameri, F. (2018), <em>Scientific colour maps</em> (batlow).</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="tip" id="tip"></div>
+
+<script src="../models/daisyworld.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- style-guide color tokens (Batlow + shared categorical tetrad) ---------- */
+  const BATLOW = ["#1e2759","#164761","#266160","#517348","#828233","#bc8f2f","#f09a63","#f8ada9","#f5c7dd"];
+  const CAT = {
+    cobalt: { light: "#225ba7", dark: "#2368af" },
+    rust:   { light: "#8e3e1e", dark: "#974d22" },
+    leaf:   { light: "#7fc069", dark: "#6c923e" },
+    orchid: { light: "#ca74b0", dark: "#c27098" },
+  };
+
+  const root = document.documentElement;
+  const isDark = () => {
+    const t = root.dataset.theme;
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  };
+  const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
+  const catColor = (name) => (isDark() ? CAT[name].dark : CAT[name].light);
+
+  function hexToRgb(h) {
+    return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  }
+  function rgbToHex(c) {
+    return "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+  }
+  function sampleStops(stops, t) {
+    const n = stops.length - 1;
+    const x = Math.min(Math.max(t, 0), 1) * n;
+    const i = Math.min(Math.floor(x), n - 1);
+    const f = x - i;
+    const a = hexToRgb(stops[i]);
+    const b = hexToRgb(stops[i + 1]);
+    return rgbToHex(a.map((v, k) => v + (b[k] - v) * f));
+  }
+  function batlowGradCSS() {
+    return "linear-gradient(90deg, " + BATLOW.map((c, i) => `${c} ${(i / (BATLOW.length - 1) * 100).toFixed(1)}%`).join(", ") + ")";
+  }
+
+  /* ---------- metric registry (all requested metrics selectable) ---------- */
+  const METRICS = [
+    {
+      id: "t_surface_c",
+      pill: "surface temperature (T<sub>s</sub>)",
+      label: "surface temperature (°C)",
+      short: "T<sub>s</sub>",
+      unit: "°C",
+      colorKey: "cobalt",
+      refKey: "t_bare_c",
+      refLabel: "bare ground",
+      domain: [-10, 75],
+      ticks: [0, 22.5, 45, 70],
+      fmt: (v) => v.toFixed(1) + "°C",
+      fmtTick: (v) => (v === 22.5 ? "22.5" : String(v)),
+    },
+    {
+      id: "f_bio",
+      pill: "biologically absorbed flux (F<sub>bio</sub>)",
+      label: "biologically absorbed flux (W/m²)",
+      short: "F<sub>bio</sub>",
+      unit: "W/m²",
+      colorKey: "rust",
+      domain: [0, 400],
+      ticks: [0, 200, 400],
+      fmt: (v) => v.toFixed(0) + " W/m²",
+      fmtTick: (v) => String(v),
+    },
+    {
+      id: "p_met",
+      pill: "metabolic power (P<sub>met</sub>)",
+      label: "productive metabolic power (W/m²)",
+      short: "P<sub>met</sub>",
+      unit: "W/m²",
+      colorKey: "rust",
+      domain: [0, 180],
+      ticks: [0, 90, 180],
+      fmt: (v) => v.toFixed(1) + " W/m²",
+      fmtTick: (v) => String(v),
+    },
+    {
+      id: "f_planet",
+      pill: "planetary absorbed flux (F<sub>planet</sub>)",
+      label: "total planetary absorbed flux (W/m²)",
+      short: "F<sub>planet</sub>",
+      unit: "W/m²",
+      colorKey: "ink",
+      refKey: "f_bare",
+      refLabel: "bare ground",
+      domain: [200, 820],
+      ticks: [250, 500, 750],
+      fmt: (v) => v.toFixed(0) + " W/m²",
+      fmtTick: (v) => String(v),
+    },
+    {
+      id: "sigma_heat_mw",
+      pill: "entropy production (σ<sub>heat</sub>)",
+      label: "radiative entropy production (mW/m²/K)",
+      short: "σ<sub>heat</sub>",
+      unit: "mW/m²/K",
+      colorKey: "ink",
+      domain: [0, 8],
+      ticks: [0, 4, 8],
+      fmt: (v) => v.toFixed(2) + " mW/m²/K",
+      fmtTick: (v) => String(v),
+    },
+    {
+      id: "total_abundance",
+      pill: "total abundance",
+      label: "total living cover (fraction)",
+      short: "cover",
+      unit: "",
+      colorKey: "leaf",
+      domain: [0, 1.0],
+      ticks: [0, 0.5, 1],
+      fmt: (v) => (v * 100).toFixed(0) + "%",
+      fmtTick: (v) => String(v),
+    },
+    {
+      id: "biodiversity",
+      pill: "biodiversity (H′ / N<sub>eff</sub>)",
+      label: "biodiversity",
+      short: "H′",
+      unit: "",
+      colorKey: "orchid",
+      domain: null,
+      ticks: null,
+      fmt: (v) => v.toFixed(2),
+      fmtTick: (v) => String(v),
+    },
+  ];
+
+  /* ---------- state ---------- */
+  const state = {
+    mode: "sweep",          // "sweep" | "ramp" | "fixed"
+    nSpecies: 10,
+    includeR: false,
+    fixedL: 0.85,
+    inspectVal: 0.80,       // L in sweep, time in ramp/fixed
+    divMetric: "shannon_h", // "shannon_h" | "n_eff"
+    enabledTraces: new Set(["t_surface_c", "f_bio", "total_abundance", "biodiversity"]),
+    hoverIdx: null,
+  };
+
+  let simActive = null;
+  let simBaseline = null;
+
+  /* ---------- theme ---------- */
+  const themeBtn = document.getElementById("themeBtn");
+  function syncThemeBtn() {
+    themeBtn.textContent = isDark() ? "White page" : "Black page";
+  }
+  themeBtn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    syncThemeBtn();
+    renderTracePills();
+    renderAllCharts();
+  });
+  syncThemeBtn();
+
+  /* ---------- tooltip ---------- */
+  const tip = document.getElementById("tip");
+  function showTip(html, x, y) {
+    tip.innerHTML = html;
+    tip.classList.add("on");
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let L = x + 14, T = y + 14;
+    if (L + w > window.innerWidth - 10) L = x - w - 14;
+    if (T + h > window.innerHeight - 10) T = y - h - 14;
+    tip.style.left = L + "px";
+    tip.style.top = T + "px";
+  }
+  function hideTip() { tip.classList.remove("on"); }
+
+  /* ---------- simulation runner ---------- */
+  function runSimulations() {
+    const M = window.DaisyworldModel;
+    const baseOverrides = { n_species: state.nSpecies, include_r_selected: false };
+    const actOverrides  = { n_species: state.nSpecies, include_r_selected: state.includeR };
+
+    if (state.mode === "sweep") {
+      const opts = { l_min: 0.55, l_max: 1.75, steps: 121, settle_time: 120.0, dt: 0.2, continuation: true };
+      simBaseline = M.runLuminositySweep(baseOverrides, opts);
+      simActive   = state.includeR ? M.runLuminositySweep(actOverrides, opts) : simBaseline;
+    } else if (state.mode === "ramp") {
+      const opts = { l_start: 0.82, l_end: 1.45, t_max: 240.0, dt: 0.2, sample_every: 5, r_introduce_t: 40.0, l_ramp_start: 95.0, allow_extirpation: true };
+      simBaseline = M.runTimeEvolution(baseOverrides, opts);
+      simActive   = state.includeR ? M.runTimeEvolution(actOverrides, opts) : simBaseline;
+    } else {
+      const opts = { l_start: state.fixedL, l_end: null, t_max: 180.0, dt: 0.2, sample_every: 5, r_introduce_t: 40.0, l_ramp_start: 999.0, allow_extirpation: true };
+      simBaseline = M.runTimeEvolution(baseOverrides, opts);
+      simActive   = state.includeR ? M.runTimeEvolution(actOverrides, opts) : simBaseline;
+    }
+  }
+
+  function xKey() { return state.mode === "sweep" ? "luminosity" : "time"; }
+  function xLabel() { return state.mode === "sweep" ? "solar luminosity (L)" : "time (model steps)"; }
+
+  function activeInspectIdx() {
+    const rows = simActive.rows;
+    if (state.hoverIdx !== null && state.hoverIdx >= 0 && state.hoverIdx < rows.length) {
+      return state.hoverIdx;
+    }
+    const key = xKey();
+    const target = state.mode === "fixed" ? rows[rows.length - 1].time : state.inspectVal;
+    let best = 0, bestD = Infinity;
+    for (let i = 0; i < rows.length; i++) {
+      const d = Math.abs(rows[i][key] - target);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  }
+
+  /* ---------- control wiring ---------- */
+  const nSlider = document.getElementById("nSlider");
+  const nVal = document.getElementById("nVal");
+  const lSlider = document.getElementById("lSlider");
+  const lVal = document.getElementById("lVal");
+  const lLabel = document.getElementById("lLabel");
+
+  function syncSliderForMode() {
+    if (state.mode === "sweep") {
+      lLabel.textContent = "Inspect luminosity (L)";
+      lSlider.min = "0.55"; lSlider.max = "1.75"; lSlider.step = "0.01";
+      state.inspectVal = Math.min(1.75, Math.max(0.55, state.inspectVal > 2 ? 0.80 : state.inspectVal));
+      lSlider.value = state.inspectVal.toFixed(2);
+      lVal.textContent = state.inspectVal.toFixed(2);
+    } else if (state.mode === "ramp") {
+      lLabel.textContent = "Inspect time (t)";
+      lSlider.min = "0"; lSlider.max = "240"; lSlider.step = "1";
+      state.inspectVal = state.inspectVal <= 2 ? 85 : Math.min(240, Math.max(0, state.inspectVal));
+      lSlider.value = String(Math.round(state.inspectVal));
+      lVal.textContent = "t = " + Math.round(state.inspectVal);
+    } else {
+      lLabel.textContent = "Fixed luminosity (L)";
+      lSlider.min = "0.72"; lSlider.max = "1.45"; lSlider.step = "0.01";
+      lSlider.value = state.fixedL.toFixed(2);
+      lVal.textContent = state.fixedL.toFixed(2);
+    }
+  }
+
+  document.getElementById("modeSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    state.mode = b.dataset.mode;
+    state.hoverIdx = null;
+    document.querySelectorAll("#modeSeg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    syncSliderForMode();
+    runSimulations();
+    renderAll();
+  });
+
+  document.getElementById("rSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    state.includeR = b.dataset.r === "1";
+    document.querySelectorAll("#rSeg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    runSimulations();
+    renderAll();
+  });
+
+  document.getElementById("divSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    state.divMetric = b.dataset.div;
+    document.querySelectorAll("#divSeg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderSummary();
+    renderAllCharts();
+  });
+
+  nSlider.addEventListener("input", () => {
+    state.nSpecies = Number(nSlider.value);
+    nVal.textContent = String(state.nSpecies);
+    runSimulations();
+    renderAll();
+  });
+
+  lSlider.addEventListener("input", () => {
+    const v = Number(lSlider.value);
+    state.hoverIdx = null;
+    if (state.mode === "fixed") {
+      state.fixedL = v;
+      lVal.textContent = v.toFixed(2);
+      runSimulations();
+      renderAll();
+    } else if (state.mode === "sweep") {
+      state.inspectVal = v;
+      lVal.textContent = v.toFixed(2);
+      updateCursorAndComp();
+    } else {
+      state.inspectVal = v;
+      lVal.textContent = "t = " + Math.round(v);
+      updateCursorAndComp();
+    }
+  });
+
+  function metricColor(m) {
+    return m.colorKey === "ink" ? css("--ink") : catColor(m.colorKey);
+  }
+
+  function renderTracePills() {
+    const bar = document.getElementById("traceBar");
+    bar.innerHTML = `<span class="t-label">Traces</span>` + METRICS.map((m) => {
+      const on = state.enabledTraces.has(m.id);
+      const col = metricColor(m);
+      return `<button class="pill" type="button" data-mid="${m.id}" aria-pressed="${on}"><i style="background:${col}"></i>${m.pill}</button>`;
+    }).join("");
+  }
+
+  document.getElementById("traceBar").addEventListener("click", (e) => {
+    const b = e.target.closest(".pill");
+    if (!b) return;
+    const id = b.dataset.mid;
+    if (state.enabledTraces.has(id)) {
+      if (state.enabledTraces.size > 1) state.enabledTraces.delete(id);
+    } else {
+      state.enabledTraces.add(id);
+    }
+    renderTracePills();
+    renderAllCharts();
+  });
+
+  /* ---------- dynamic narrative finding & summary ---------- */
+  function mean(arr, fn) {
+    if (!arr.length) return 0;
+    let s = 0;
+    for (let i = 0; i < arr.length; i++) s += fn(arr[i]);
+    return s / arr.length;
+  }
+
+  function renderSummary() {
+    const act = simActive.rows;
+    const bas = simBaseline.rows;
+    const viableAct = state.mode === "sweep" ? act.filter((r) => r.total_abundance > 0.05) : act;
+    const viableBas = state.mode === "sweep" ? bas.filter((r) => r.total_abundance > 0.05) : bas;
+
+    const meanFbA = mean(viableAct, (r) => r.f_bio);
+    const meanFbB = mean(viableBas, (r) => r.f_bio);
+    const peakFbA = Math.max(...act.map((r) => r.f_bio));
+    const peakPmA = Math.max(...act.map((r) => r.p_met));
+    const meanPmA = mean(viableAct, (r) => r.p_met);
+    const meanPmB = mean(viableBas, (r) => r.p_met);
+    const meanTsA = mean(viableAct, (r) => r.t_surface_c);
+    const meanTsB = mean(viableBas, (r) => r.t_surface_c);
+    const maxTsA  = Math.max(...viableAct.map((r) => r.t_surface_c));
+    const meanHA  = mean(viableAct, (r) => r.shannon_h);
+    const meanHB  = mean(viableBas, (r) => r.shannon_h);
+    const meanNeA = mean(viableAct, (r) => r.n_eff);
+    const endAct  = act[act.length - 1];
+    const endBas  = bas[bas.length - 1];
+
+    const diffStr = (a, b, unit, dec = 1) => {
+      const d = a - b;
+      const sign = d >= 0 ? "+" : "−";
+      return `${sign}${Math.abs(d).toFixed(dec)}${unit} vs. native`;
+    };
+
+    const strip = document.getElementById("summaryStrip");
+    strip.innerHTML = `
+      <div class="stat">
+        <span class="t-label">Mean absorbed flux</span>
+        <div class="val">${meanFbA.toFixed(1)} W/m²</div>
+        <div class="t-small sub">${state.includeR ? diffStr(meanFbA, meanFbB, " W/m²") : `peak ${peakFbA.toFixed(0)} W/m² across habitable window`}</div>
+      </div>
+      <div class="stat">
+        <span class="t-label">Metabolic power</span>
+        <div class="val">${meanPmA.toFixed(1)} W/m²</div>
+        <div class="t-small sub">peak ${peakPmA.toFixed(1)} W/m²${state.includeR ? " · " + diffStr(meanPmA, meanPmB, " W/m²") : ""}</div>
+      </div>
+      <div class="stat">
+        <span class="t-label">Mean surface temperature</span>
+        <div class="val">${meanTsA.toFixed(1)}°C</div>
+        <div class="t-small sub">${state.includeR ? diffStr(meanTsA, meanTsB, "°C") + ` (max ${maxTsA.toFixed(1)}°C)` : `regulated near 22.5°C optimum`}</div>
+      </div>
+      <div class="stat">
+        <span class="t-label">Mean biodiversity</span>
+        <div class="val">${state.divMetric === "shannon_h" ? `H′ ${meanHA.toFixed(2)}` : `${meanNeA.toFixed(1)} eff. spp.`}</div>
+        <div class="t-small sub">${state.includeR ? diffStr(meanHA, meanHB, " nats", 2) + ` (${meanNeA.toFixed(1)} eff. spp.)` : `${meanNeA.toFixed(1)} of ${state.nSpecies} species active`}</div>
+      </div>
+    `;
+
+    // Live title & finding sentence (data-bound, non-teleological)
+    const ttl = document.getElementById("chartTitle");
+    const cap = document.getElementById("chartFinding");
+    if (state.mode === "sweep") {
+      ttl.textContent = "emergent regulation & energy capture across solar luminosity";
+      if (!state.includeR) {
+        const lLo = viableAct.length ? viableAct[0].luminosity.toFixed(2) : "—";
+        const lHi = viableAct.length ? viableAct[viableAct.length - 1].luminosity.toFixed(2) : "—";
+        cap.innerHTML = `Across <em>L</em> = ${lLo}&ndash;${lHi}, ${state.nSpecies} native species regulate surface temperature near ${meanTsA.toFixed(1)}&ordm;C while sustaining mean biologically absorbed flux of ${meanFbA.toFixed(0)} W/m&sup2; and ${meanNeA.toFixed(1)} effective species.`;
+      } else {
+        const peakRow = act.reduce((a, b) => (b.p_met > a.p_met ? b : a), act[0]);
+        const baseAtPeak = bas.find((r) => Math.abs(r.luminosity - peakRow.luminosity) < 1e-4) || peakRow;
+        const pctP = baseAtPeak.p_met > 0 ? ((peakRow.p_met - baseAtPeak.p_met) / baseAtPeak.p_met * 100).toFixed(0) : "0";
+        const hotRow = viableAct.reduce((a, b) => (b.t_surface_c > a.t_surface_c ? b : a), viableAct[0]);
+        const baseAtHot = bas.find((r) => Math.abs(r.luminosity - hotRow.luminosity) < 1e-4) || hotRow;
+        cap.innerHTML = `At <em>L</em> = ${peakRow.luminosity.toFixed(2)}, the <em>r</em>-selected opportunist spikes metabolic power by +${pctP}% (${peakRow.p_met.toFixed(0)} vs. ${baseAtPeak.p_met.toFixed(0)} W/m&sup2;) while collapsing Shannon <em>H</em>&prime; to ${peakRow.shannon_h.toFixed(2)}, before overheating surface temperature to ${hotRow.t_surface_c.toFixed(1)}&ordm;C (+${(hotRow.t_surface_c - baseAtHot.t_surface_c).toFixed(1)}&ordm;C above native) and depressing cover across mid-luminosity.`;
+      }
+    } else if (state.mode === "ramp") {
+      ttl.textContent = "transient power surge vs. long-term resilience under solar warming (L = 0.82 → 1.45)";
+      if (!state.includeR) {
+        cap.innerHTML = `Under gradual solar warming from <em>t</em> = 95, the ${state.nSpecies}-species native guild shifts from dark to bright albedos, maintaining ${endAct.total_abundance > 0.05 ? (endAct.total_abundance * 100).toFixed(0) + "% cover and " + endAct.t_surface_c.toFixed(1) + "&ordm;C" : "regulation until late threshold"} (mean <em>F</em><sub>bio</sub> = ${meanFbA.toFixed(0)} W/m&sup2;).`;
+      } else {
+        const postInv = act.filter((r) => r.time >= 40 && r.time <= 100);
+        const peakInv = postInv.reduce((a, b) => (b.p_met > a.p_met ? b : a), postInv[0]);
+        const baseAtPeak = bas.find((r) => Math.abs(r.time - peakInv.time) < 1e-4) || peakInv;
+        const pctP = baseAtPeak.p_met > 0 ? ((peakInv.p_met - baseAtPeak.p_met) / baseAtPeak.p_met * 100).toFixed(0) : "0";
+        const collapseRow = act.find((r) => r.time > 100 && r.total_abundance < 0.05);
+        const collapseTxt = collapseRow
+          ? `collapsing to bare ground by <em>t</em> = ${collapseRow.time.toFixed(0)} (<em>L</em> = ${collapseRow.luminosity.toFixed(2)})`
+          : `ending at ${endAct.t_surface_c.toFixed(1)}&ordm;C (${(endAct.total_abundance * 100).toFixed(0)}% cover)`;
+        cap.innerHTML = `Introduced at <em>t</em> = 40, the <em>r</em>-selected monoculture spikes metabolic power by +${pctP}% at <em>t</em> = ${peakInv.time.toFixed(0)} while driving Shannon <em>H</em>&prime; to 0.00 and extirpating heat-buffering bright species&mdash;${collapseTxt} while the native baseline persists (${endBas.t_surface_c.toFixed(1)}&ordm;C, mean <em>F</em><sub>bio</sub> ${meanFbB.toFixed(0)} vs. ${meanFbA.toFixed(0)} W/m&sup2;).`;
+      }
+    } else {
+      ttl.textContent = `community trajectory at fixed solar luminosity (L = ${state.fixedL.toFixed(2)})`;
+      if (!state.includeR) {
+        cap.innerHTML = `At constant <em>L</em> = ${state.fixedL.toFixed(2)}, the ${state.nSpecies}-species native community converges to ${endAct.t_surface_c.toFixed(1)}&ordm;C (vs. ${endAct.t_bare_c.toFixed(1)}&ordm;C bare ground), ${(endAct.total_abundance * 100).toFixed(0)}% living cover, and <em>H</em>&prime; = ${endAct.shannon_h.toFixed(2)}.`;
+      } else {
+        cap.innerHTML = `At <em>L</em> = ${state.fixedL.toFixed(2)}, introducing the <em>r</em>-selected opportunist at <em>t</em> = 40 shifts equilibrium to ${(endAct.r_abundance * 100).toFixed(0)}% opportunist cover, ${endAct.t_surface_c.toFixed(1)}&ordm;C (${diffStr(endAct.t_surface_c, endBas.t_surface_c, "&ordm;C")}), <em>F</em><sub>bio</sub> = ${endAct.f_bio.toFixed(0)} W/m&sup2;, and <em>H</em>&prime; = ${endAct.shannon_h.toFixed(2)} (vs. ${endBas.shannon_h.toFixed(2)} native).`;
+      }
+    }
+
+    // Inline legend
+    const leg = document.getElementById("mainLegend");
+    let legHtml = `<span><i class="sol" style="background:${catColor("cobalt")}"></i>active simulation (${state.includeR ? "native + r-selected" : "native guild"})</span>`;
+    if (state.includeR) {
+      legHtml += `<span><i class="dash"></i>native counterfactual (dashed)</span>`;
+    }
+    legHtml += `<span><i class="dot"></i>bare-ground radiative equilibrium</span>`;
+    leg.innerHTML = legHtml;
+  }
+
+  /* ---------- synchronized small-multiples chart ---------- */
+  let multiGeom = null;
+
+  function renderMultiChart() {
+    const el = document.getElementById("chMulti");
+    el.innerHTML = "";
+    const W = el.clientWidth;
+    if (!W) return;
+
+    const act = simActive.rows;
+    const bas = simBaseline.rows;
+    const xk = xKey();
+    const xMin = act[0][xk];
+    const xMax = act[act.length - 1][xk];
+
+    const panels = METRICS.filter((m) => state.enabledTraces.has(m.id)).map((m) => {
+      if (m.id !== "biodiversity") return m;
+      if (state.divMetric === "shannon_h") {
+        const yMax = Math.max(2.0, Math.ceil(Math.log(Math.max(2, state.nSpecies)) * 2) / 2);
+        return Object.assign({}, m, {
+          key: "shannon_h",
+          label: "biodiversity · Shannon H′ (nats)",
+          domain: [0, yMax],
+          ticks: [0, Number((yMax / 2).toFixed(1)), yMax],
+          fmt: (v) => v.toFixed(2),
+          fmtTick: (v) => String(v),
+        });
+      }
+      const yMax = Math.max(4, Math.ceil(state.nSpecies / 2) * 2);
+      return Object.assign({}, m, {
+        key: "n_eff",
+        label: "biodiversity · effective species (N_eff)",
+        domain: [0, yMax],
+        ticks: [0, Math.round(yMax / 2), yMax],
+        fmt: (v) => v.toFixed(1),
+        fmtTick: (v) => String(v),
+      });
+    });
+
+    const narrow = W < 560;
+    const ml = 46;
+    const mr = narrow ? 58 : 150;
+    const hasEvents = state.mode === "ramp" || (state.mode === "fixed" && state.includeR);
+    const mt = hasEvents ? 36 : 20;
+    const ph = 86;
+    const gap = 36;
+    const nP = panels.length;
+    const plotBottom = mt + nP * ph + (nP - 1) * gap;
+    const yb = plotBottom + 14;
+    const H = yb + 44;
+
+    const xScale = (val) => ml + ((W - ml - mr) * (val - xMin)) / Math.max(1e-9, xMax - xMin);
+    const surf = css("--paper");
+    const strokeCol = css("--stroke");
+    const mutedCol = css("--muted");
+
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Synchronized multi-species Daisyworld traces">`;
+
+    // Vertical event annotations in Time modes (placed in dedicated top band above panels)
+    if (hasEvents) {
+      const events = state.includeR ? [[40, "r-selected introduced"]] : [];
+      if (state.mode === "ramp") events.push([95, "solar ramp begins"]);
+      events.forEach(([evT, evLab]) => {
+        const ex = xScale(evT);
+        s += `<line class="ev" x1="${ex.toFixed(1)}" x2="${ex.toFixed(1)}" y1="16" y2="${plotBottom}" stroke-dasharray="3 3"/>`;
+        s += `<text class="it" x="${(ex + 5).toFixed(1)}" y="11" text-anchor="start">${evLab}</text>`;
+      });
+    }
+
+    panels.forEach((p, idx) => {
+      const key = p.key || p.id;
+      const y0 = mt + idx * (ph + gap);
+      const [dMin, dMax] = p.domain;
+      const yScale = (v) => {
+        const clamped = Math.min(dMax, Math.max(dMin, v));
+        return y0 + ph - ((clamped - dMin) / (dMax - dMin)) * ph;
+      };
+      const col = metricColor(p);
+
+      // Quiet baseline and optional optimum reference line
+      s += `<line class="grid" x1="${ml}" x2="${W - mr}" y1="${y0 + ph}" y2="${y0 + ph}"/>`;
+      if (p.id === "t_surface_c") {
+        const yOpt = yScale(22.5);
+        s += `<line class="grid" x1="${ml}" x2="${W - mr}" y1="${yOpt.toFixed(1)}" y2="${yOpt.toFixed(1)}"/>`;
+      }
+
+      // Y-axis line and ticks
+      s += `<line class="ax" x1="${ml}" x2="${ml}" y1="${y0}" y2="${y0 + ph}"/>`;
+      p.ticks.forEach((tv) => {
+        const ty = yScale(tv);
+        s += `<line class="ax" x1="${ml - 3}" x2="${ml}" y1="${ty.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+        s += `<text x="${ml - 7}" y="${(ty + 4).toFixed(1)}" text-anchor="end">${p.fmtTick(tv)}</text>`;
+      });
+
+      // Panel title / y-axis name (lowercase italic, top-left above panel)
+      s += `<text class="it lab" x="${ml + 6}" y="${y0 - 4}">${p.label}</text>`;
+
+      // Bare-ground reference curve (dotted/dashed stroke)
+      if (p.refKey) {
+        const dRef = act.map((r, i) => `${i ? "L" : "M"}${xScale(r[xk]).toFixed(1)} ${yScale(r[p.refKey]).toFixed(1)}`).join("");
+        s += `<path d="${dRef}" fill="none" stroke="${strokeCol}" stroke-width="1.2" stroke-dasharray="2 3"/>`;
+      }
+
+      // Native counterfactual baseline when r-selected is active (dashed muted)
+      if (state.includeR) {
+        const dBase = bas.map((r, i) => `${i ? "L" : "M"}${xScale(r[xk]).toFixed(1)} ${yScale(r[key]).toFixed(1)}`).join("");
+        s += `<path d="${dBase}" fill="none" stroke="${mutedCol}" stroke-width="1.5" stroke-dasharray="5 3" stroke-linecap="round"/>`;
+      }
+
+      // Active curve (2px solid round cap + end dot)
+      const dAct = act.map((r, i) => `${i ? "L" : "M"}${xScale(r[xk]).toFixed(1)} ${yScale(r[key]).toFixed(1)}`).join("");
+      s += `<path d="${dAct}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+      const lastRow = act[act.length - 1];
+      const lx = xScale(lastRow[xk]);
+      const ly = yScale(lastRow[key]);
+      s += `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4" fill="${col}" stroke="${surf}" stroke-width="2"/>`;
+
+      // Live inspected-state direct labels in right margin (always in --text / --muted, never series color)
+      const midY = y0 + ph * 0.44;
+      s += `<text class="lab cur-val" data-pidx="${idx}" x="${(W - mr + 12).toFixed(1)}" y="${midY.toFixed(1)}"></text>`;
+      s += `<text class="cur-sub" data-pidx="${idx}" x="${(W - mr + 12).toFixed(1)}" y="${(midY + 16).toFixed(1)}"></text>`;
+
+      // Active cursor dot placeholder
+      s += `<circle class="cur-dot" data-pidx="${idx}" cx="0" cy="0" r="4" fill="${col}" stroke="${surf}" stroke-width="2" opacity="0"/>`;
+    });
+
+    // Shared X-axis
+    s += `<line class="ax" x1="${ml}" x2="${W - mr}" y1="${yb}" y2="${yb}"/>`;
+    const xTicks = state.mode === "sweep"
+      ? [0.6, 0.8, 1.0, 1.2, 1.4, 1.6]
+      : (state.mode === "ramp" ? [0, 40, 95, 140, 190, 240] : [0, 40, 90, 135, 180]);
+    xTicks.forEach((xv) => {
+      const tx = xScale(xv);
+      s += `<line class="ax" x1="${tx.toFixed(1)}" x2="${tx.toFixed(1)}" y1="${yb}" y2="${yb + 4}"/>`;
+      s += `<text x="${tx.toFixed(1)}" y="${yb + 18}" text-anchor="middle">${state.mode === "sweep" ? xv.toFixed(1) : xv}</text>`;
+    });
+    s += `<text class="it" x="${W - mr}" y="${yb + 36}" text-anchor="end">${xLabel()}</text>`;
+
+    // Right-margin inspected-cursor header
+    if (!narrow) {
+      s += `<text id="curHdr" class="it" x="${(W - mr + 12).toFixed(1)}" y="${(mt - 4).toFixed(1)}"></text>`;
+    }
+
+    // Synchronized crosshair & hit overlay
+    s += `<line id="xh" x1="0" x2="0" y1="${mt}" y2="${yb}" stroke="${strokeCol}" stroke-width="1"/>`;
+    s += `<rect id="hitMulti" x="${ml}" y="${mt}" width="${W - ml - mr}" height="${yb - mt}" fill="transparent" style="cursor:crosshair"/>`;
+    s += `</svg>`;
+
+    el.innerHTML = s;
+    multiGeom = { el, W, ml, mr, mt, ph, gap, panels, xScale, xMin, xMax };
+
+    const hit = el.querySelector("#hitMulti");
+    const sv = el.querySelector("svg");
+
+    function idxFromMouse(e) {
+      const r = sv.getBoundingClientRect();
+      const mx = e.clientX - r.left;
+      const frac = Math.min(1, Math.max(0, (mx - ml) / (W - ml - mr)));
+      const target = xMin + frac * (xMax - xMin);
+      let best = 0, bestD = Infinity;
+      for (let i = 0; i < act.length; i++) {
+        const d = Math.abs(act[i][xk] - target);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      return best;
+    }
+
+    hit.addEventListener("mousemove", (e) => {
+      const i = idxFromMouse(e);
+      state.hoverIdx = i;
+      updateCursorAndComp();
+
+      const rowA = act[i];
+      const rowB = bas[i];
+      const hdr = state.mode === "sweep"
+        ? `L = ${rowA.luminosity.toFixed(2)}`
+        : `t = ${rowA.time.toFixed(0)} · L = ${rowA.luminosity.toFixed(2)}`;
+      let html = `<b>${hdr}</b>`;
+      panels.forEach((p) => {
+        const key = p.key || p.id;
+        const col = metricColor(p);
+        html += `<div class="row"><i style="background:${col}"></i>${p.short}: ${p.fmt(rowA[key])}`;
+        if (state.includeR) html += ` <span style="color:var(--muted)">(${p.fmt(rowB[key])})</span>`;
+        html += `</div>`;
+      });
+      if (state.includeR) {
+        html += `<div class="sep"></div><div class="row"><i style="background:${catColor("rust")}"></i>r-selected cover: ${(rowA.r_abundance * 100).toFixed(0)}%</div>`;
+      }
+      showTip(html, e.clientX, e.clientY);
+    });
+
+    hit.addEventListener("click", (e) => {
+      const i = idxFromMouse(e);
+      if (state.mode !== "fixed") {
+        state.inspectVal = act[i][xk];
+        lSlider.value = state.mode === "sweep" ? state.inspectVal.toFixed(2) : String(Math.round(state.inspectVal));
+        lVal.textContent = state.mode === "sweep" ? state.inspectVal.toFixed(2) : "t = " + Math.round(state.inspectVal);
+      }
+      state.hoverIdx = i;
+      updateCursorAndComp();
+    });
+
+    hit.addEventListener("mouseleave", () => {
+      state.hoverIdx = null;
+      hideTip();
+      updateCursorAndComp();
+    });
+
+    updateCursorAndComp();
+  }
+
+  function updateCursorAndComp() {
+    if (!multiGeom) return;
+    const idx = activeInspectIdx();
+    const rowA = simActive.rows[idx];
+    const rowB = simBaseline.rows[idx];
+    const xk = xKey();
+    const cx = multiGeom.xScale(rowA[xk]);
+    const narrow = multiGeom.W < 560;
+
+    const xh = multiGeom.el.querySelector("#xh");
+    if (xh) {
+      xh.setAttribute("x1", cx.toFixed(1));
+      xh.setAttribute("x2", cx.toFixed(1));
+    }
+    const hdr = multiGeom.el.querySelector("#curHdr");
+    if (hdr) {
+      hdr.textContent = state.mode === "sweep"
+        ? `cursor · L = ${rowA.luminosity.toFixed(2)}`
+        : `cursor · t = ${rowA.time.toFixed(0)} (L = ${rowA.luminosity.toFixed(2)})`;
+    }
+
+    const dots = multiGeom.el.querySelectorAll(".cur-dot");
+    const vals = multiGeom.el.querySelectorAll(".cur-val");
+    const subs = multiGeom.el.querySelectorAll(".cur-sub");
+    multiGeom.panels.forEach((p, pidx) => {
+      const key = p.key || p.id;
+      const y0 = multiGeom.mt + pidx * (multiGeom.ph + multiGeom.gap);
+      const [dMin, dMax] = p.domain;
+      const v = Math.min(dMax, Math.max(dMin, rowA[key]));
+      const cy = y0 + multiGeom.ph - ((v - dMin) / (dMax - dMin)) * multiGeom.ph;
+      const dot = dots[pidx];
+      if (dot) {
+        dot.setAttribute("cx", cx.toFixed(1));
+        dot.setAttribute("cy", cy.toFixed(1));
+        dot.setAttribute("opacity", "1");
+      }
+      if (vals[pidx]) {
+        vals[pidx].textContent = p.fmt(rowA[key]);
+      }
+      if (subs[pidx]) {
+        if (narrow) {
+          subs[pidx].textContent = "";
+        } else if (state.includeR) {
+          subs[pidx].textContent = `native: ${p.fmt(rowB[key])}`;
+        } else if (p.refKey) {
+          subs[pidx].textContent = `bare: ${p.fmt(rowA[p.refKey])}`;
+        } else {
+          subs[pidx].textContent = state.mode === "sweep"
+            ? `at L = ${rowA.luminosity.toFixed(2)}`
+            : `at t = ${rowA.time.toFixed(0)}`;
+        }
+      }
+    });
+
+    renderComposition(idx);
+  }
+
+  /* ---------- companion chart: species albedo distribution ---------- */
+  function renderComposition(idx) {
+    const el = document.getElementById("chComp");
+    el.innerHTML = "";
+    const W = el.clientWidth;
+    if (!W) return;
+
+    document.getElementById("batlowBar").style.background = batlowGradCSS();
+
+    const row = simActive.rows[idx];
+    const species = simActive.species;
+    const nNative = state.nSpecies;
+    const hasR = state.includeR;
+
+    const tag = state.mode === "sweep"
+      ? `<em>L</em> = ${row.luminosity.toFixed(2)}`
+      : `<em>t</em> = ${row.time.toFixed(0)} (<em>L</em> = ${row.luminosity.toFixed(2)})`;
+    document.getElementById("compFinding").innerHTML =
+      `At ${tag}: <em>T</em><sub>s</sub> = ${row.t_surface_c.toFixed(1)}&ordm;C (bare ${row.t_bare_c.toFixed(1)}&ordm;C), total living cover ${(row.total_abundance * 100).toFixed(0)}%, bare ground ${(row.bare_fraction * 100).toFixed(0)}%, Shannon <em>H</em>&prime; = ${row.shannon_h.toFixed(2)} (${row.n_eff.toFixed(1)} effective species).`;
+
+    const ml = 42, mr = 14, mt = 14, mb = 38;
+    const H = 166;
+    const ph = H - mt - mb;
+    const extraGap = hasR ? 18 : 0;
+    const totalBars = nNative + (hasR ? 1 : 0);
+    const gap = 2;
+    const bw = Math.min(24, Math.max(6, (W - ml - mr - extraGap - (totalBars - 1) * gap) / totalBars));
+    const groupW = nNative * bw + (nNative - 1) * gap;
+    const yMax = Math.max(0.4, Math.ceil(Math.max(...row.alphas, 0.25) * 5) / 5);
+    const yScale = (v) => mt + ph - (Math.min(yMax, v) / yMax) * ph;
+
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Species abundance by albedo">`;
+    s += `<line class="ax" x1="${ml}" x2="${ml}" y1="${mt}" y2="${mt + ph}"/>`;
+    s += `<line class="ax" x1="${ml}" x2="${ml + groupW + (hasR ? extraGap + bw : 0)}" y1="${mt + ph}" y2="${mt + ph}"/>`;
+
+    [0, yMax / 2, yMax].forEach((tv) => {
+      const ty = yScale(tv);
+      if (tv > 0) s += `<line class="grid" x1="${ml}" x2="${ml + groupW + (hasR ? extraGap + bw : 0)}" y1="${ty.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+      s += `<text x="${ml - 7}" y="${(ty + 4).toFixed(1)}" text-anchor="end">${(tv * 100).toFixed(0)}%</text>`;
+    });
+
+    for (let i = 0; i < nNative; i++) {
+      const a = row.alphas[i];
+      const sp = species[i];
+      const frac = nNative === 1 ? 0.5 : i / (nNative - 1);
+      const col = sampleStops(BATLOW, 0.06 + 0.84 * frac);
+      const bx = ml + i * (bw + gap);
+      const bh = Math.max(0, mt + ph - yScale(a));
+      const r = Math.min(3, bh / 2, bw / 2);
+      if (bh > 0.4) {
+        const yT = mt + ph - bh;
+        s += `<path d="M${bx} ${mt + ph}V${yT + r}Q${bx} ${yT} ${bx + r} ${yT}H${bx + bw - r}Q${bx + bw} ${yT} ${bx + bw} ${yT + r}V${mt + ph}Z" fill="${col}"/>`;
+      }
+      if (i === 0 || i === nNative - 1 || (nNative >= 5 && i === Math.floor(nNative / 2))) {
+        s += `<text x="${(bx + bw / 2).toFixed(1)}" y="${mt + ph + 16}" text-anchor="middle">${sp.albedo.toFixed(2)}</text>`;
+      }
+      s += `<rect class="cbar" data-si="${i}" x="${bx}" y="${mt}" width="${bw}" height="${ph}" fill="transparent"/>`;
+    }
+    s += `<text class="it" x="${(ml + groupW / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle">native guild albedo</text>`;
+
+    if (hasR) {
+      const ri = nNative;
+      const a = row.alphas[ri];
+      const bx = ml + groupW + extraGap;
+      const bh = Math.max(0, mt + ph - yScale(a));
+      const r = Math.min(3, bh / 2, bw / 2);
+      const col = catColor("rust");
+      if (bh > 0.4) {
+        const yT = mt + ph - bh;
+        s += `<path d="M${bx} ${mt + ph}V${yT + r}Q${bx} ${yT} ${bx + r} ${yT}H${bx + bw - r}Q${bx + bw} ${yT} ${bx + bw} ${yT + r}V${mt + ph}Z" fill="${col}"/>`;
+      }
+      s += `<text x="${(bx + bw / 2).toFixed(1)}" y="${mt + ph + 16}" text-anchor="middle">0.28</text>`;
+      s += `<text class="it lab" x="${(bx + bw / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle">r-sel.</text>`;
+      s += `<rect class="cbar" data-si="${ri}" x="${bx}" y="${mt}" width="${bw}" height="${ph}" fill="transparent"/>`;
+    }
+
+    s += `</svg>`;
+    el.innerHTML = s;
+
+    el.querySelectorAll(".cbar").forEach((bar) => {
+      bar.addEventListener("mousemove", (e) => {
+        const si = Number(bar.dataset.si);
+        const sp = species[si];
+        const cov = row.alphas[si];
+        const title = sp.is_r ? "r-selected opportunist" : `native species ${si + 1}`;
+        showTip(`<b>${title}</b>albedo: ${sp.albedo.toFixed(2)}<br>cover: ${(cov * 100).toFixed(1)}%`, e.clientX, e.clientY);
+      });
+      bar.addEventListener("mouseleave", hideTip);
+    });
+  }
+
+  /* ---------- collapsible data table & CSV export ---------- */
+  function renderTable() {
+    const det = document.getElementById("tbData");
+    const wasOpen = det.open;
+    const rows = simActive.rows;
+    const stride = Math.max(1, Math.floor(rows.length / 16));
+    const sample = rows.filter((_, i) => i % stride === 0 || i === rows.length - 1);
+
+    const head = state.mode === "sweep"
+      ? ["L", "T<sub>s</sub> (°C)", "T<sub>bare</sub> (°C)", "F<sub>bio</sub> (W/m²)", "P<sub>met</sub> (W/m²)", "F<sub>planet</sub> (W/m²)", "σ<sub>heat</sub>", "cover", "r-cover", "H′", "N<sub>eff</sub>"]
+      : ["t", "L", "T<sub>s</sub> (°C)", "T<sub>bare</sub> (°C)", "F<sub>bio</sub> (W/m²)", "P<sub>met</sub> (W/m²)", "F<sub>planet</sub> (W/m²)", "σ<sub>heat</sub>", "cover", "r-cover", "H′", "N<sub>eff</sub>"];
+
+    const body = sample.map((r) => {
+      const vals = [
+        r.luminosity.toFixed(2),
+        r.t_surface_c.toFixed(1),
+        r.t_bare_c.toFixed(1),
+        r.f_bio.toFixed(1),
+        r.p_met.toFixed(1),
+        r.f_planet.toFixed(1),
+        r.sigma_heat_mw.toFixed(2),
+        r.total_abundance.toFixed(3),
+        r.r_abundance.toFixed(3),
+        r.shannon_h.toFixed(2),
+        r.n_eff.toFixed(2),
+      ];
+      if (state.mode !== "sweep") vals.unshift(r.time.toFixed(0));
+      return `<tr>${vals.map((c) => `<td>${c}</td>`).join("")}</tr>`;
+    }).join("");
+
+    det.innerHTML = `<summary>View data (${rows.length} steps)</summary><div class="tablewrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
+    det.open = wasOpen;
+  }
+
+  document.getElementById("csvBtn").addEventListener("click", () => {
+    const cols = ["time","luminosity","t_surface_c","t_bare_c","delta_t_c","albedo_planet","f_bio","f_planet","f_bare","p_met","sigma_heat_mw","total_abundance","native_abundance","r_abundance","bare_fraction","shannon_h","n_eff","richness"];
+    const lines = [cols.join(",")];
+    simActive.rows.forEach((r) => {
+      lines.push(cols.map((c) => (r[c] === undefined ? "" : Number(r[c]).toFixed(5))).join(","));
+    });
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `daisyworld_${state.mode}_n${state.nSpecies}_${state.includeR ? "r_selected" : "native"}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  /* ---------- render orchestration ---------- */
+  function renderAllCharts() {
+    renderMultiChart();
+    renderTable();
+  }
+  function renderAll() {
+    renderTracePills();
+    renderSummary();
+    renderAllCharts();
+  }
+
+  let rzTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(renderAllCharts, 140);
+  });
+
+  syncSliderForMode();
+  runSimulations();
+  renderAll();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(renderAllCharts);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Paper 1 Technical Appendix — Methodology and Quantification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --ink-2: #4a4a4a;
+    --ink-3: #767676;
+    --rule: #e6e6e6;
+    --rule-strong: #111111;
+    --tint: #f8f8f6;
+    --card: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.94);
+    --cobalt: #225ba7;
+    --pos: #2c8c52;
+    --neg: #b83232;
+    --mature: #1e526b;
+    --recover: #84b027;
+    --simp: #d97f24;
+    --depart: #9e3b85;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+    --sd-bg: #ffffff;
+    --sd-frame: #d6d6d3;
+    --sd-group: #8d8d8a;
+    --sd-card: #efefef;
+    --sd-ink: #141414;
+    --sd-body: #484845;
+    --sd-muted: #5c5c59;
+    --sd-icon: #555552;
+    --sd-edge: #878784;
+  }
+  html[data-theme="dark"] {
+    --paper: #0e0e0e;
+    --ink: #f2f2f2;
+    --ink-2: #b8b8b8;
+    --ink-3: #888888;
+    --rule: #252525;
+    --rule-strong: #f2f2f2;
+    --tint: #151515;
+    --card: #121212;
+    --nav-bg: rgba(14, 14, 14, 0.94);
+    --cobalt: #5c9ce6;
+    --pos: #4ec97b;
+    --neg: #eb5e5e;
+    --mature: #3e89ad;
+    --recover: #b2df4a;
+    --simp: #f5a64b;
+    --depart: #de79c4;
+    --sd-bg: #0e0e0e;
+    --sd-frame: #2e2e2c;
+    --sd-group: #666663;
+    --sd-card: #191918;
+    --sd-ink: #f0f0ed;
+    --sd-body: #bdbdb8;
+    --sd-muted: #94948f;
+    --sd-icon: #9e9e99;
+    --sd-edge: #777773;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: lining-nums tabular-nums;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* ---------- Sticky Nav ---------- */
+  .top-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--nav-bg); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0.74rem 2rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .nav-brand {
+    font-family: var(--font-sans); font-weight: 400; font-size: 0.72rem;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink); text-decoration: none; white-space: nowrap;
+  }
+  .nav-links { display: flex; align-items: center; gap: 0.8rem; list-style: none; flex-wrap: wrap; }
+  .nav-links a {
+    font-family: var(--font-sans); font-size: 0.61rem; font-weight: 400;
+    letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); text-decoration: none; white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+  .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+  .btn {
+    font-family: var(--font-sans); font-size: 0.62rem; font-weight: 500;
+    letter-spacing: 0.11em; text-transform: uppercase;
+    background: transparent; color: var(--ink); border: 1px solid var(--rule);
+    padding: 0.4rem 0.72rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;
+  }
+  .btn:hover { border-color: var(--rule-strong); }
+  .btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn.small { font-size: 0.6rem; padding: 0.32rem 0.6rem; }
+  .progress-track { height: 1.5px; width: 100%; background: transparent; }
+  .progress-bar { height: 100%; width: 0%; background: var(--ink); transition: width 0.08s linear; }
+
+  /* ---------- Layout & Hero ---------- */
+  .page { max-width: 1200px; margin: 0 auto; padding: 3.5rem 2rem 6.5rem; }
+  .hero { padding-bottom: 2rem; border-bottom: 1px solid var(--rule); margin-bottom: 3.2rem; max-width: 960px; }
+  .kicker {
+    font-family: var(--font-sans); font-size: 0.68rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.9rem;
+  }
+  h1.title {
+    font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.35rem, 4.4vw, 3.5rem);
+    line-height: 1.08; margin-bottom: 0.75rem;
+  }
+  .sub { font-family: var(--font-serif); font-style: italic; font-size: 1.32rem; color: var(--ink-2); margin-bottom: 1.15rem; }
+  .hero-desc { font-family: var(--font-sans); font-size: 0.84rem; color: var(--ink-2); max-width: 780px; line-height: 1.62; }
+
+  /* ---------- Sections ---------- */
+  .app-sec { margin-bottom: 4.8rem; scroll-margin-top: 82px; }
+  .sec-head {
+    padding-bottom: 0.65rem; border-bottom: 1px solid var(--rule-strong); margin-bottom: 1.6rem;
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem;
+  }
+  .sec-title { font-family: var(--font-serif); font-weight: 400; font-size: 1.85rem; line-height: 1.18; }
+  .sec-title .num {
+    font-family: var(--font-sans); font-weight: 300; font-size: 0.78rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-right: 0.75rem; vertical-align: 0.2em;
+  }
+  .sec-tag { font-family: var(--font-sans); font-size: 0.63rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-3); }
+  h3.sub-h {
+    font-family: var(--font-serif); font-weight: 500; font-size: 1.32rem;
+    margin: 2rem 0 0.75rem; color: var(--ink);
+  }
+  p.body-p {
+    font-size: 1.08rem; color: var(--ink); max-width: 860px; margin-bottom: 1.15rem; line-height: 1.64;
+  }
+  p.body-p strong { font-weight: 600; }
+
+  /* ---------- Single Sequential Equation Blocks + Variable Definitions ---------- */
+  .eq-single {
+    border: 1px solid var(--rule);
+    border-left: 2.5px solid var(--rule-strong);
+    background: var(--tint);
+    padding: 1.15rem 1.45rem 1.1rem;
+    margin: 1.15rem 0 1.35rem;
+    max-width: 960px;
+  }
+  .eq-head {
+    display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.55rem;
+  }
+  .eq-num {
+    font-family: var(--font-sans); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink);
+  }
+  .eq-title {
+    font-family: var(--font-sans); font-size: 0.68rem; font-weight: 400; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .eq-formula {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-style: italic;
+    color: var(--ink);
+    padding: 0.55rem 0.85rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    margin-bottom: 0.75rem;
+    overflow-x: auto;
+  }
+  .eq-exp {
+    font-family: var(--font-serif);
+    font-size: 1.03rem;
+    color: var(--ink);
+    line-height: 1.56;
+    margin-bottom: 0.85rem;
+  }
+  .var-list {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.65rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.34rem;
+  }
+  .var-row {
+    display: grid;
+    grid-template-columns: 155px minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  .var-sym {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .var-def {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--ink-2);
+    line-height: 1.46;
+  }
+
+  /* ---------- Sampling Specification Strip ---------- */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .spec-card {
+    border: 1px solid var(--rule);
+    background: var(--card);
+    padding: 0.95rem 1.05rem;
+  }
+  .spec-k { font-family: var(--font-sans); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.3rem; }
+  .spec-v { font-family: var(--font-serif); font-size: 1.24rem; color: var(--ink); line-height: 1.2; margin-bottom: 0.25rem; }
+  .spec-s { font-family: var(--font-sans); font-size: 0.72rem; color: var(--ink-2); line-height: 1.42; }
+
+  /* ---------- Architectural Pseudocode Block (Zero Monospace) ---------- */
+  .algo-box {
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--rule-strong);
+    background: var(--tint);
+    padding: 1.2rem 1.5rem;
+    margin: 1.4rem 0 1.8rem;
+    max-width: 960px;
+  }
+  .algo-title {
+    font-family: var(--font-sans); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.13em;
+    text-transform: uppercase; color: var(--ink); margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule);
+  }
+  .algo-lines {
+    list-style: none;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+  .algo-lines li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 0.6rem;
+    padding: 0.12rem 0;
+  }
+  .algo-ln { color: var(--ink-3); font-size: 0.68rem; text-align: right; user-select: none; }
+  .algo-kw { font-weight: 600; color: var(--ink); }
+  .algo-cm { color: var(--ink-3); font-style: italic; }
+  .i1 { padding-left: 1.2rem; }
+  .i2 { padding-left: 2.4rem; }
+  .i3 { padding-left: 3.6rem; }
+
+  /* ---------- Systems Architecture Diagrams ---------- */
+  .sys-diag-plate { margin: 1.6rem 0 2rem; }
+  .sys-diag-bar {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.75rem;
+    margin-bottom: 0.55rem;
+  }
+  .sys-diag-kicker {
+    font-family: var(--font-sans); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-2);
+  }
+  .sys-diag-actions { display: flex; gap: 0.75rem; }
+  .sys-diag-actions a {
+    font-family: var(--font-sans); font-size: 0.61rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-3); text-decoration: none;
+  }
+  .sys-diag-actions a:hover { color: var(--ink); text-decoration: underline; }
+  .sys-diag-svg { display: block; width: 100%; height: auto; }
+
+  /* ---------- Supplemental Visual Data Galleries ---------- */
+  .vis-plate {
+    border: 1px solid var(--rule);
+    background: var(--card);
+    padding: 1rem 1.15rem 1.1rem;
+    margin: 1.4rem 0 1.8rem;
+  }
+  .vis-kicker {
+    font-family: var(--font-sans); font-size: 0.63rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-2); margin-bottom: 0.3rem;
+  }
+  .vis-cap {
+    font-family: var(--font-sans); font-size: 0.76rem; color: var(--ink-2); line-height: 1.48; margin-bottom: 0.85rem; max-width: 900px;
+  }
+  .vis-full { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: var(--paper); }
+  .vis-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; }
+  .vis-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+  .vis-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .vis-card figure { margin: 0; }
+  .vis-card img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: var(--tint); }
+  .vis-card figcaption { font-family: var(--font-sans); font-size: 0.71rem; color: var(--ink-2); margin-top: 0.42rem; line-height: 1.4; }
+  .vis-card figcaption strong { color: var(--ink); font-weight: 600; display: block; margin-bottom: 0.1rem; }
+
+  /* Positive Deviance 5-Patch Grid */
+  .patch-stack { display: flex; flex-direction: column; gap: 1rem; margin: 1.3rem 0 1.8rem; }
+  .patch-row { border: 1px solid var(--rule); background: var(--tint); padding: 0.9rem 1.05rem; }
+  .patch-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem; }
+  .patch-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500; color: var(--ink); }
+  .patch-meta { font-family: var(--font-sans); font-size: 0.72rem; color: var(--ink-2); }
+  .patch-meta strong { color: var(--pos); font-weight: 600; }
+  .patch-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .patch-trio figure { margin: 0; }
+  .patch-trio img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border: 1px solid var(--rule); background: var(--paper); }
+  .patch-trio figcaption { font-family: var(--font-sans); font-size: 0.68rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.32rem; }
+
+  /* ---------- Tables ---------- */
+  .tbl-wrap { overflow-x: auto; margin: 1rem 0 1.6rem; }
+  table.dt { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: 0.74rem; }
+  table.dt th {
+    text-align: left; font-size: 0.61rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-3); padding: 0.55rem 0.65rem; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); white-space: nowrap;
+  }
+  table.dt th.num, table.dt td.num { text-align: right; }
+  table.dt td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule); color: var(--ink-2); vertical-align: middle; }
+  table.dt td.strong { color: var(--ink); font-weight: 500; }
+  table.dt tr.total-row td {
+    border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong);
+    color: var(--ink); font-weight: 600; background: var(--tint);
+  }
+  .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 1px; margin-right: 6px; vertical-align: -1px; }
+
+  /* ---------- On-Demand Live Module Drawers ---------- */
+  .drawer { border: 1px solid var(--rule); background: var(--tint); margin: 1.3rem 0 1.7rem; }
+  .drawer-head { padding: 0.78rem 1.1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .drawer-title { font-family: var(--font-sans); font-size: 0.71rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+  .drawer-body { display: none; padding: 0.8rem 1rem 1rem; border-top: 1px solid var(--rule); background: var(--paper); }
+  .drawer-body.open { display: block; }
+  iframe.app-iframe { width: 100%; border: none; background: transparent; display: block; transition: height 0.16s ease; }
+
+  /* ---------- Caveats & Downloads ---------- */
+  .caveat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; margin-top: 1rem; }
+  .caveat-card { border: 1px solid var(--rule); border-top: 2px solid var(--simp); background: var(--card); padding: 1.1rem 1.2rem; }
+  .caveat-card.boundary { border-top-color: var(--mature); }
+  .caveat-card h4 { font-family: var(--font-serif); font-size: 1.16rem; font-weight: 500; margin-bottom: 0.42rem; }
+  .caveat-card p { font-family: var(--font-sans); font-size: 0.75rem; color: var(--ink-2); line-height: 1.52; }
+
+  .dl-link { color: var(--cobalt); text-decoration: none; font-weight: 500; white-space: nowrap; }
+  .dl-link:hover { text-decoration: underline; }
+
+  .colophon {
+    margin-top: 4rem; padding-top: 1.35rem; border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3);
+  }
+
+  @media (max-width: 920px) {
+    .spec-grid, .vis-grid-4, .vis-grid-3, .vis-grid-2, .caveat-grid { grid-template-columns: 1fr; }
+    .var-row { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">White Paper 01 / Appendix</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#app-thermodynamics">&sect;1 Thermo</a></li>
+      <li><a href="#app-piedmont">&sect;2 Piedmont</a></li>
+      <li><a href="#app-daisyworld">&sect;3 Daisyworld</a></li>
+      <li><a href="#app-regional">&sect;4 AlphaEarth</a></li>
+      <li><a href="#app-built-collar">&sect;5 Positive Deviance</a></li>
+      <li><a href="#app-caveats">&sect;6 QA &amp; Data</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn" href="../../../research.html">&larr; Research</a>
+      <a class="btn" href="paper-01-what-does-nature-want.html">&larr; White Paper 01</a>
+      <button class="btn" id="themeBtn" type="button">Black page</button>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<main class="page" id="top">
+
+  <section class="hero">
+    <div class="kicker">White Paper 01 · Technical Appendix</div>
+    <h1 class="title">Paper 1 Technical Appendix</h1>
+    <p class="sub">Methodology and quantification for White Paper 1.</p>
+    <p class="hero-desc">
+      This companion document follows same section flow as White Paper 1, presenting the governing equations, sampling protocols, simulation pseudocode, raw regional data visualizations, statistical tables, and QA boundaries required to audit or reproduce my findings using open public Earth observation datasets.
+    </p>
+  </section>
+
+  <!-- ==================== §1 THERMODYNAMICS AND SURFACE ENERGY BALANCE ==================== -->
+  <section class="app-sec" id="app-thermodynamics">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">&sect;1</span>Thermodynamics and Surface Energy Balance</h2>
+      <span class="sec-tag">Lotka (1922) · Odum &amp; Pinkerton (1955) · Schneider &amp; Kay (1994) · J&oslash;rgensen (2006)</span>
+    </div>
+
+    <p class="body-p">The three equations below formalize the energy balance, maximum-power tendency, and multi-signal boundary introduced in Section II of the white paper.
+    </p>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 1.1</span>
+        <span class="eq-title">Surface Radiation and Energy Balance</span>
+      </div>
+      <div class="eq-formula">R<sub>n</sub> = (1 &minus; &alpha;) S<sub>&darr;</sub> + L<sub>&darr;</sub> &minus; &epsilon;&sigma;T<sub>s</sub><sup>4</sup> = H + LE + G + P<sub>bio</sub></div>
+      <p class="eq-exp">Incoming shortwave and longwave radiation absorbed at the land surface is partitioned between sensible heating of the surface and boundary layer, latent heat exported via evapotranspiration, conductive ground storage, and photosynthetic chemical fixation. Although mature forests have lower shortwave albedo than bare soil or turf, deep stomatal transpiration channels absorbed energy into latent heat (LE), lowering radiative surface temperature (T<sub>s</sub>).</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">R<sub>n</sub></dt><dd class="var-def">Net all-wave radiation at the land surface (W/m&sup2;)</dd></div>
+          <div class="var-row"><dt class="var-sym">&alpha;</dt><dd class="var-def">Broadband shortwave surface albedo (dimensionless, 0–1)</dd></div>
+          <div class="var-row"><dt class="var-sym">S<sub>&darr;</sub>, L<sub>&darr;</sub></dt><dd class="var-def">Incoming shortwave solar and downwelling longwave radiation (W/m&sup2;)</dd></div>
+          <div class="var-row"><dt class="var-sym">&epsilon;, &sigma;</dt><dd class="var-def">Surface thermal emissivity (&approx; 0.97–0.99 for vegetation) and Stefan–Boltzmann constant (5.67 &times; 10<sup>&minus;8</sup> W&middot;m<sup>&minus;2</sup>&middot;K<sup>&minus;4</sup>)</dd></div>
+          <div class="var-row"><dt class="var-sym">T<sub>s</sub></dt><dd class="var-def">Radiative land surface temperature (K or &deg;C)</dd></div>
+          <div class="var-row"><dt class="var-sym">H, LE</dt><dd class="var-def">Sensible heat flux and evaporative latent heat flux (W/m&sup2;)</dd></div>
+          <div class="var-row"><dt class="var-sym">G, P<sub>bio</sub></dt><dd class="var-def">Ground heat storage flux and net photosynthetic chemical energy fixation (~1–2% of R<sub>n</sub>)</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 1.2</span>
+        <span class="eq-title">Maximum Power at Intermediate Efficiency (Lotka–Odum)</span>
+      </div>
+      <div class="eq-formula">P<sub>out</sub> = J<sub>2</sub> X<sub>2</sub> &nbsp;&nbsp;maximized at&nbsp;&nbsp; &eta; = &frac12; &eta;<sub>max</sub></div>
+      <p class="eq-exp">Following Lotka (1922) and Odum &amp; Pinkerton (1955), open dissipative ecosystems do not maximize static thermodynamic efficiency (&eta; &rarr; 1, which drives process rates to zero), but instead tend toward intermediate efficiency that sustains maximum useful energy throughput (power) through living structure and hydrological cycling.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">P<sub>out</sub></dt><dd class="var-def">Useful power output channeled into biological work and structural maintenance (W/m&sup2;)</dd></div>
+          <div class="var-row"><dt class="var-sym">J<sub>2</sub>, X<sub>2</sub></dt><dd class="var-def">Output thermodynamic flow and conjugate driving force</dd></div>
+          <div class="var-row"><dt class="var-sym">&eta;, &eta;<sub>max</sub></dt><dd class="var-def">Actual conversion efficiency and theoretical reversible upper bound</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 1.3</span>
+        <span class="eq-title">Eco-Exergy Boundary (Multi-Signal Extension)</span>
+      </div>
+      <div class="eq-formula">Ex<sub>eco</sub> = R T<sub>0</sub> &sum;<sub>j</sub> c<sub>j</sub> &beta;<sub>j</sub></div>
+      <p class="eq-exp">Surface temperature differential (&Delta;LST) captures active thermodynamic dissipation but cannot alone separate a fast-transpiring monoculture (e.g., planted loblolly pine at +1.21&nbsp;&deg;C despite 0.1343 albedo, with flattened &sigma;<sub>T</sub> = 0.23&nbsp;&deg;C) from a structurally complex native hardwood forest. Following J&oslash;rgensen (2006), subsequent white papers couple thermal signatures with structural and compositional eco-exergy.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">Ex<sub>eco</sub></dt><dd class="var-def">Ecosystem eco-exergy relative to thermodynamic equilibrium (J/m&sup2;)</dd></div>
+          <div class="var-row"><dt class="var-sym">R, T<sub>0</sub></dt><dd class="var-def">Gas constant and ambient reference temperature (K)</dd></div>
+          <div class="var-row"><dt class="var-sym">c<sub>j</sub>, &beta;<sub>j</sub></dt><dd class="var-def">Biomass concentration and informational weighting factor of taxonomic/functional group j</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ==================== §2 COMPUTING ΔLST FOR PIEDMONT SITES ==================== -->
+  <section class="app-sec" id="app-piedmont">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">&sect;2</span>Computing Surface Temperature Differential for Piedmont Sites</h2>
+      <span class="sec-tag">Landsat 8/9 C2 L2 · 22 Focal + 19 Control Stands · 2013–2026</span>
+    </div>
+
+    <h3 class="sub-h" style="margin-top:0">Sampling Protocol: Sensor, Seasonal Window &amp; Pass Counts</h3>
+    <p class="body-p">
+      All Piedmont surface temperatures derive from <strong>USGS/NASA Landsat 8 OLI/TIRS and Landsat 9 OLI-2/TIRS-2 Collection 2 Level 2 (L2SP)</strong> imagery (WRS-2 Path 15/16, Row 34) acquired during meteorological summer (<strong>June 1 – August 31</strong>, sun-synchronous late-morning overpass at <strong>~10:30–11:00 local solar time</strong>) across 14 summers (<strong>2013–2026</strong>; earliest scene 2013-06-15, latest 2026-07-30). For every site-year, we screen clouds, cloud shadows, cirrus, and dilated cloud borders via <em>QA_PIXEL</em>, retain up to the <strong>3 lowest-cloud clear-sky summer days per site-year</strong> (exact distribution across 296 focal site-years: min = 1, median = 2.0, mean = 2.31, max = 3 clear days/year; <strong>685 total cloud-free focal scene passes</strong>), and pair each focal parcel against its local mature hardwood control on the <strong>exact same overpass date</strong> before taking the annual summer median.
+    </p>
+
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="spec-k">Thermal Sensor</div>
+        <div class="spec-v">Landsat 8/9 ST_B10</div>
+        <div class="spec-s">100 m native TIRS thermal resampled to 30 m; 16-day revisit (8-day combined post-2021).</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-k">Seasonal Window</div>
+        <div class="spec-v">Jun 1 – Aug 31</div>
+        <div class="spec-s">14 summers (2013–2026), sampled ~10:30–11:00 local solar time during active peak transpiration.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-k">Days Sampled / Year</div>
+        <div class="spec-v">1–3 clear passes</div>
+        <div class="spec-s">Median 2.0, mean 2.31 clear summer days per site-year (685 cloud-screened passes total).</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-k">QC-Clean Footprint</div>
+        <div class="spec-v">536 site-years</div>
+        <div class="spec-s">22 focal parcels (295 clean) + 19 local mature controls (241 clean); 35–56 interior pixels/parcel.</div>
+      </div>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 2.1</span>
+        <span class="eq-title">Landsat Collection 2 Level 2 Surface Temperature Retrieval</span>
+      </div>
+      <div class="eq-formula">T<sub>s</sub>(&deg;C) = 0.00341802 &middot; DN<sub>ST_B10</sub> + 149.0 &minus; 273.15</div>
+      <p class="eq-exp">Every pixel’s land surface temperature is retrieved from USGS/NASA Landsat 8 OLI/TIRS and Landsat 9 OLI-2/TIRS-2 Collection 2 Level 2 Thermal Band 10 (ST_B10, 100 m native thermal resolution resampled via cubic convolution to the 30 m grid), after masking cloud, dilated-cloud, cirrus, and cloud-shadow bits via QA_PIXEL.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">T<sub>s</sub></dt><dd class="var-def">Radiative land surface temperature in degrees Celsius (&deg;C)</dd></div>
+          <div class="var-row"><dt class="var-sym">DN<sub>ST_B10</sub></dt><dd class="var-def">16-bit unsigned digital number from Landsat Collection 2 Level 2 Band ST_B10</dd></div>
+          <div class="var-row"><dt class="var-sym">0.00341802, 149.0</dt><dd class="var-def">Official USGS Collection 2 thermal multiplicative scale factor (K/DN) and additive offset (K)</dd></div>
+          <div class="var-row"><dt class="var-sym">273.15</dt><dd class="var-def">Kelvin-to-Celsius conversion offset</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 2.2</span>
+        <span class="eq-title">Paired Surface Temperature Differential (&Delta;LST)</span>
+      </div>
+      <div class="eq-formula">&Delta;LST<sub>i,t</sub> = median<sub>d&isin;S<sub>i,t</sub></sub> &lsqb; T&#772;<sub>s,i,d</sub> &minus; T&#772;<sub>s,ctrl(i),d</sub> &rsqb;</div>
+      <p class="eq-exp">Each of the 22 managed or disturbed focal parcels is paired with an adjacent undisturbed mature hardwood control stand (n = 19 unique controls) sampled on the exact same satellite overpass date d. Subtracting the same-day control mean strips out synoptic air-temperature and humidity swings, isolating biophysical surface heat relative to a 0.00&nbsp;&deg;C mature forest baseline.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">&Delta;LST<sub>i,t</sub></dt><dd class="var-def">Annual summer surface temperature differential for focal site i in year t (&deg;C)</dd></div>
+          <div class="var-row"><dt class="var-sym">S<sub>i,t</sub></dt><dd class="var-def">Set of clear-sky meteorological summer (June 1 – August 31) Landsat passes for site i in year t (1–3 lowest-cloud passes; median 2.0, mean 2.31 passes/site-year; 685 total passes)</dd></div>
+          <div class="var-row"><dt class="var-sym">T&#772;<sub>s,i,d</sub></dt><dd class="var-def">Spatial mean surface temperature across valid interior pixels of focal parcel i on date d (&deg;C)</dd></div>
+          <div class="var-row"><dt class="var-sym">T&#772;<sub>s,ctrl(i),d</sub></dt><dd class="var-def">Spatial mean surface temperature across the paired local mature hardwood control stand on identical date d (&deg;C)</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 2.3</span>
+        <span class="eq-title">Within-Stand Spatial Thermal Heterogeneity (&sigma;<sub>T</sub>)</span>
+      </div>
+      <div class="eq-formula">&sigma;<sub>T,i,t</sub> = median<sub>d&isin;S<sub>i,t</sub></sub> &radic;&lsqb; (1 / (M<sub>i</sub> &minus; 1)) &sum;<sub>m=1..M<sub>i</sub></sub> (T<sub>s,i,d</sub>(x<sub>m</sub>) &minus; T&#772;<sub>s,i,d</sub>)&sup2; &rsqb;</div>
+      <p class="eq-exp">Spatial thermal heterogeneity measures the within-parcel dispersion of surface temperatures across sunlit crowns, shaded canopy gaps, and uneven vertical strata. Even-aged pine plantations achieve near thermal parity in mean &Delta;LST (+1.21&nbsp;&deg;C) while collapsing &sigma;<sub>T</sub> nearly in half (0.23&nbsp;&deg;C vs. 0.41&nbsp;&deg;C in mature hardwoods and Year 6–9+ natural regeneration).</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">&sigma;<sub>T,i,t</sub></dt><dd class="var-def">Summer spatial thermal standard deviation across focal parcel i in year t (&deg;C)</dd></div>
+          <div class="var-row"><dt class="var-sym">M<sub>i</sub></dt><dd class="var-def">Number of valid unmasked 30 m interior pixels inside focal parcel polygon i (typically 35–56 pixels)</dd></div>
+          <div class="var-row"><dt class="var-sym">T<sub>s,i,d</sub>(x<sub>m</sub>)</dt><dd class="var-def">Surface temperature at pixel x<sub>m</sub> inside parcel i on overpass date d (&deg;C)</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 2.4</span>
+        <span class="eq-title">Post-Clearcut Exponential Relaxation Clocks (&tau;)</span>
+      </div>
+      <div class="eq-formula">y(&Delta;t) = y<sub>&infin;</sub> + (y<sub>0</sub> &minus; y<sub>&infin;</sub>) e<sup>&minus;&Delta;t / &tau;</sup> &nbsp;&nbsp;for &Delta;t &ge; 0</div>
+      <p class="eq-exp">Aligning the five naturally regenerating Piedmont hardwood stands to their Year 0 peak clear-cut shock (&Delta;t = t &minus; t<sub>cut</sub>) and fitting single-parameter nonlinear least squares yields staggered e-folding recovery times: greenness rebounds fastest (&tau;<sub>NDVI</sub> = 2.4 yr), midday cooling trails (&tau;<sub>&Delta;LST</sub> = 3.0 yr), and spatial thermal texture lags more than three times slower (&tau;<sub>&sigma;T</sub> = 7.6 yr).</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">y(&Delta;t)</dt><dd class="var-def">Expected metric value (NDVI, &Delta;LST, or &sigma;<sub>T</sub>) at &Delta;t years post-harvest</dd></div>
+          <div class="var-row"><dt class="var-sym">y<sub>0</sub>, y<sub>&infin;</sub></dt><dd class="var-def">Initial Year 0 clear-cut shock value and mature-forest asymptotic baseline</dd></div>
+          <div class="var-row"><dt class="var-sym">&tau;</dt><dd class="var-def">Exponential e-folding relaxation constant (years required to erase 1 &minus; e<sup>&minus;1</sup> &approx; 63.2% of initial shock)</dd></div>
+      </dl>
+    </div>
+
+    <div class="sys-diag-plate" id="diag-thermal">
+      <div class="sys-diag-bar">
+        <span class="sys-diag-kicker">Systems Architecture A // Thermal Velocity Isolation Pipeline (22-Site Landsat 8/9)</span>
+        <div class="sys-diag-actions">
+          <a href="../src/figures/diag01-thermal-velocity-pipeline.html" target="_blank" rel="noopener">Open standalone &nearr;</a>
+        </div>
+      </div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 464" width="100%" role="img" aria-label="Computational systems diagram of the 22-site Landsat thermal velocity isolation pipeline" class="sys-diag-svg">
+  <style>
+    .sd-bg { fill: var(--sd-bg, #ffffff); }
+    .sd-frame { fill: none; stroke: var(--sd-frame, #d6d6d3); stroke-width: 1; }
+    .sd-group { fill: none; stroke: var(--sd-group, #8d8d8a); stroke-width: 1; stroke-dasharray: 2 3; }
+    .sd-glabel { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 9.5px; font-weight: 500; letter-spacing: 0.08em; fill: var(--sd-ink, #141414); }
+    .sd-clabel { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 9px; font-weight: 400; letter-spacing: 0.08em; fill: var(--sd-muted, #6a6a67); }
+    .sd-card { fill: var(--sd-card, #efefef); }
+    .sd-icon { fill: none; stroke: var(--sd-icon, #555552); stroke-width: 1.15; }
+    .sd-title { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 9.5px; font-weight: 500; letter-spacing: 0.07em; fill: var(--sd-ink, #141414); }
+    .sd-sub { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 9px; font-weight: 400; letter-spacing: 0.06em; fill: var(--sd-muted, #5c5c59); }
+    .sd-body { font-family: "EB Garamond", Georgia, "Times New Roman", serif; font-size: 12.2px; font-weight: 400; fill: var(--sd-body, #484845); }
+    .sd-tag { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 8.6px; font-weight: 400; letter-spacing: 0.14em; fill: var(--sd-muted, #5c5c59); }
+    .sd-edge { fill: none; stroke: var(--sd-edge, #878784); stroke-width: 1.15; }
+    .sd-edge-dash { fill: none; stroke: var(--sd-edge, #878784); stroke-width: 1.15; stroke-dasharray: 3 3; }
+    .sd-marker { fill: var(--sd-edge, #878784); stroke: none; }
+  </style>
+  <defs>
+    <marker id="arr-d1" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7 4 L 0 7 z" class="sd-marker"/>
+    </marker>
+  </defs>
+  <rect class="sd-bg" x="0" y="0" width="1060" height="464"/>
+  <rect class="sd-frame" x="14" y="14" width="1032" height="436"/>
+  <text class="sd-glabel" x="234" y="49">THERMAL SIGNAL EXTRACTION</text>
+  <text class="sd-clabel" x="526" y="49">CALIBRATION: SAME-DAY MATURE HARDWOOD BASELINE</text>
+  <rect class="sd-group" x="234" y="59" width="410" height="377"/>
+  <rect class="sd-group" x="238" y="63" width="402" height="369"/>
+  <text class="sd-glabel" x="904" y="49">ISOLATED SIGNATURES</text>
+  <rect class="sd-group" x="690" y="59" width="340" height="377"/>
+  <g>
+  <rect class="sd-card" x="30.0" y="59.0" width="170.0" height="122.0" rx="4"/>
+  <polygon class="sd-icon" points="49.5,71.3 56.7,78.5 49.5,85.7 42.3,78.5"/>
+  <text class="sd-title" x="63.0" y="82.2">SITE ARCHIVE</text>
+  <text class="sd-sub" x="43.0" y="99.0">// 22 PIEDMONT PARCELS</text>
+  <text class="sd-body" x="43.0" y="115.0">14-yr Landsat 8/9 C2 L2</text>
+  <text class="sd-body" x="43.0" y="130.8">summer scenes (2013–2026)</text>
+  <text class="sd-body" x="43.0" y="146.6">across 7 land-use regimes</text>
+  <text class="sd-tag" x="43.0" y="168.5">EMPIRICAL</text>
+</g>
+  <g>
+  <rect class="sd-card" x="30.0" y="197.0" width="170.0" height="122.0" rx="4"/>
+  <rect class="sd-icon" x="43.0" y="210.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="63.0" y="220.2">QC &amp; ALIGNMENT</text>
+  <text class="sd-sub" x="43.0" y="237.0">// CLOUD &amp; LAG AUDIT</text>
+  <text class="sd-body" x="43.0" y="253.0">QA_PIXEL filtering, harvest</text>
+  <text class="sd-body" x="43.0" y="268.8">year-0 lag alignment, and</text>
+  <text class="sd-body" x="43.0" y="284.6">tillage separation (536 obs)</text>
+  <text class="sd-tag" x="43.0" y="306.5">FILTERED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="30.0" y="335.0" width="170.0" height="101.0" rx="4"/>
+  <polygon class="sd-icon" points="49.5,347.3 56.7,354.5 49.5,361.7 42.3,354.5"/>
+  <text class="sd-title" x="63.0" y="358.2">CONTROL PAIRS</text>
+  <text class="sd-sub" x="43.0" y="375.0">// 19 MATURE STANDS</text>
+  <text class="sd-body" x="43.0" y="391.0">adjacent hardwood stands</text>
+  <text class="sd-body" x="43.0" y="406.8">matched on identical dates</text>
+  <text class="sd-tag" x="43.0" y="423.5">REFERENCE</text>
+</g>
+  <g>
+  <rect class="sd-card" x="252.0" y="77.0" width="180.0" height="162.0" rx="4"/>
+  <circle class="sd-icon" cx="271.5" cy="96.5" r="6.5"/>
+  <text class="sd-title" x="285.0" y="100.2">THERMAL ANOMALY</text>
+  <text class="sd-sub" x="265.0" y="117.0">// PAIRED ΔLST FIELD</text>
+  <text class="sd-body" x="265.0" y="133.0">subtracts same-day control</text>
+  <text class="sd-body" x="265.0" y="148.8">surface temperature to strip</text>
+  <text class="sd-body" x="265.0" y="164.6">synoptic weather variance</text>
+  <text class="sd-body" x="265.0" y="180.4">relative to 0.00 °C baseline</text>
+  <text class="sd-tag" x="265.0" y="226.5">NORMALIZED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="252.0" y="255.0" width="180.0" height="162.0" rx="4"/>
+  <circle class="sd-icon" cx="271.5" cy="274.5" r="6.5"/>
+  <text class="sd-title" x="285.0" y="278.2">CANOPY TEXTURE</text>
+  <text class="sd-sub" x="265.0" y="295.0">// SPATIAL σT &amp; INDICES</text>
+  <text class="sd-body" x="265.0" y="311.0">extracts within-parcel σT,</text>
+  <text class="sd-body" x="265.0" y="326.8">greenness (NDVI), moisture</text>
+  <text class="sd-body" x="265.0" y="342.6">(NBR, NDMI), and albedo</text>
+  <text class="sd-tag" x="265.0" y="404.5">MEASURED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="450.0" y="77.0" width="180.0" height="162.0" rx="4"/>
+  <rect class="sd-icon" x="463.0" y="90.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="483.0" y="100.2">RELAXATION FIT</text>
+  <text class="sd-sub" x="463.0" y="117.0">// EXPONENTIAL τ CLOCKS</text>
+  <text class="sd-body" x="463.0" y="133.0">nonlinear least-squares on</text>
+  <text class="sd-body" x="463.0" y="148.8">Yr 0–9+ regen isolates</text>
+  <text class="sd-body" x="463.0" y="164.6">NDVI (2.4 yr), ΔLST (3.0 yr),</text>
+  <text class="sd-body" x="463.0" y="180.4">and σT (7.6 yr) lags</text>
+  <text class="sd-tag" x="463.0" y="226.5">FITTED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="450.0" y="255.0" width="180.0" height="162.0" rx="4"/>
+  <rect class="sd-icon" x="463.0" y="268.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="483.0" y="278.2">VARIANCE AUDIT</text>
+  <text class="sd-sub" x="463.0" y="295.0">// ANOVA &amp; GREEN BAND</text>
+  <text class="sd-body" x="463.0" y="311.0">tests regime η² (89.3%),</text>
+  <text class="sd-body" x="463.0" y="326.8">green-parity turf/pasture</text>
+  <text class="sd-body" x="463.0" y="342.6">penalties &amp; 2024 drought</text>
+  <text class="sd-tag" x="463.0" y="404.5">TESTED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="706.0" y="77.0" width="150.0" height="162.0" rx="4"/>
+  <rect class="sd-icon" x="719.0" y="90.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="739.0" y="100.2">REGIME PROOF</text>
+  <text class="sd-sub" x="719.0" y="117.0">// GREEN PARITY</text>
+  <text class="sd-body" x="719.0" y="133.0">quantifies +2.8–3.3 °C</text>
+  <text class="sd-body" x="719.0" y="148.8">grass heat penalty and</text>
+  <text class="sd-body" x="719.0" y="164.6">2× drought spike vs.</text>
+  <text class="sd-body" x="719.0" y="180.4">young forest</text>
+  <text class="sd-tag" x="719.0" y="226.5">EVALUATED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="870.0" y="77.0" width="146.0" height="162.0" rx="4"/>
+  <rect class="sd-icon" x="883.0" y="90.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="903.0" y="100.2">PINE BOUNDARY</text>
+  <text class="sd-sub" x="883.0" y="117.0">// THERMAL + σT</text>
+  <text class="sd-body" x="883.0" y="133.0">parity (+1.21 °C) via ET</text>
+  <text class="sd-body" x="883.0" y="148.8">despite 0.134 albedo,</text>
+  <text class="sd-body" x="883.0" y="164.6">with −44% flattened σT</text>
+  <text class="sd-tag" x="883.0" y="226.5">DIAGNOSED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="706.0" y="255.0" width="310.0" height="162.0" rx="4"/>
+  <rect class="sd-icon" x="719.0" y="268.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="739.0" y="278.2">REFERENCE ANCHORS</text>
+  <text class="sd-sub" x="719.0" y="295.0">// REGIONAL EMBEDDING SEED SET</text>
+  <text class="sd-body" x="719.0" y="311.0">exports interior-eroded (−15 m) polygons for clear-cut regen,</text>
+  <text class="sd-body" x="719.0" y="326.8">mid-successional developing stands, and mature controls</text>
+  <text class="sd-body" x="719.0" y="342.6">to anchor the 64-D regional embedding segmentation</text>
+  <text class="sd-tag" x="719.0" y="404.5">ANCHORED</text>
+</g>
+  <path class="sd-edge" d="M 115 181 L 115 193" marker-end="url(#arr-d1)"/>
+  <path class="sd-edge" d="M 115 335 L 115 323" marker-end="url(#arr-d1)"/>
+  <path class="sd-edge" d="M 200 258 L 218 258"/>
+  <path class="sd-edge" d="M 218 158 L 218 336"/>
+  <path class="sd-edge" d="M 218 158 L 248 158" marker-end="url(#arr-d1)"/>
+  <path class="sd-edge" d="M 218 336 L 248 336" marker-end="url(#arr-d1)"/>
+  <polygon class="sd-marker" points="218.0,252.8 223.2,258.0 218.0,263.2 212.8,258.0"/>
+  <path class="sd-edge" d="M 432 158 L 446 158" marker-end="url(#arr-d1)"/>
+  <path class="sd-edge" d="M 432 336 L 446 336" marker-end="url(#arr-d1)"/>
+  <path class="sd-edge" d="M 540 239 L 540 251" marker-end="url(#arr-d1)"/>
+  <path class="sd-edge-dash" d="M 630 336 L 702 336" marker-end="url(#arr-d1)"/>
+  <polygon class="sd-marker" points="666.0,330.4 671.3,334.3 669.3,340.5 662.7,340.5 660.7,334.3"/>
+  <path class="sd-edge" d="M 860 59 L 860 32 L 115 32 L 115 55" marker-end="url(#arr-d1)"/>
+</svg>
+
+    </div>
+
+    <div class="vis-plate">
+      <div class="vis-kicker">Supplemental Visual Data 2A // Raw 3.84 &times; 3.84 km Landsat Thermal Contrasts (Crameri Vik, &minus;3 to +14&nbsp;&deg;C)</div>
+      <p class="vis-cap">Cloud-screened summer &Delta;LST rasters illustrating how an unmanaged clear-cut cools rapidly across a decade while permanent pasture and irrigated turf stay chronically hot relative to adjacent hardwood forest.</p>
+      <div class="vis-grid-4">
+        <div class="vis-card"><figure><img src="../data/imagery_wide/cumberland_regen_2018_thm.jpg" alt="Cumberland 2018 fresh clear-cut thermal" loading="lazy"><figcaption><strong>Cumberland · 2018 (Yr 0)</strong>Fresh clear-cut shock (+9.1&nbsp;&deg;C; NDVI 0.43).</figcaption></figure></div>
+        <div class="vis-card"><figure><img src="../data/imagery_wide/cumberland_regen_2025_thm.jpg" alt="Cumberland 2025 closed canopy regen thermal" loading="lazy"><figcaption><strong>Cumberland · 2025 (Yr 7)</strong>Natural regen cools back to +0.6&nbsp;&deg;C (NDVI 0.89).</figcaption></figure></div>
+        <div class="vis-card"><figure><img src="../data/imagery_wide/morven_pasture_2024_thm.jpg" alt="Morven Pasture 2024 drought thermal" loading="lazy"><figcaption><strong>Morven Pasture · 2024</strong>Permanent pasture (+3.8&nbsp;&deg;C mean; 2024 drought spike).</figcaption></figure></div>
+        <div class="vis-card"><figure><img src="../data/imagery_wide/farmington_turf_2024_thm.jpg" alt="Farmington Irrigated Turf 2024 drought thermal" loading="lazy"><figcaption><strong>Farmington Turf · 2024</strong>Irrigated turfgrass (+4.4&nbsp;&deg;C mean despite water subsidy).</figcaption></figure></div>
+      </div>
+    </div>
+
+    <h3 class="sub-h">Table 2.1 — Site-Level Regime Means &amp; Variance Decomposition (QC-Cleaned)</h3>
+    <div class="tbl-wrap">
+      <table class="dt">
+        <thead>
+          <tr>
+            <th>Land-Use / Succession Regime</th>
+            <th class="num">Sites</th>
+            <th class="num">Obs</th>
+            <th class="num">Mean &Delta;LST (&deg;C)</th>
+            <th class="num">Between-Site SD</th>
+            <th class="num">Within-Site SD</th>
+            <th class="num">Mean NDVI</th>
+            <th class="num"><span style="text-transform:none">&sigma;</span><sub>T</sub> (&deg;C)</th>
+            <th class="num">Albedo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="strong">Mature Hardwood Control</td><td class="num">19</td><td class="num">241</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.872</td><td class="num">0.41</td><td class="num">0.1599</td></tr>
+          <tr><td class="strong">Natural Regen (Yr 6–9+)</td><td class="num">5</td><td class="num">19</td><td class="num">+1.04</td><td class="num">0.74</td><td class="num">0.53</td><td class="num">0.857</td><td class="num">0.41</td><td class="num">0.1764</td></tr>
+          <tr><td class="strong">Pine Plantation (Yr 6–9+)</td><td class="num">5</td><td class="num">19</td><td class="num">+1.21</td><td class="num">0.90</td><td class="num">0.68</td><td class="num">0.840</td><td class="num">0.23</td><td class="num">0.1343</td></tr>
+          <tr><td class="strong">Permanent Unirrigated Pasture</td><td class="num">5</td><td class="num">70</td><td class="num">+3.83</td><td class="num">1.87</td><td class="num">1.46</td><td class="num">0.792</td><td class="num">0.75</td><td class="num">0.1783</td></tr>
+          <tr><td class="strong">Irrigated Turfgrass (Subsidized)</td><td class="num">4</td><td class="num">48</td><td class="num">+4.38</td><td class="num">1.42</td><td class="num">1.31</td><td class="num">0.758</td><td class="num">0.61</td><td class="num">0.1975</td></tr>
+          <tr><td class="strong">Rotational Tillage / Haying (Morven North)</td><td class="num">1</td><td class="num">14</td><td class="num">+6.71</td><td class="num">&mdash;</td><td class="num">5.34</td><td class="num">0.656</td><td class="num">0.36</td><td class="num">0.2088</td></tr>
+          <tr><td class="strong">Fresh Clear-Cut (Yr 0 Peak; Regen +9.99 / Pine +13.22)</td><td class="num">10</td><td class="num">10</td><td class="num">+11.60</td><td class="num">3.43</td><td class="num">&mdash;</td><td class="num">0.449</td><td class="num">1.20</td><td class="num">0.1750</td></tr>
+          <tr><td class="strong">Permanently Cleared / Urban</td><td class="num">2</td><td class="num">28</td><td class="num">+12.35</td><td class="num">1.22</td><td class="num">4.04</td><td class="num">0.310</td><td class="num">1.50</td><td class="num">0.1488</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h">Table 2.2 — Formal Inference: One-Way ANOVA, Welch t-Tests, Green-Parity Regressions &amp; Drought</h3>
+    <div class="tbl-wrap">
+      <table class="dt">
+        <thead>
+          <tr>
+            <th>Statistical Test / Predictor</th>
+            <th class="num">Sample / df</th>
+            <th class="num">Statistic</th>
+            <th class="num">Effect Size / R&sup2;</th>
+            <th class="num">p-value / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="strong">Site-level ANOVA: &Delta;LST across 7 multi-site regimes</td><td class="num">df = (6, 43)</td><td class="num">F = 59.60</td><td class="num">&eta;&sup2; = 0.8927</td><td class="num">p &lt; 10<sup>&minus;15</sup></td></tr>
+          <tr><td class="strong">Site-level ANOVA: NDVI across 7 multi-site regimes</td><td class="num">df = (6, 43)</td><td class="num">F = 81.20</td><td class="num">&eta;&sup2; = 0.9189</td><td class="num">p &lt; 10<sup>&minus;18</sup></td></tr>
+          <tr><td class="strong">Site-level ANOVA: Shortwave Albedo across 7 multi-site regimes</td><td class="num">df = (6, 43)</td><td class="num">F = 7.83</td><td class="num">&eta;&sup2; = 0.5221</td><td class="num">p &lt; 10<sup>&minus;5</sup></td></tr>
+          <tr><td class="strong">Welch t-test: Irrigated Turf vs. Natural Regen (Yr 6–9+)</td><td class="num">n = 4 vs. 5</td><td class="num">t = 4.26 (+3.34 &deg;C)</td><td class="num">Cohen&rsquo;s d = 3.07</td><td class="num">p = 0.0112</td></tr>
+          <tr><td class="strong">Welch t-test: Permanent Pasture vs. Natural Regen (Yr 6–9+)</td><td class="num">n = 5 vs. 5</td><td class="num">t = 3.11 (+2.79 &deg;C)</td><td class="num">Cohen&rsquo;s d = 1.97</td><td class="num">p = 0.0249</td></tr>
+          <tr><td class="strong">Welch t-test: Permanent Pasture vs. Irrigated Turf</td><td class="num">n = 5 vs. 4</td><td class="num">t = &minus;0.50 (&minus;0.55 &deg;C)</td><td class="num">Cohen&rsquo;s d = &minus;0.32</td><td class="num">p = 0.6336 (n.s.)</td></tr>
+          <tr><td class="strong">Welch t-test: Natural Regen vs. Pine Plantation (Yr 6–9+)</td><td class="num">n = 5 vs. 5</td><td class="num">t = &minus;0.32 (&minus;0.17 &deg;C)</td><td class="num">Cohen&rsquo;s d = &minus;0.20</td><td class="num">p = 0.7587 (n.s.)</td></tr>
+          <tr><td class="strong">OLS Regression (&Delta;LST ~ NDVI): Full Sample vs. Green Band (0.72–0.88)</td><td class="num">n = 536 / 323</td><td class="num">r = &minus;0.929 / &minus;0.727</td><td class="num">R&sup2; = 0.862 / 0.529</td><td class="num">RMSE 1.50 / 1.40 &deg;C</td></tr>
+          <tr><td class="strong">OLS Regression inside Green Band: NBR / NDMI / Albedo</td><td class="num">n = 323</td><td class="num">r = &minus;0.762 / &minus;0.758 / +0.542</td><td class="num">R&sup2; = 0.580 / 0.575 / 0.294</td><td class="num">RMSE 1.32 / 1.33 / 1.72 &deg;C</td></tr>
+          <tr><td class="strong">Natural Regen Exponential Fits (Yr 0–9+): NDVI / &Delta;LST / &sigma;<sub>T</sub></td><td class="num">5 stands</td><td class="num">&tau; = 2.4 / 3.0 / 7.6 yrs</td><td class="num">R&sup2; = 0.741 / 0.694 / 0.498</td><td class="num">Staggered lag</td></tr>
+          <tr><td class="strong">2024 Summer Drought Amplification: Turf / Pasture vs. Natural Regen</td><td class="num">n = 4 / 5 / 5</td><td class="num">+0.98 / +0.90 vs. +0.52 &deg;C</td><td class="num">~1.9&times; grass spike</td><td class="num">Single-year drought</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="body-p">
+      <strong>QC Cleanup Audit Trail (all 296 raw focal rows preserved in Tab 5 of <em>piedmont_thermal_analysis.xlsx</em>):</strong> (1) <em>Harvest-year lag alignment:</em> re-indexed <em>wood_nat_4</em> peak clear-cut to 2015 and separated two-stage pre-peak clearing on four pine stands (<em>wood_pine_1</em> 2015, <em>appo_pine_2</em> 2016, <em>pedl_pine_1</em> 2016, <em>hard_pine_1</em> 2018–2019) from the Pre-cut baseline (bringing Pre-cut means to &minus;0.07&nbsp;&deg;C natural regen and &minus;0.03&nbsp;&deg;C pine); (2) <em>Rotational tillage separation:</em> moved <em>morven_past_N</em> (within-site &Delta;LST SD = 5.34&nbsp;&deg;C, NDVI 0.305–0.909) out of permanent pasture into <em>Rotational Tillage / Haying</em>; and (3) <em>2026 early-June flag:</em> excluded <em>wood_nat_4</em> 2026 (2026-06-03 early-season / thinning dip, NDVI 0.668) from exponential fits while retaining the raw observation.
+    </p>
+
+    <div class="drawer">
+      <div class="drawer-head">
+        <span class="drawer-title">Interactive Full 22-Site Statistical Suite (fig04-thermal-analysis.html)</span>
+        <div>
+          <button class="btn small primary toggle-drawer" data-src="../src/figures/fig04-thermal-analysis.html" data-h="1050" type="button">Load interactive figure</button>
+          <a class="btn small" href="../src/figures/fig04-thermal-analysis.html" target="_blank" rel="noopener">Standalone &nearr;</a>
+        </div>
+      </div>
+      <div class="drawer-body"></div>
+    </div>
+  </section>
+
+  <!-- ==================== §3 MODIFIED DAISYWORLD EQUATIONS & PSEUDOCODE ==================== -->
+  <section class="app-sec" id="app-daisyworld">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">&sect;3</span>Modified Daisyworld Equations &amp; Pseudocode</h2>
+      <span class="sec-tag">src/models/daisyworld_et_spatial.js · 56 &times; 56 m Spatial ET Grid · 10-Seed &amp; 8-Seed Ensembles</span>
+    </div>
+
+    <p class="body-p">
+      The modified spatial Daisyworld runs on a flat <strong>56 &times; 56 m cellular landscape</strong> (3,136 coupled 1 m&sup2; cells) initialized with 2% random species seeding at bare-soil radiative equilibrium. The five equations and exact step-loop pseudocode below allow complete bit-for-bit replication of Figure 3’s spatial evapotranspiration and disturbance regimes.
+    </p>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 3.1</span>
+        <span class="eq-title">Cell Absorbed Solar Flux and Metabolic Evapotranspiration</span>
+      </div>
+      <div class="eq-formula">F<sub>abs</sub>(x) = S L (1 &minus; &alpha;<sub>k</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; LE(x) = &lambda;<sub>ET,k</sub> &beta;<sub>k</sub>(T(x)) F<sub>abs</sub>(x)</div>
+      <p class="eq-exp">Unlike Watson &amp; Lovelock’s (1983) classic albedo-only model, real canopies are darker than bare soil (&alpha;<sub>k</sub> = 0.14–0.25 vs. &alpha;<sub>bare</sub> = 0.30) yet cool the surface by converting absorbed shortwave radiation into latent heat flux proportional to species physiological activity.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">S, L</dt><dd class="var-def">Baseline solar flux (680 W/m&sup2;) and dimensionless luminosity forcing (e.g., warming ramp L = 0.86 &rarr; 1.14)</dd></div>
+          <div class="var-row"><dt class="var-sym">&alpha;<sub>k</sub></dt><dd class="var-def">Canopy albedo of resident species k at cell x (0.14 cool-adapted to 0.25 warm-adapted; 0.30 bare soil)</dd></div>
+          <div class="var-row"><dt class="var-sym">&lambda;<sub>ET,k</sub></dt><dd class="var-def">Species evapotranspiration partitioning fraction (0.82 cool-adapted to 0.42 warm-adapted; 0 on bare soil)</dd></div>
+          <div class="var-row"><dt class="var-sym">&beta;<sub>k</sub>(T)</dt><dd class="var-def">Dimensionless physiological activity factor in [0, 1] evaluated at local cell temperature T(x)</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 3.2</span>
+        <span class="eq-title">Radiative-Evaporative Equilibrium and 2-D Gaussian Microclimate Diffusion</span>
+      </div>
+      <div class="eq-formula">T<sub>rad</sub>(x) = T<sub>air</sub>(L) + [ F<sub>abs</sub>(x) &minus; LE(x) ] / h<sub>eff</sub> &nbsp;&nbsp;&rarr;&nbsp;&nbsp; T(x, t+1) = (1 &minus; &rho;) T(x, t) + &rho; (G<sub>&sigma;</sub> &ast; T<sub>rad</sub>)(x)</div>
+      <p class="eq-exp">Each 1 m&sup2; cell on the 56 &times; 56 m landscape (3,136 cells) computes its local radiative-evaporative equilibrium temperature, diffuses laterally via a separable 2-D Gaussian kernel (producing nurse-plant cooling of adjacent bare soil), and relaxes smoothly with rate &rho;.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">T<sub>air</sub>(L)</dt><dd class="var-def">Ambient air temperature: 16.5 + 15.0 (L &minus; 1.0) &deg;C</dd></div>
+          <div class="var-row"><dt class="var-sym">h<sub>eff</sub></dt><dd class="var-def">Effective sensible heat-transfer coefficient (21.0 W&middot;m<sup>&minus;2</sup>&middot;K<sup>&minus;1</sup>)</dd></div>
+          <div class="var-row"><dt class="var-sym">G<sub>&sigma;</sub> &ast; T<sub>rad</sub></dt><dd class="var-def">Separable 2-D Gaussian convolution with lateral microclimate diffusion scale &sigma; = 1.5 m (kernel radius 3&sigma;)</dd></div>
+          <div class="var-row"><dt class="var-sym">&rho;</dt><dd class="var-def">Per-step thermal relaxation coefficient (0.55/step)</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 3.3</span>
+        <span class="eq-title">Species Parabolic Thermal Niche Growth Curve</span>
+      </div>
+      <div class="eq-formula">&beta;<sub>k</sub>(T) = max&thinsp;( 0, &nbsp;1 &minus; [ (T &minus; T<sub>opt,k</sub>) / w ]&sup2; )</div>
+      <p class="eq-exp">A pool of N = 12 species spans thermal optima T<sub>opt,k</sub> evenly across 22.0–38.0&nbsp;&deg;C (subsets: N = 2 uses indices {3, 7}; N = 5 uses {1, 3, 5, 7, 9}). Each species performs peak transpiration and growth at T<sub>opt,k</sub> and drops to zero outside &plusmn;w.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">T<sub>opt,k</sub></dt><dd class="var-def">Optimal operating temperature of species k (evenly spaced 22.0–38.0&nbsp;&deg;C)</dd></div>
+          <div class="var-row"><dt class="var-sym">w</dt><dd class="var-def">Thermal niche half-width (default 6.2&nbsp;&deg;C; narrow-niche stress sweeps test 3.2&nbsp;&deg;C)</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 3.4</span>
+        <span class="eq-title">Density-Dependent Mortality and Neighborhood Colonization</span>
+      </div>
+      <div class="eq-formula">p<sub>die</sub>(x) = &gamma;<sub>0</sub> + &gamma;<sub>JC</sub> (n<sub>same</sub> / 8) + &gamma;<sub>stress</sub> (1 &minus; &beta;<sub>k</sub>)&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; p<sub>col</sub>(x) = 1 &minus; exp(&minus;&sum;<sub>s</sub> W<sub>s</sub>(x))</div>
+      <p class="eq-exp">Occupied cells die stochastically from base turnover, conspecific Janzen–Connell neighborhood crowding (preventing trivial single-species takeover), and thermal stress. Bare cells are colonized probabilistically by 8-neighbor local dispersal plus background seed rain weighted by each species’ maximum growth rate r<sub>max,s</sub> and local fitness &beta;<sub>s</sub>(T).</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">&gamma;<sub>0</sub>, &gamma;<sub>JC</sub>, &gamma;<sub>stress</sub></dt><dd class="var-def">Base mortality (0.035), Janzen–Connell conspecific crowding penalty (0.14), and thermal-stress mortality (0.55)</dd></div>
+          <div class="var-row"><dt class="var-sym">n<sub>same</sub></dt><dd class="var-def">Count of the 8 Moore neighbors occupied by the same species k</dd></div>
+          <div class="var-row"><dt class="var-sym">W<sub>s</sub>(x)</dt><dd class="var-def">Effective colonization weight for species s: (local_dispersal &middot; n<sub>s</sub>/8 + seed_rain / N) &middot; r<sub>max,s</sub> &middot; &beta;<sub>s</sub>(T), with local_dispersal = 1.45, seed_rain = 0.016, r<sub>max</sub> = 1.50–1.15</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 3.5</span>
+        <span class="eq-title">Emergent Informational Diversity (Shannon Index)</span>
+      </div>
+      <div class="eq-formula">H&prime; = &minus;&sum;<sub>s: p<sub>s</sub>&gt;0</sub> p<sub>s</sub> ln(p<sub>s</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; N<sub>eff</sub> = exp(H&prime;)</div>
+      <p class="eq-exp">Biodiversity is tracked continuously across living cells via the Shannon entropy index H&prime; and its exponential effective species count N<sub>eff</sub>, separating diverse self-regulating communities (H&prime; &approx; 1.55) from brittle monocultures (H&prime; &rarr; 0).</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">p<sub>s</sub></dt><dd class="var-def">Proportion of living vegetated cells occupied by species s</dd></div>
+          <div class="var-row"><dt class="var-sym">H&prime;, N<sub>eff</sub></dt><dd class="var-def">Shannon informational diversity (nats) and Hill-number effective species richness</dd></div>
+      </dl>
+    </div>
+
+    <div class="algo-box">
+      <div class="algo-title">Algorithm 3.1 // Modified Spatial Evapotranspiration Daisyworld — Single Timestep Pseudocode</div>
+      <ol class="algo-lines">
+        <li><span class="algo-ln">01</span><span><span class="algo-kw">Initialize</span> 56 &times; 56 grid: set all cells bare (occ = &empty;), temp = T<sub>bare</sub>(L<sub>start</sub>); randomly seed 2% of cells across N &isin; {2, 5, 12} species.</span></li>
+        <li><span class="algo-ln">02</span><span><span class="algo-kw">Precompute</span> normalized 1-D Gaussian kernel G<sub>&sigma;</sub> with &sigma; = 1.5 m, radius = &lceil;3&sigma;&rceil; = 5 cells.</span></li>
+        <li><span class="algo-ln">03</span><span><span class="algo-kw">For</span> step t = 0 &hellip; T<sub>max</sub>:</span></li>
+        <li><span class="algo-ln">04</span><span class="i1"><span class="algo-kw">Update</span> solar forcing L(t) (constant until t = 60, then linear ramp L<sub>start</sub> &rarr; L<sub>end</sub>) and ambient T<sub>air</sub>(L).</span></li>
+        <li><span class="algo-ln">05</span><span class="i1"><span class="algo-kw">For each</span> cell x in 1 &hellip; 3,136: <span class="algo-cm">// Radiative-evaporative balance</span></span></li>
+        <li><span class="algo-ln">06</span><span class="i2"><span class="algo-kw">If</span> cell x is bare: F<sub>abs</sub> = S&middot;L&middot;(1 &minus; 0.30); &nbsp;LE = 0</span></li>
+        <li><span class="algo-ln">07</span><span class="i2"><span class="algo-kw">Else</span> (species k): F<sub>abs</sub> = S&middot;L&middot;(1 &minus; &alpha;<sub>k</sub>); &nbsp;&beta; = max(0, 1 &minus; [(T(x) &minus; T<sub>opt,k</sub>)/w]&sup2;); &nbsp;LE = &lambda;<sub>ET,k</sub>&middot;&beta;&middot;F<sub>abs</sub></span></li>
+        <li><span class="algo-ln">08</span><span class="i2">T<sub>rad</sub>(x) &larr; T<sub>air</sub> + (F<sub>abs</sub> &minus; LE) / h<sub>eff</sub></span></li>
+        <li><span class="algo-ln">09</span><span class="i1"><span class="algo-kw">Convolve</span> T<sub>diff</sub> &larr; G<sub>&sigma;</sub> &ast; T<sub>rad</sub> (separable horizontal then vertical pass with edge-clamped boundary).</span></li>
+        <li><span class="algo-ln">10</span><span class="i1"><span class="algo-kw">Relax</span> T(x) &larr; (1 &minus; 0.55)&middot;T(x) + 0.55&middot;T<sub>diff</sub>(x) for all cells; record mean T<sub>s</sub>, &sigma;<sub>T</sub>, mean LE, living cover, and Shannon H&prime;.</span></li>
+        <li><span class="algo-ln">11</span><span class="i1"><span class="algo-kw">For each</span> cell x in 1 &hellip; 3,136: <span class="algo-cm">// Synchronous ecological update</span></span></li>
+        <li><span class="algo-ln">12</span><span class="i2"><span class="algo-kw">If</span> cell x occupied by species k: count conspecific Moore neighbors n<sub>same</sub>; compute p<sub>die</sub> (Eq. 3.4); if rand() &lt; p<sub>die</sub>, set next_occ(x) &larr; &empty;.</span></li>
+        <li><span class="algo-ln">13</span><span class="i2"><span class="algo-kw">Else</span> (cell x is bare): accumulate W<sub>s</sub> = (1.45&middot;n<sub>s</sub>/8 + 0.016/N)&middot;r<sub>max,s</sub>&middot;&beta;<sub>s</sub>(T(x)) over all species s;</span></li>
+        <li><span class="algo-ln">14</span><span class="i3"><span class="algo-kw">If</span> rand() &lt; 1 &minus; exp(&minus;&sum;W<sub>s</sub>): draw colonizer k proportionally to W<sub>k</sub> and set next_occ(x) &larr; k.</span></li>
+        <li><span class="algo-ln">15</span><span class="i1"><span class="algo-kw">Apply</span> stage-3 perturbations when active (host-specific pathogen targeting dominant species at t = 140, or fast-colonizing invasive monoculture).</span></li>
+        <li><span class="algo-ln">16</span><span class="i1"><span class="algo-kw">Commit</span> occ &larr; next_occ.</span></li>
+      </ol>
+    </div>
+
+    <h3 class="sub-h">Table 3.1 — 10-Seed Warming Ramp &amp; 8-Seed Perturbation Ensemble Results</h3>
+    <div class="tbl-wrap">
+      <table class="dt">
+        <thead>
+          <tr>
+            <th>Experiment / Scenario</th>
+            <th class="num">Seeds</th>
+            <th class="num">Min Cover</th>
+            <th class="num">End Cover</th>
+            <th class="num">Peak / End T<sub>s</sub> (&deg;C)</th>
+            <th class="num">Latent Heat LE (W/m&sup2;)</th>
+            <th class="num">Outcome / Crash Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="strong">Warming Ramp (L = 0.86 &rarr; 1.14) — N = 2 Species</td><td class="num">10</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">44.4 &deg;C (end)</td><td class="num">160 (mean)</td><td class="num">100% collapse</td></tr>
+          <tr><td class="strong">Warming Ramp (L = 0.86 &rarr; 1.14) — N = 5 Species</td><td class="num">10</td><td class="num">55.1%</td><td class="num">74.8%</td><td class="num">36.8 &deg;C (end)</td><td class="num">242 (mean)</td><td class="num">0% collapse</td></tr>
+          <tr><td class="strong">Warming Ramp (L = 0.86 &rarr; 1.14) — N = 12 Species</td><td class="num">10</td><td class="num">64.2%</td><td class="num">82.4%</td><td class="num">35.5 &deg;C (end)</td><td class="num">255 (mean)</td><td class="num">0% collapse (&minus;9.0 &deg;C)</td></tr>
+          <tr><td class="strong">Host-Specific Pathogen — Low Richness (N = 2)</td><td class="num">8</td><td class="num">21.6%</td><td class="num">82.4%</td><td class="num">35.79 &deg;C (peak)</td><td class="num">34.7 (min)</td><td class="num">22.0% peak infected</td></tr>
+          <tr><td class="strong">Host-Specific Pathogen — Diverse Guild (N = 12)</td><td class="num">8</td><td class="num">78.7%</td><td class="num">89.1%</td><td class="num">29.38 &deg;C (peak)</td><td class="num">208.3 (min)</td><td class="num">5.6% peak infected</td></tr>
+          <tr><td class="strong">Invasive Opportunist — Native Guild (t = 190 &rarr; 600)</td><td class="num">8</td><td class="num">85.8%</td><td class="num">73.2%</td><td class="num">25.02 &rarr; 37.01 &deg;C</td><td class="num">249.3 &rarr; 200.7</td><td class="num">0% dieoff (H&prime; = 1.55)</td></tr>
+          <tr><td class="strong">Invasive Opportunist — Invaded Monoculture (t = 190 &rarr; 600)</td><td class="num">8</td><td class="num">95.9%</td><td class="num">0.0%</td><td class="num">24.39 &rarr; 44.77 &deg;C</td><td class="num">278.7 &rarr; 0.0</td><td class="num">100% collapse (H&prime; = 0)</td></tr>
+          <tr><td class="strong">Narrow Niche Width Sweep (w = 3.2 &deg;C, N = 2)</td><td class="num">8</td><td class="num">0.0%</td><td class="num">79.2%</td><td class="num">36.35 &deg;C (mean)</td><td class="num">&mdash;</td><td class="num">100% crash &lt;20% cov</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="drawer">
+      <div class="drawer-head">
+        <span class="drawer-title">Interactive Ensemble Explorer · Biodiversity Buffering &amp; Niche Regimes (fig02-v2-summary.html)</span>
+        <div>
+          <button class="btn small primary toggle-drawer" data-src="../src/figures/fig02-v2-summary.html" data-h="860" type="button">Load interactive figure</button>
+          <a class="btn small" href="../src/figures/fig02-v2-summary.html" target="_blank" rel="noopener">Standalone &nearr;</a>
+        </div>
+      </div>
+      <div class="drawer-body"></div>
+    </div>
+  </section>
+
+  <!-- ==================== §4 REGIONAL SEGMENTATION USING ALPHAEARTH EMBEDDINGS ==================== -->
+  <section class="app-sec" id="app-regional">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">&sect;4</span>Regional Segmentation Using AlphaEarth Embeddings</h2>
+      <span class="sec-tag">AlphaEarth 64-D (arXiv:2507.22291) · 13,287.4 km&sup2; · 19,494,010 1 m Crowns</span>
+    </div>
+
+    <p class="body-p">
+      Extending reference-trajectory embedding concepts (cf. Heiman et al., 2026, <em>arXiv:2605.05547</em>, which measures static cosine similarity to persistent reference forests), I computed 9-year per-pixel temporal velocity slopes in Google DeepMind’s 10 m 64-D AlphaEarth Foundations embedding space (Brown et al., 2025, <em>arXiv:2507.22291</em>), subtract background mature-control drift, orthogonalize standing-forest maturation via Gram–Schmidt, and pair the resulting 6-class segmentation with 19.49M watershed-segmented 1 m Meta/WRI tree crowns.
+    </p>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 4.1</span>
+        <span class="eq-title">Per-Pixel 9-Year OLS Temporal Velocity Vector</span>
+      </div>
+      <div class="eq-formula">&beta;<sub>i</sub> = [ &sum;<sub>t=2017..2025</sub> (t &minus; 2021) e<sub>i,t</sub> ] / [ &sum;<sub>t=2017..2025</sub> (t &minus; 2021)&sup2; ] &nbsp;&isin; &Ropf;<sup>64</sup></div>
+      <p class="eq-exp">Across two contiguous UTM Zone 17N tiles covering Central Virginia (EPSG:32617 [663,840, 4,096,000, 745,760, 4,259,840 m]; 13,287.4 km&sup2; valid land), annual 10 m AlphaEarth Foundations embeddings (bands A00–A63; Brown et al., 2025, arXiv:2507.22291) are compressed into a linear 9-year temporal slope vector at every pixel.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">e<sub>i,t</sub></dt><dd class="var-def">Unit-normalized 64-dimensional AlphaEarth embedding vector at 10 m pixel i in year t (2017–2025)</dd></div>
+          <div class="var-row"><dt class="var-sym">t &minus; 2021</dt><dd class="var-def">Mean-centered year index spanning {&minus;4, &minus;3, &hellip;, +4}; denominator &sum;(t &minus; 2021)&sup2; = 60</dd></div>
+          <div class="var-row"><dt class="var-sym">&beta;<sub>i</sub></dt><dd class="var-def">Per-pixel 64-D temporal velocity vector (units: embedding units / year)</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 4.2</span>
+        <span class="eq-title">Mature-Control Background Drift Subtraction</span>
+      </div>
+      <div class="eq-formula">&beta;<sub>i,net</sub> = &beta;<sub>i</sub> &minus; &beta;&#772;<sub>3,drift</sub> &nbsp;&nbsp;where&nbsp;&nbsp; &beta;&#772;<sub>3,drift</sub> = (1 / 18) &sum;<sub>c=1..18</sub> &beta;&#772;<sub>ctrl,c</sub></div>
+      <p class="eq-exp">Undisturbed mature hardwood controls exhibit a coherent background regional drift across 2017–2025 (leave-one-out cosine = 0.7153, mean ||&beta;|| = 0.0240/yr) reflecting shared climate variability and sensor drift. Subtracting this baseline isolates true local ecological trajectory velocity.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">&beta;&#772;<sub>3,drift</sub></dt><dd class="var-def">Mean 64-D temporal slope vector averaged across 18 undisturbed mature hardwood reference controls</dd></div>
+          <div class="var-row"><dt class="var-sym">&beta;<sub>i,net</sub></dt><dd class="var-def">Drift-corrected ecological velocity vector at 10 m pixel i</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 4.3</span>
+        <span class="eq-title">Gram–Schmidt Orthogonalization for Standing-Forest Maturation</span>
+      </div>
+      <div class="eq-formula">v&#770;<sub>2&perp;</sub> = norm&thinsp;( v&#770;<sub>2,net</sub> &minus; (v&#770;<sub>2,net</sub> &middot; v&#770;<sub>1</sub>) v&#770;<sub>1</sub> )</div>
+      <p class="eq-exp">Because raw mid-successional forest thickening (v&#770;<sub>2,net</sub>, anchored on 7 already-green standing stands with 2017 NDVI 0.86–0.91) sits at 71.1&deg; (cos = 0.3245) from clear-cut recovery (v&#770;<sub>1</sub>), Gram–Schmidt orthogonalization projects out the clear-cut component to yield a strictly orthogonal 90&deg; maturation axis.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">v&#770;<sub>1</sub></dt><dd class="var-def">Unit-normalized reference velocity vector from interior-eroded (&minus;15 m) clear-cut regenerating stands (LOO cosine = 0.8416)</dd></div>
+          <div class="var-row"><dt class="var-sym">v&#770;<sub>2,net</sub></dt><dd class="var-def">Unit-normalized drift-corrected velocity vector from 7 intact mid-successional developing stands</dd></div>
+          <div class="var-row"><dt class="var-sym">v&#770;<sub>2&perp;</sub></dt><dd class="var-def">Orthogonalized standing-forest maturation axis (v&#770;<sub>2&perp;</sub> &middot; v&#770;<sub>1</sub> = 0; 7-stand LOO cosine = 0.2484, directly corroborated against Landsat &Delta;LST)</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 4.4</span>
+        <span class="eq-title">Cosine Alignment, Mature-State Proximity, and 6-Class Assignment</span>
+      </div>
+      <div class="eq-formula">cos(&beta;<sub>i,net</sub>, v&#770;<sub>k</sub>) = (&beta;<sub>i,net</sub> &middot; v&#770;<sub>k</sub>) / (||&beta;<sub>i,net</sub>||<sub>2</sub> ||v&#770;<sub>k</sub>||<sub>2</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; m<sub>i,t</sub> = cos(e<sub>i,t</sub>, e&#772;<sub>mature,t</sub>)</div>
+      <p class="eq-exp">Every non-water 10 m pixel is evaluated for directional cosine alignment against &plusmn;v&#770;<sub>1</sub> and &plusmn;v&#770;<sub>2&perp;</sub>, velocity magnitude ||&beta;<sub>i,net</sub>||<sub>2</sub> &ge; &tau;<sub>mag</sub>, and cosine proximity m<sub>i,t</sub> to the mature hardwood centroid (2017&rarr;2025 centroid stability = 0.9814), partitioning all 6,771.8 km&sup2; of active and mature forest into six mutually exclusive classes.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">cos(&beta;<sub>i,net</sub>, v&#770;<sub>k</sub>)</dt><dd class="var-def">Signed directional similarity in [&minus;1, +1] against reference axis k &isin; {1, 2&perp;}</dd></div>
+          <div class="var-row"><dt class="var-sym">m<sub>i,t</sub></dt><dd class="var-def">Cosine similarity between pixel i in year t and the 18-control mature hardwood centroid e&#772;<sub>mature,t</sub></dd></div>
+          <div class="var-row"><dt class="var-sym">Classes 1–6</dt><dd class="var-def">+V1 Clear-cut recovering; &minus;V1 Clear-cut not recovering; +V2&perp; Developing forest; &minus;V2&perp; Simplifying forest; +V3 Mature stable (m &ge; 0.80, static); &minus;V3 Departure from mature (m<sub>2017</sub> &ge; 0.80 ejected out of equilibrium)</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 4.5</span>
+        <span class="eq-title">1 m Meta/WRI Canopy Height Watershed Segmentation</span>
+      </div>
+      <div class="eq-formula">CHM<sub>smooth</sub> = G<sub>&sigma;=1.2m</sub> &ast; CHM<sub>1m</sub> &nbsp;&rarr;&nbsp; C<sub>id</sub> = watershed(&minus;CHM<sub>smooth</sub>, local_max<sub>5&times;5m</sub>)</div>
+      <p class="eq-exp">All eight zoom-9 Meta/WRI Global 1 m CHM COGs (Tolan et al., 2024; ~2018–2020 RGB epoch) were reprojected to EPSG:32617 at 1.0 m across 3,200 halo-padded (24 m overlap) chunks (13.42 billion pixels, 265.8 s on 24 cores), isolating 19,494,010 individual tree crowns (&ge; 2 m height, &ge; 9 m&sup2; area) that each inherit the majority 6-class trajectory of their underlying 10 m pixels as structural height context.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">CHM<sub>1m</sub></dt><dd class="var-def">1.0 m native Meta/WRI Global Canopy Height Model raster (m above ground)</dd></div>
+          <div class="var-row"><dt class="var-sym">G<sub>&sigma;=1.2m</sub></dt><dd class="var-def">Gaussian smoothing filter (&sigma; = 1.2 m) suppressing sub-crown foliage noise before treetop detection</dd></div>
+          <div class="var-row"><dt class="var-sym">local_max<sub>5&times;5m</sub></dt><dd class="var-def">5 &times; 5 m local maxima seeds driving inverted-height watershed crown delineation</dd></div>
+      </dl>
+    </div>
+
+    <div class="sys-diag-plate" id="diag-embeddings">
+      <div class="sys-diag-bar">
+        <span class="sys-diag-kicker">Systems Architecture B // Geospatial Embedding Segmentation &amp; 1 m Crown Pipeline</span>
+        <div class="sys-diag-actions">
+          <a href="../src/figures/diag02-embedding-segmentation-pipeline.html" target="_blank" rel="noopener">Open standalone &nearr;</a>
+        </div>
+      </div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 464" width="100%" role="img" aria-label="Computational systems diagram of the 64-D AlphaEarth embedding segmentation and 1 m crown pipeline" class="sys-diag-svg">
+  <style>
+    .sd-bg { fill: var(--sd-bg, #ffffff); }
+    .sd-frame { fill: none; stroke: var(--sd-frame, #d6d6d3); stroke-width: 1; }
+    .sd-group { fill: none; stroke: var(--sd-group, #8d8d8a); stroke-width: 1; stroke-dasharray: 2 3; }
+    .sd-glabel { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 9.5px; font-weight: 500; letter-spacing: 0.08em; fill: var(--sd-ink, #141414); }
+    .sd-clabel { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 9px; font-weight: 400; letter-spacing: 0.08em; fill: var(--sd-muted, #6a6a67); }
+    .sd-card { fill: var(--sd-card, #efefef); }
+    .sd-icon { fill: none; stroke: var(--sd-icon, #555552); stroke-width: 1.15; }
+    .sd-title { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 9.5px; font-weight: 500; letter-spacing: 0.07em; fill: var(--sd-ink, #141414); }
+    .sd-sub { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 9px; font-weight: 400; letter-spacing: 0.06em; fill: var(--sd-muted, #5c5c59); }
+    .sd-body { font-family: "EB Garamond", Georgia, "Times New Roman", serif; font-size: 12.2px; font-weight: 400; fill: var(--sd-body, #484845); }
+    .sd-tag { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 8.6px; font-weight: 400; letter-spacing: 0.14em; fill: var(--sd-muted, #5c5c59); }
+    .sd-edge { fill: none; stroke: var(--sd-edge, #878784); stroke-width: 1.15; }
+    .sd-edge-dash { fill: none; stroke: var(--sd-edge, #878784); stroke-width: 1.15; stroke-dasharray: 3 3; }
+    .sd-marker { fill: var(--sd-edge, #878784); stroke: none; }
+  </style>
+  <defs>
+    <marker id="arr-d2" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7 4 L 0 7 z" class="sd-marker"/>
+    </marker>
+  </defs>
+  <rect class="sd-bg" x="0" y="0" width="1060" height="464"/>
+  <rect class="sd-frame" x="14" y="14" width="1032" height="436"/>
+  <text class="sd-glabel" x="234" y="49">EMBEDDING TRAJECTORY ENGINE</text>
+  <text class="sd-clabel" x="514" y="49">CALIBRATION: 18 MATURE CONTROLS (DRIFT SUBTRACTION)</text>
+  <rect class="sd-group" x="234" y="59" width="410" height="377"/>
+  <rect class="sd-group" x="238" y="63" width="402" height="369"/>
+  <text class="sd-glabel" x="880" y="49">CORROBORATION &amp; TRIAGE</text>
+  <rect class="sd-group" x="690" y="59" width="340" height="377"/>
+  <g>
+  <rect class="sd-card" x="30.0" y="59.0" width="170.0" height="122.0" rx="4"/>
+  <circle class="sd-icon" cx="49.5" cy="78.5" r="6.5"/>
+  <text class="sd-title" x="63.0" y="82.2">EMBEDDING FIELD</text>
+  <text class="sd-sub" x="43.0" y="99.0">// ALPHAEARTH 64-D</text>
+  <text class="sd-body" x="43.0" y="115.0">annual 10 m vectors A00–A63</text>
+  <text class="sd-body" x="43.0" y="130.8">across 13,287 km² Central VA</text>
+  <text class="sd-body" x="43.0" y="146.6">(2017–2025, UTM 17N)</text>
+  <text class="sd-tag" x="43.0" y="168.5">LEARNED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="30.0" y="197.0" width="170.0" height="122.0" rx="4"/>
+  <rect class="sd-icon" x="43.0" y="210.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="63.0" y="220.2">PRE-PROCESSOR</text>
+  <text class="sd-sub" x="43.0" y="237.0">// OLS SLOPE SOLVER</text>
+  <text class="sd-body" x="43.0" y="253.0">fits 9-yr linear temporal</text>
+  <text class="sd-body" x="43.0" y="268.8">velocity βi ∈ ℝ⁶⁴ at every</text>
+  <text class="sd-body" x="43.0" y="284.6">valid non-water 10 m pixel</text>
+  <text class="sd-tag" x="43.0" y="306.5">ESTIMATED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="30.0" y="335.0" width="170.0" height="101.0" rx="4"/>
+  <polygon class="sd-icon" points="49.5,347.3 56.7,354.5 49.5,361.7 42.3,354.5"/>
+  <text class="sd-title" x="63.0" y="358.2">REFERENCE POLYGONS</text>
+  <text class="sd-sub" x="43.0" y="375.0">// V1 · V2 · V3 ANCHORS</text>
+  <text class="sd-body" x="43.0" y="391.0">eroded clear-cut, developing,</text>
+  <text class="sd-body" x="43.0" y="406.8">and mature control stands</text>
+  <text class="sd-tag" x="43.0" y="423.5">EMPIRICAL</text>
+</g>
+  <g>
+  <rect class="sd-card" x="252.0" y="77.0" width="180.0" height="162.0" rx="4"/>
+  <rect class="sd-icon" x="265.0" y="90.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="285.0" y="100.2">DRIFT SUBTRACTION</text>
+  <text class="sd-sub" x="265.0" y="117.0">// MATURE BASELINE</text>
+  <text class="sd-body" x="265.0" y="133.0">removes coherent climate</text>
+  <text class="sd-body" x="265.0" y="148.8">and sensor drift (β3,drift,</text>
+  <text class="sd-body" x="265.0" y="164.6">LOO = 0.72) across 18</text>
+  <text class="sd-body" x="265.0" y="180.4">mature hardwood controls</text>
+  <text class="sd-tag" x="265.0" y="226.5">CALIBRATED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="252.0" y="255.0" width="180.0" height="162.0" rx="4"/>
+  <circle class="sd-icon" cx="271.5" cy="274.5" r="6.5"/>
+  <text class="sd-title" x="285.0" y="278.2">MATURE PROXIMITY</text>
+  <text class="sd-sub" x="265.0" y="295.0">// STATE SPACE DISTANCE</text>
+  <text class="sd-body" x="265.0" y="311.0">computes 2017–2025 cosine</text>
+  <text class="sd-body" x="265.0" y="326.8">similarity to mature control</text>
+  <text class="sd-body" x="265.0" y="342.6">centroid (r = 0.981 stable)</text>
+  <text class="sd-tag" x="265.0" y="404.5">MEASURED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="450.0" y="77.0" width="180.0" height="162.0" rx="4"/>
+  <rect class="sd-icon" x="463.0" y="90.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="483.0" y="100.2">ORTHOGONALIZER</text>
+  <text class="sd-sub" x="463.0" y="117.0">// GRAM–SCHMIDT BASIS</text>
+  <text class="sd-body" x="463.0" y="133.0">projects clear-cut vector V1</text>
+  <text class="sd-body" x="463.0" y="148.8">out of mid-successional V2</text>
+  <text class="sd-body" x="463.0" y="164.6">(71.1° → 90°) to isolate</text>
+  <text class="sd-body" x="463.0" y="180.4">standing thickening V2⊥</text>
+  <text class="sd-tag" x="463.0" y="226.5">ORTHOGONALIZED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="450.0" y="255.0" width="180.0" height="162.0" rx="4"/>
+  <rect class="sd-icon" x="463.0" y="268.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="483.0" y="278.2">CLASSIFIER</text>
+  <text class="sd-sub" x="463.0" y="295.0">// 6-CLASS MUTUAL MAP</text>
+  <text class="sd-body" x="463.0" y="311.0">assigns ±V1, ±V2⊥, ±V3 via</text>
+  <text class="sd-body" x="463.0" y="326.8">cosine alignment &amp; velocity</text>
+  <text class="sd-body" x="463.0" y="342.6">magnitude threshold τ_mag</text>
+  <text class="sd-tag" x="463.0" y="404.5">SEGMENTED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="706.0" y="77.0" width="150.0" height="162.0" rx="4"/>
+  <rect class="sd-icon" x="719.0" y="90.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="739.0" y="100.2">THERMAL CHECK</text>
+  <text class="sd-sub" x="719.0" y="117.0">// LANDSAT ΔLST</text>
+  <text class="sd-body" x="719.0" y="133.0">spot-checks discovered</text>
+  <text class="sd-body" x="719.0" y="148.8">patches (2017–2025);</text>
+  <text class="sd-body" x="719.0" y="164.6">discloses shared B10</text>
+  <text class="sd-body" x="719.0" y="180.4">encoder input</text>
+  <text class="sd-tag" x="719.0" y="226.5">CORROBORATED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="870.0" y="77.0" width="146.0" height="162.0" rx="4"/>
+  <rect class="sd-icon" x="883.0" y="90.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="903.0" y="100.2">BUILT COLLAR</text>
+  <text class="sd-sub" x="883.0" y="117.0">// 362,563 FOOTPRINTS</text>
+  <text class="sd-body" x="883.0" y="133.0">maps 15–100 m Overture</text>
+  <text class="sd-body" x="883.0" y="148.8">+ OSM distance gradient</text>
+  <text class="sd-body" x="883.0" y="164.6">(0.17× → 0.50× ratio)</text>
+  <text class="sd-tag" x="883.0" y="226.5">ANALYZED</text>
+</g>
+  <g>
+  <rect class="sd-card" x="706.0" y="255.0" width="310.0" height="162.0" rx="4"/>
+  <rect class="sd-icon" x="719.0" y="268.0" width="13" height="13" rx="1"/>
+  <text class="sd-title" x="739.0" y="278.2">1 m CROWN CENSUS</text>
+  <text class="sd-sub" x="719.0" y="295.0">// META/WRI CHM WATERSHED SEGMENTATION</text>
+  <text class="sd-body" x="719.0" y="311.0">watershed-segments 19.49M individual tree crowns (2018–2020</text>
+  <text class="sd-body" x="719.0" y="326.8">static CHM) and maps majority 6-class trajectories for high-</text>
+  <text class="sd-body" x="719.0" y="342.6">resolution structural context and 20,000-pixel PCA checks</text>
+  <text class="sd-tag" x="719.0" y="404.5">CONTEXTUALIZED</text>
+</g>
+  <path class="sd-edge" d="M 115 181 L 115 193" marker-end="url(#arr-d2)"/>
+  <path class="sd-edge" d="M 115 335 L 115 323" marker-end="url(#arr-d2)"/>
+  <path class="sd-edge" d="M 200 258 L 218 258"/>
+  <path class="sd-edge" d="M 218 158 L 218 336"/>
+  <path class="sd-edge" d="M 218 158 L 248 158" marker-end="url(#arr-d2)"/>
+  <path class="sd-edge" d="M 218 336 L 248 336" marker-end="url(#arr-d2)"/>
+  <polygon class="sd-marker" points="218.0,252.8 223.2,258.0 218.0,263.2 212.8,258.0"/>
+  <path class="sd-edge" d="M 432 158 L 446 158" marker-end="url(#arr-d2)"/>
+  <path class="sd-edge" d="M 432 336 L 446 336" marker-end="url(#arr-d2)"/>
+  <path class="sd-edge" d="M 540 239 L 540 251" marker-end="url(#arr-d2)"/>
+  <path class="sd-edge-dash" d="M 630 336 L 702 336" marker-end="url(#arr-d2)"/>
+  <polygon class="sd-marker" points="666.0,330.4 671.3,334.3 669.3,340.5 662.7,340.5 660.7,334.3"/>
+  <path class="sd-edge" d="M 860 59 L 860 32 L 115 32 L 115 55" marker-end="url(#arr-d2)"/>
+</svg>
+
+    </div>
+
+    <div class="vis-plate">
+      <div class="vis-kicker">Supplemental Visual Data 4A // Raw Continuous AlphaEarth 64-D Regional Velocity Field (Before 6-Class Thresholding)</div>
+      <p class="vis-cap">Raw signed directional cosine velocity across the entire 164 &times; 82 km Central Virginia footprint (2017–2025; Crameri <em>bam</em> in light mode / <em>vanimo</em> in dark mode: green = ascending recovery velocity, pink = negative divergence/loss, neutral = static equilibrium). Oriented horizontal with North to the left.</p>
+      <img class="vis-full theme-img" data-light="../data/ae_fig4/piedmont_ae_bam_map_horiz.png" data-dark="../data/ae_fig4/piedmont_ae_vanimo_map_horiz.png" src="../data/ae_fig4/piedmont_ae_bam_map_horiz.png" alt="Raw continuous AlphaEarth 64-D regional velocity map across Central Virginia" loading="lazy" />
+    </div>
+
+    <div class="vis-plate">
+      <div class="vis-kicker">Supplemental Visual Data 4B // Orthogonalized Three-Vector Decomposition Across Central Virginia</div>
+      <p class="vis-cap">Raw continuous projection of every 10 m pixel onto each of the three decomposed basis vectors prior to mutually exclusive 6-class assignment: abrupt post-clearcut regrowth (V1), orthogonal standing-forest thickening/simplification (V2&perp;), and mature hardwood attractor stability/departure (V3).</p>
+      <div class="vis-grid-3">
+        <div class="vis-card"><figure><img class="theme-img" data-light="../data/ae_three_vectors/v1_clearcut_bam_horiz.png" data-dark="../data/ae_three_vectors/v1_clearcut_vanimo_horiz.png" src="../data/ae_three_vectors/v1_clearcut_bam_horiz.png" alt="Raw V1 clear-cut recovery vector map" loading="lazy"><figcaption><strong>Vector 1 (&plusmn;V1) · Clear-Cut Axis</strong>LOO cosine = 0.8416. Isolates abrupt harvest regrowth (green) vs. recent clearing/stalled ground (pink).</figcaption></figure></div>
+        <div class="vis-card"><figure><img class="theme-img" data-light="../data/ae_three_vectors/v2_developing_bam_horiz.png" data-dark="../data/ae_three_vectors/v2_developing_vanimo_horiz.png" src="../data/ae_three_vectors/v2_developing_bam_horiz.png" alt="Raw V2 orthogonal standing forest maturation vector map" loading="lazy"><figcaption><strong>Vector 2 (&plusmn;V2&perp;) · Standing Maturation Axis</strong>Orthogonalized 90&deg; to V1 (LOO = 0.2484). Exposes quiet Piedmont thickening vs. Blue Ridge canopy simplification.</figcaption></figure></div>
+        <div class="vis-card"><figure><img class="theme-img" data-light="../data/ae_three_vectors/v3_mature_stability_bam_horiz.png" data-dark="../data/ae_three_vectors/v3_mature_stability_vanimo_horiz.png" src="../data/ae_three_vectors/v3_mature_stability_bam_horiz.png" alt="Raw V3 mature hardwood stability vector map" loading="lazy"><figcaption><strong>Vector 3 (&plusmn;V3) · Mature Equilibrium Axis</strong>Mature centroid stability = 0.9814 (drift LOO = 0.7153). Maps intact mature cores vs. departure.</figcaption></figure></div>
+      </div>
+    </div>
+
+    <div class="vis-plate">
+      <div class="vis-kicker">Supplemental Visual Data 4C // 1 m Meta/WRI Individual Tree Crown Showcases Across All Six Classes</div>
+      <p class="vis-cap">Watershed-segmented individual tree crowns (~2018–2020 Meta/WRI 1 m CHM) colored by their underlying 2017–2025 AlphaEarth 6-class trajectory—providing high-resolution canopy structural context across 1 &times; 1 km showcase windows.</p>
+      <div class="vis-grid-3">
+        <div class="vis-card"><figure><img class="theme-img" data-light="../data/ae_canopy_1m/showcase_1m/crown_rockymount_light.png" data-dark="../data/ae_canopy_1m/showcase_1m/crown_rockymount_dark.png" src="../data/ae_canopy_1m/showcase_1m/crown_rockymount_light.png" alt="Rocky Mount 1m crown showcase" loading="lazy"><figcaption><strong>Class 1 (+V1) · Rocky Mount Wildfire Scar</strong>863 ha post-2016 burn recovering (&minus;5.7&nbsp;&deg;C cooling).</figcaption></figure></div>
+        <div class="vis-card"><figure><img class="theme-img" data-light="../data/ae_canopy_1m/showcase_1m/crown_union_hill_light.png" data-dark="../data/ae_canopy_1m/showcase_1m/crown_union_hill_dark.png" src="../data/ae_canopy_1m/showcase_1m/crown_union_hill_light.png" alt="Union Hill 1m crown showcase" loading="lazy"><figcaption><strong>Class 2 (&minus;V1) · Union Hill Clearings</strong>Recent harvests post-dating the 2018–2020 CHM snapshot.</figcaption></figure></div>
+        <div class="vis-card"><figure><img class="theme-img" data-light="../data/ae_canopy_1m/showcase_1m/crown_campbell_dev_light.png" data-dark="../data/ae_canopy_1m/showcase_1m/crown_campbell_dev_dark.png" src="../data/ae_canopy_1m/showcase_1m/crown_campbell_dev_light.png" alt="Campbell County developing forest 1m crowns" loading="lazy"><figcaption><strong>Class 3 (+V2&perp;) · Campbell Developing Woods</strong>Quiet mid-successional thickening (mean height 12.8 m).</figcaption></figure></div>
+        <div class="vis-card"><figure><img class="theme-img" data-light="../data/ae_canopy_1m/showcase_1m/crown_stuarts_simp_light.png" data-dark="../data/ae_canopy_1m/showcase_1m/crown_stuarts_simp_dark.png" src="../data/ae_canopy_1m/showcase_1m/crown_stuarts_simp_light.png" alt="Stuarts Draft simplifying canopy 1m crowns" loading="lazy"><figcaption><strong>Class 4 (&minus;V2&perp;) · Blue Ridge Simplifying</strong>Tall standing crowns (16.5 m) warming +4.6–5.8&nbsp;&deg;C.</figcaption></figure></div>
+        <div class="vis-card"><figure><img class="theme-img" data-light="../data/ae_canopy_1m/showcase_1m/crown_appo_mature_light.png" data-dark="../data/ae_canopy_1m/showcase_1m/crown_appo_mature_dark.png" src="../data/ae_canopy_1m/showcase_1m/crown_appo_mature_light.png" alt="Appomattox mature stable 1m crowns" loading="lazy"><figcaption><strong>Class 5 (+V3) · Mature Hardwood Stable</strong>Tallest, widest intact crowns (mean top height 17.1 m).</figcaption></figure></div>
+        <div class="vis-card"><figure><img class="theme-img" data-light="../data/ae_canopy_1m/showcase_1m/crown_buck_depart_light.png" data-dark="../data/ae_canopy_1m/showcase_1m/crown_buck_depart_dark.png" src="../data/ae_canopy_1m/showcase_1m/crown_buck_depart_light.png" alt="Buckingham departure from mature 1m crowns" loading="lazy"><figcaption><strong>Class 6 (&minus;V3) · Departure From Mature</strong>Peak internal canopy roughness (&sigma;<sub>H</sub> = 2.50 m).</figcaption></figure></div>
+      </div>
+    </div>
+
+    <h3 class="sub-h">Table 4.1 — Mutually Exclusive 6-Class Segmentation &amp; 19.49 Million Tree Crown Census</h3>
+    <div class="tbl-wrap">
+      <table class="dt">
+        <thead>
+          <tr>
+            <th>Class ID &amp; Regime</th>
+            <th class="num">10 m Area (km&sup2;)</th>
+            <th class="num">Share</th>
+            <th class="num">1 m Crowns</th>
+            <th class="num">Canopy (km&sup2;)</th>
+            <th class="num">Crown &Oslash;</th>
+            <th class="num">Mean Top H</th>
+            <th class="num">Internal <span style="text-transform:none">&sigma;</span><sub>H</sub></th>
+            <th class="num">Mean Elev / Slope</th>
+            <th class="num">Bldg Dist</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="strong"><span class="swatch" style="background:var(--recover)"></span>1 · Clear-cut recovering (+V1)</td><td class="num">509.2</td><td class="num">3.83%</td><td class="num">623,385</td><td class="num">239.0</td><td class="num">19.7 m</td><td class="num">11.49 m</td><td class="num">2.35 m</td><td class="num">193 m / 6.2&deg;</td><td class="num">355 m</td></tr>
+          <tr><td class="strong"><span class="swatch" style="background:var(--neg)"></span>2 · Clear-cut not recovering (&minus;V1)</td><td class="num">779.1</td><td class="num">5.86%</td><td class="num">1,833,609</td><td class="num">605.8</td><td class="num">18.8 m</td><td class="num">13.84 m</td><td class="num">2.26 m</td><td class="num">168 m / 5.0&deg;</td><td class="num">360 m</td></tr>
+          <tr><td class="strong"><span class="swatch" style="background:var(--pos)"></span>3 · Developing forest (+V2&perp;)</td><td class="num">1,014.6</td><td class="num">7.64%</td><td class="num">2,081,863</td><td class="num">902.9</td><td class="num">21.2 m</td><td class="num">12.75 m</td><td class="num">2.41 m</td><td class="num">175 m / 5.4&deg;</td><td class="num">300 m</td></tr>
+          <tr><td class="strong"><span class="swatch" style="background:var(--simp)"></span>4 · Simplifying forest (&minus;V2&perp;)</td><td class="num">148.1</td><td class="num">1.11%</td><td class="num">267,976</td><td class="num">140.8</td><td class="num">23.8 m</td><td class="num">16.48 m</td><td class="num">2.39 m</td><td class="num">410 m / 11.2&deg;</td><td class="num">570 m</td></tr>
+          <tr><td class="strong"><span class="swatch" style="background:var(--mature)"></span>5 · Mature stable (+V3)</td><td class="num">3,782.1</td><td class="num">28.46%</td><td class="num">7,459,563</td><td class="num">3,949.8</td><td class="num">23.9 m</td><td class="num">17.14 m</td><td class="num">2.30 m</td><td class="num">284 m / 9.3&deg;</td><td class="num">480 m</td></tr>
+          <tr><td class="strong"><span class="swatch" style="background:var(--depart)"></span>6 · Departure from mature (&minus;V3)</td><td class="num">538.7</td><td class="num">4.05%</td><td class="num">920,276</td><td class="num">432.6</td><td class="num">22.4 m</td><td class="num">15.49 m</td><td class="num">2.50 m</td><td class="num">199 m / 6.4&deg;</td><td class="num">340 m</td></tr>
+          <tr><td class="strong"><span class="swatch" style="background:#b8bec5"></span>0 · Neutral / non-forest / edge trees</td><td class="num">6,515.6</td><td class="num">49.04%</td><td class="num">6,307,338</td><td class="num">2,160.7</td><td class="num">18.9 m</td><td class="num">12.65 m</td><td class="num">2.14 m</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+          <tr class="total-row"><td>Total Central Virginia Footprint</td><td class="num">13,287.4</td><td class="num">100.0%</td><td class="num">19,494,010</td><td class="num">8,431.6</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="body-p">
+      <strong>Geospatial PCA (n = 20,000 stratified active pixels):</strong> PC1 explains <strong>30.2%</strong> and PC2 explains <strong>22.0%</strong> (52.2% combined) across 7 static covariates (canopy height, 500 m forest matrix, elevation, slope, building distance, built density, river distance). Every individual static covariate correlates weakly with trajectory polarity (<strong>|r| &le; 0.1807</strong>, R&sup2; &le; 3.3%), consistent with Foster et al. (2003): land-use history and disturbance timing—not static physiography—govern modern trajectories.
+    </p>
+
+    <div class="drawer">
+      <div class="drawer-head">
+        <span class="drawer-title">Interactive Regional PCA &amp; Velocity Explorer (fig04-regional-alphaearth.html)</span>
+        <div>
+          <button class="btn small primary toggle-drawer" data-src="../src/figures/fig04-regional-alphaearth.html" data-h="1960" type="button">Load interactive figure</button>
+          <a class="btn small" href="../src/figures/fig04-regional-alphaearth.html" target="_blank" rel="noopener">Standalone &nearr;</a>
+        </div>
+      </div>
+      <div class="drawer-body"></div>
+    </div>
+  </section>
+
+  <!-- ==================== §5 POSITIVE DEVIANCE ==================== -->
+  <section class="app-sec" id="app-built-collar">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">&sect;5</span>Positive Deviance</h2>
+      <span class="sec-tag">362,563 Merged Overture + OSM Footprints · 15–100 m Built Collar</span>
+    </div>
+
+    <p class="body-p">
+      To test whether ecological self-organization persists right beside built infrastructure—and to isolate counter-examples where parcels cool rapidly within construction setbacks—I merged 362,563 Overture Maps and OpenStreetMap building polygons across Central Virginia and analyzed active velocity balance as a function of building proximity.
+    </p>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 5.1</span>
+        <span class="eq-title">Euclidean Distance to Merged Building Footprints</span>
+      </div>
+      <div class="eq-formula">d<sub>bldg</sub>(x) = min<sub>y : B(y)=1</sub> || x &minus; y ||<sub>2</sub></div>
+      <p class="eq-exp">All 362,563 Overture Maps and OpenStreetMap building polygons across Central Virginia were merged and rasterized onto the 10 m UTM 17N grid to compute exact Euclidean distance from every landscape pixel to its nearest built structure.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">B(y)</dt><dd class="var-def">Binary building indicator mask (1 if 10 m pixel y intersects a merged Overture/OSM footprint, else 0)</dd></div>
+          <div class="var-row"><dt class="var-sym">d<sub>bldg</sub>(x)</dt><dd class="var-def">Exact Euclidean distance in meters from pixel x to the nearest building footprint</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 5.2</span>
+        <span class="eq-title">Exterior Built-Adjacent Collar Annulus (Edge-Bleed Masked)</span>
+      </div>
+      <div class="eq-formula">C<sub>15–100</sub> = { x : 15 m &le; d<sub>bldg</sub>(x) &le; 100 m }</div>
+      <p class="eq-exp">Excluding 0–15 m directly adjacent to building roofs removes mixed-pixel spectral edge bleed while isolating the 2,653.5 km&sup2; built-adjacent setback and landscape-management collar.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">C<sub>15–100</sub></dt><dd class="var-def">Morphological exterior annulus spanning 15 m to 100 m around all 362,563 building footprints (2,653.5 km&sup2;)</dd></div>
+      </dl>
+    </div>
+
+    <div class="eq-single">
+      <div class="eq-head">
+        <span class="eq-num">Eq. 5.3</span>
+        <span class="eq-title">Distance-Band Recovery-to-Loss Ratio and Patch Discovery</span>
+      </div>
+      <div class="eq-formula">&rho;<sub>b</sub> = A<sub>up,b</sub> / A<sub>down,b</sub> &nbsp;&nbsp;|&nbsp;&nbsp; P<sub>j</sub> = 8-connected components &ge; 100 px (1.0 ha) inside C<sub>15–100</sub></div>
+      <p class="eq-exp">Active velocity balance is summarized across four building-distance bands (15–100 m, 100–500 m, 500–2,000 m, &gt;2,000 m), and contiguous positive-deviant patches (&ge; 1.0 ha) inside the 15–100 m collar are ranked by mean recovery score and spot-checked with 2017–2025 Landsat &Delta;LST and 10 m Sentinel-2 RGB imagery.</p>
+      <dl class="var-list">
+          <div class="var-row"><dt class="var-sym">&rho;<sub>b</sub></dt><dd class="var-def">Active recovery-to-loss area ratio in distance band b (steps down from 0.50&times; beyond 2,000 m to 0.17&times; inside 15–100 m)</dd></div>
+          <div class="var-row"><dt class="var-sym">A<sub>up,b</sub>, A<sub>down,b</sub></dt><dd class="var-def">Total actively ascending vs. actively losing land area in band b (km&sup2;)</dd></div>
+          <div class="var-row"><dt class="var-sym">P<sub>j</sub></dt><dd class="var-def">Contiguous 8-connected positive-deviant patches &ge; 100 pixels (1.0 ha) extracted inside C<sub>15–100</sub></dd></div>
+      </dl>
+    </div>
+
+    <h3 class="sub-h">Table 5.1 — Active Velocity Balance by Building-Distance Band</h3>
+    <div class="tbl-wrap">
+      <table class="dt">
+        <thead>
+          <tr>
+            <th>Building Distance Band</th>
+            <th class="num">Total Valid (km&sup2;)</th>
+            <th class="num">Trending Up (km&sup2;)</th>
+            <th class="num">Up %</th>
+            <th class="num">Trending Down (km&sup2;)</th>
+            <th class="num">Down %</th>
+            <th class="num">Up / Down Ratio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="strong">15–100 m (Built-Adjacent Collar)</td><td class="num">2,653.5</td><td class="num">45.7</td><td class="num">1.72%</td><td class="num">265.0</td><td class="num">9.99%</td><td class="num">0.17&times;</td></tr>
+          <tr><td class="strong">100–500 m (Exurban / Edge)</td><td class="num">7,140.2</td><td class="num">297.9</td><td class="num">4.17%</td><td class="num">932.6</td><td class="num">13.06%</td><td class="num">0.32&times;</td></tr>
+          <tr><td class="strong">500–2,000 m (Rural Matrix)</td><td class="num">2,756.3</td><td class="num">176.2</td><td class="num">6.39%</td><td class="num">437.7</td><td class="num">15.88%</td><td class="num">0.40&times;</td></tr>
+          <tr><td class="strong">&gt; 2,000 m (Deep Forest / Ridge)</td><td class="num">143.1</td><td class="num">4.0</td><td class="num">2.80%</td><td class="num">8.0</td><td class="num">5.60%</td><td class="num">0.50&times;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="vis-plate">
+      <div class="vis-kicker">Supplemental Visual Data 5A // Full-Region Built-Adjacency Collar Highlight (15–100 m at 100% Saturation)</div>
+      <p class="vis-cap">Raw 164 &times; 82 km Central Virginia velocity map with distant areas (&gt;100 m from structures) dimmed to 18% opacity so the 2,653.5 km&sup2; built-adjacent collar stands out clearly (green = 45.7 km&sup2; recovering; pink = 265.0 km&sup2; losing).</p>
+      <img class="vis-full theme-img" data-light="../data/ae_built_deviance/central_va_built_collar_highlight_light_horiz.png" data-dark="../data/ae_built_deviance/central_va_built_collar_highlight_dark_horiz.png" src="../data/ae_built_deviance/central_va_built_collar_highlight_light_horiz.png" alt="Built-adjacent 15-100 m collar highlight map across Central Virginia" loading="lazy" />
+    </div>
+
+    <h3 class="sub-h">Supplemental Visual Data 5B — Top Five Built-Adjacent Positive-Deviant Patches (1.2 &times; 1.2 km Windows)</h3>
+    <div class="patch-stack">
+      <article class="patch-row">
+        <div class="patch-head">
+          <span class="patch-title">#1 &middot; Charlotte County (1.49 ha)</span>
+          <span class="patch-meta">37.2132&deg;N, 78.7064&deg;W &middot; &Delta;LST +6.7 &rarr; -0.2&nbsp;&deg;C (<strong>-6.89&nbsp;&deg;C</strong>) &middot; NDVI 0.42 &rarr; 0.89</span>
+        </div>
+        <div class="patch-trio">
+          <figure><img src="../data/ae_built_deviance/ba_pos_1_2017_rgb.png" alt="Patch #1 2017 true color" loading="lazy"><figcaption>2017 RGB</figcaption></figure>
+          <figure><img src="../data/ae_built_deviance/ba_pos_1_2025_rgb.png" alt="Patch #1 2025 true color" loading="lazy"><figcaption>2025 RGB</figcaption></figure>
+          <figure><img class="theme-img" data-light="../data/ae_built_deviance/ba_pos_1_bam.png" data-dark="../data/ae_built_deviance/ba_pos_1_vanimo.png" src="../data/ae_built_deviance/ba_pos_1_bam.png" alt="Patch #1 10 m AlphaEarth velocity" loading="lazy"><figcaption>10 m AlphaEarth Velocity</figcaption></figure>
+        </div>
+      </article>
+      <article class="patch-row">
+        <div class="patch-head">
+          <span class="patch-title">#2 &middot; Cumberland County (3.44 ha)</span>
+          <span class="patch-meta">37.3962&deg;N, 78.3616&deg;W &middot; &Delta;LST +7.6 &rarr; -3.8&nbsp;&deg;C (<strong>-11.35&nbsp;&deg;C</strong>) &middot; NDVI 0.67 &rarr; 0.86</span>
+        </div>
+        <div class="patch-trio">
+          <figure><img src="../data/ae_built_deviance/ba_pos_2_2017_rgb.png" alt="Patch #2 2017 true color" loading="lazy"><figcaption>2017 RGB</figcaption></figure>
+          <figure><img src="../data/ae_built_deviance/ba_pos_2_2025_rgb.png" alt="Patch #2 2025 true color" loading="lazy"><figcaption>2025 RGB</figcaption></figure>
+          <figure><img class="theme-img" data-light="../data/ae_built_deviance/ba_pos_2_bam.png" data-dark="../data/ae_built_deviance/ba_pos_2_vanimo.png" src="../data/ae_built_deviance/ba_pos_2_bam.png" alt="Patch #2 10 m AlphaEarth velocity" loading="lazy"><figcaption>10 m AlphaEarth Velocity</figcaption></figure>
+        </div>
+      </article>
+      <article class="patch-row">
+        <div class="patch-head">
+          <span class="patch-title">#3 &middot; Charlotte County (2.13 ha)</span>
+          <span class="patch-meta">37.0356&deg;N, 78.8590&deg;W &middot; &Delta;LST +3.5 &rarr; -0.4&nbsp;&deg;C (<strong>-3.98&nbsp;&deg;C</strong>) &middot; NDVI 0.69 &rarr; 0.86</span>
+        </div>
+        <div class="patch-trio">
+          <figure><img src="../data/ae_built_deviance/ba_pos_3_2017_rgb.png" alt="Patch #3 2017 true color" loading="lazy"><figcaption>2017 RGB</figcaption></figure>
+          <figure><img src="../data/ae_built_deviance/ba_pos_3_2025_rgb.png" alt="Patch #3 2025 true color" loading="lazy"><figcaption>2025 RGB</figcaption></figure>
+          <figure><img class="theme-img" data-light="../data/ae_built_deviance/ba_pos_3_bam.png" data-dark="../data/ae_built_deviance/ba_pos_3_vanimo.png" src="../data/ae_built_deviance/ba_pos_3_bam.png" alt="Patch #3 10 m AlphaEarth velocity" loading="lazy"><figcaption>10 m AlphaEarth Velocity</figcaption></figure>
+        </div>
+      </article>
+      <article class="patch-row">
+        <div class="patch-head">
+          <span class="patch-title">#4 &middot; Amherst County (1.65 ha)</span>
+          <span class="patch-meta">37.5591&deg;N, 79.0344&deg;W &middot; &Delta;LST +4.1 &rarr; +1.8&nbsp;&deg;C (<strong>-2.28&nbsp;&deg;C</strong>) &middot; NDVI 0.55 &rarr; 0.87</span>
+        </div>
+        <div class="patch-trio">
+          <figure><img src="../data/ae_built_deviance/ba_pos_4_2017_rgb.png" alt="Patch #4 2017 true color" loading="lazy"><figcaption>2017 RGB</figcaption></figure>
+          <figure><img src="../data/ae_built_deviance/ba_pos_4_2025_rgb.png" alt="Patch #4 2025 true color" loading="lazy"><figcaption>2025 RGB</figcaption></figure>
+          <figure><img class="theme-img" data-light="../data/ae_built_deviance/ba_pos_4_bam.png" data-dark="../data/ae_built_deviance/ba_pos_4_vanimo.png" src="../data/ae_built_deviance/ba_pos_4_bam.png" alt="Patch #4 10 m AlphaEarth velocity" loading="lazy"><figcaption>10 m AlphaEarth Velocity</figcaption></figure>
+        </div>
+      </article>
+      <article class="patch-row">
+        <div class="patch-head">
+          <span class="patch-title">#5 &middot; Cumberland, Cumberland County (1.70 ha)</span>
+          <span class="patch-meta">37.5193&deg;N, 78.2208&deg;W &middot; &Delta;LST +6.1 &rarr; +1.3&nbsp;&deg;C (<strong>-4.81&nbsp;&deg;C</strong>) &middot; NDVI 0.81 &rarr; 0.88</span>
+        </div>
+        <div class="patch-trio">
+          <figure><img src="../data/ae_built_deviance/ba_pos_5_2017_rgb.png" alt="Patch #5 2017 true color" loading="lazy"><figcaption>2017 RGB</figcaption></figure>
+          <figure><img src="../data/ae_built_deviance/ba_pos_5_2025_rgb.png" alt="Patch #5 2025 true color" loading="lazy"><figcaption>2025 RGB</figcaption></figure>
+          <figure><img class="theme-img" data-light="../data/ae_built_deviance/ba_pos_5_bam.png" data-dark="../data/ae_built_deviance/ba_pos_5_vanimo.png" src="../data/ae_built_deviance/ba_pos_5_bam.png" alt="Patch #5 10 m AlphaEarth velocity" loading="lazy"><figcaption>10 m AlphaEarth Velocity</figcaption></figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== §6 QA CAVEATS & REPRODUCIBLE DATA PACKAGES ==================== -->
+  <section class="app-sec" id="app-caveats">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">&sect;6</span>QA Caveats &amp; Reproducible Data Packages</h2>
+      <span class="sec-tag">Methodological Guardrails · Spreadsheets · Data &amp; Vectors</span>
+    </div>
+
+    <div class="caveat-grid">
+      <div class="caveat-card">
+        <h4>1. Modest LOO Coherence on V2&perp; (0.2484)</h4>
+        <p>Unlike abrupt clear-cut recovery (V1 LOO = 0.8416) or mature control drift (V3 LOO = 0.7153), mid-successional intact-forest maturation is subtle in 64-D embedding space (7-stand orthogonalized LOO = 0.2484). Accordingly, the 1,014.6 km&sup2; +V2&perp; footprint is treated as provisional and directly corroborated against 2013–2026 Landsat &Delta;LST, which confirms &minus;0.50 to &minus;4.51&nbsp;&deg;C cooling on +V2&perp; showcases vs. +4.64 to +5.75&nbsp;&deg;C warming on &minus;V2&perp; stands despite flat NDVI &gt; 0.80.</p>
+      </div>
+      <div class="caveat-card">
+        <h4>2. Shared Landsat B10 Input in AlphaEarth Foundations</h4>
+        <p>AlphaEarth Foundations (Brown et al., 2025, <em>arXiv:2507.22291</em>) ingests multi-sensor streams including Landsat 8/9 TOA thermal band B10. Consequently, comparing 10 m AlphaEarth embedding segments against 100 m Landsat C2 L2 &Delta;LST is <strong>not</strong> a strictly independent sensor validation—rather, it unpacks the 64-D embedding space to verify that discovered regional patches exhibit physical surface cooling or warming within the 2017–2025 window.</p>
+      </div>
+      <div class="caveat-card">
+        <h4>3. Built-Collar Construction Confound &amp; 100 m Thermal Scale</h4>
+        <p>Overture Maps and OSM building footprints represent a recent (~2025) snapshot, so structures built during 2017–2025 cleared vegetation inside their own 15–100 m collar and mechanically elevate loss rates; the 0.50&times; &rarr; 0.17&times; gradient is therefore descriptive rather than strictly causal (and the &gt;2,000 m deep-forest band is small at 143.1 km&sup2;). In addition, the top-5 built-collar patches (1.49–3.44 ha) represent top-ranked extremes spanning ~1.5–3.5 native 100 m Landsat thermal pixels.</p>
+      </div>
+      <div class="caveat-card">
+        <h4>4. Static ~2018–2020 Epoch of the Meta/WRI 1 m CHM</h4>
+        <p>The Meta/WRI Global 1 m Canopy Height Model (Tolan et al., 2024) reflects high-resolution RGB imagery acquired predominantly around <strong>2018–2020</strong>. Consequently, Class 2 (<em>Clear-cut not recovering</em>) retains 1.83M pre-harvest crowns with a 13.84 m mean top height where clear-cutting occurred in 2021–2025 after the CHM snapshot. The 1 m crown atlas is therefore presented strictly as high-resolution structural context paired with 2017–2025 dynamic velocity vectors, never as a post-2025 height change map.</p>
+      </div>
+      <div class="caveat-card boundary">
+        <h4>5. Regional Footprint Harmonization (13,287.4 vs. 13,227.2 km&sup2;)</h4>
+        <p>The gross two-tile UTM 17N footprint spans 13,421.8 km&sup2;. Masking open water yields <strong>13,287.4 km&sup2;</strong> valid segmented land (used for Three-Vector and 6-Class totals), while applying the additional &ge;70% dense impervious core mask yields <strong>13,227.2 km&sup2;</strong> core non-urban land (used in the velocity balance and PCA). Both figures are reported consistently with their exact mask definitions.</p>
+      </div>
+      <div class="caveat-card boundary">
+        <h4>6. Small Regime Sample Sizes &amp; Open Public-Data Scope</h4>
+        <p>Multi-site Piedmont comparisons rely on n = 4–5 independent sites per managed regime (n = 1 for rotational tillage; one major drought summer in 2024), so non-significant pairwise tests (e.g., pasture vs. turf, p = 0.634) indicate no statistically distinguishable difference at this sample size rather than strict equivalence. Every observation, raster, and model in Paper 1 derives exclusively from open public Earth observation repositories across Central Virginia.</p>
+      </div>
+    </div>
+
+    <div id="app-downloads">
+      <h3 class="sub-h">Table 6.1 — Reproducible Data Packages &amp; Downloads</h3>
+      <div class="tbl-wrap">
+        <table class="dt">
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Format</th>
+              <th>Description</th>
+              <th class="num">Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="strong">Piedmont Thermal Analysis Workbook</td>
+              <td>XLSX (5 tabs)</td>
+              <td>QC-cleaned 14-year Landsat 8/9 dataset across 22 focal sites + 19 mature controls (536 clean observations + preserved raw Tab 5 audit).</td>
+              <td class="num"><a class="dl-link" href="../data/piedmont_thermal_analysis.xlsx" download>piedmont_thermal_analysis.xlsx &darr;</a></td>
+            </tr>
+            <tr>
+              <td class="strong">Piedmont Regime &amp; Inference Statistics</td>
+              <td>JSON</td>
+              <td>Regime means, variance decomposition, one-way ANOVA (&eta;&sup2;), Welch t-tests, green-parity regressions, and 2024 drought comparisons.</td>
+              <td class="num"><a class="dl-link" href="../data/piedmont_multisite_stats.json" download>piedmont_multisite_stats.json &darr;</a></td>
+            </tr>
+            <tr>
+              <td class="strong">Piedmont Annual Thermal Trajectories</td>
+              <td>JSON</td>
+              <td>Annual 2013–2026 &Delta;LST, NDVI, spatial heterogeneity (&sigma;<sub>T</sub>), and albedo time series for the four showcase trajectories.</td>
+              <td class="num"><a class="dl-link" href="../data/piedmont_diverging_trajectories.json" download>piedmont_diverging_trajectories.json &darr;</a></td>
+            </tr>
+            <tr>
+              <td class="strong">Regional AlphaEarth &amp; 1 m Crown Workbook</td>
+              <td>XLSX (8 tabs)</td>
+              <td>Three-vector LOO diagnostics, 6-class segmentation areas, 19.49M individual 1 m crown census, PCA loadings, and built-collar bands.</td>
+              <td class="num"><a class="dl-link" href="../data/fig04_data_package/spreadsheets/fig04_regional_alphaearth_analysis.xlsx" download>fig04_regional_alphaearth_analysis.xlsx &darr;</a></td>
+            </tr>
+            <tr>
+              <td class="strong">Regional Data Package Manifest</td>
+              <td>Markdown</td>
+              <td>Directory index, CRS/projection specifications, and field definitions for the Central Virginia regional dataset.</td>
+              <td class="num"><a class="dl-link" href="../data/fig04_data_package/README.md" target="_blank" rel="noopener">README.md &nearr;</a></td>
+            </tr>
+            <tr>
+              <td class="strong">AlphaEarth Reference Site Polygons</td>
+              <td>GeoJSON</td>
+              <td>Interior-eroded (&minus;15 m) polygons for the 4 Piedmont natural-regeneration stands and 19 mature hardwood control sites.</td>
+              <td class="num"><a class="dl-link" href="../data/fig04_data_package/vectors/ae_reference_sites.geojson" download>ae_reference_sites.geojson &darr;</a></td>
+            </tr>
+            <tr>
+              <td class="strong">Built-Adjacent Top 10 Patch Geometries</td>
+              <td>GeoJSON</td>
+              <td>Vector footprints and paired thermal/embedding diagnostics for the top 5 positive-deviant and top 5 negative patches inside the 15–100 m collar.</td>
+              <td class="num"><a class="dl-link" href="../data/fig04_data_package/vectors/built_adjacent_top10_patches.geojson" download>built_adjacent_top10_patches.geojson &darr;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <span>Paper 1 Technical Appendix · Nic Lee · December 2026</span>
+    <span>Audited against piedmont_thermal_analysis.xlsx &amp; fig04_regional_alphaearth_analysis.xlsx</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+
+  function syncThemeImages(theme) {
+    document.querySelectorAll("img.theme-img").forEach((img) => {
+      const next = theme === "dark" ? img.dataset.dark : img.dataset.light;
+      if (next && img.getAttribute("src") !== next) img.setAttribute("src", next);
+    });
+  }
+
+  function syncIframeTheme(iframe, theme) {
+    try {
+      const doc = iframe.contentDocument;
+      if (!doc || !doc.documentElement) return;
+      const opp = theme === "dark" ? "light" : "dark";
+      const cb = doc.getElementById("themeBtn");
+      if (cb) { doc.documentElement.dataset.theme = opp; cb.click(); }
+      else { doc.documentElement.dataset.theme = theme; }
+    } catch (_) {}
+  }
+
+  function resizeIframe(iframe) {
+    try {
+      const doc = iframe.contentDocument;
+      if (!doc || !doc.body) return;
+      const el = doc.querySelector("main") || doc.body;
+      const h = Math.ceil(el.getBoundingClientRect().height + 16);
+      if (h > 220 && Math.abs(parseInt(iframe.style.height || "0", 10) - h) > 3) iframe.style.height = h + "px";
+    } catch (_) {}
+  }
+
+  document.querySelectorAll(".toggle-drawer").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const body = btn.closest(".drawer").querySelector(".drawer-body");
+      const open = body.classList.toggle("open");
+      if (open) {
+        btn.textContent = "Collapse figure";
+        if (!body.querySelector("iframe")) {
+          const ifr = document.createElement("iframe");
+          ifr.className = "app-iframe";
+          ifr.style.height = (btn.dataset.h || "900") + "px";
+          ifr.src = btn.dataset.src + "?theme=" + (root.dataset.theme || "light");
+          ifr.addEventListener("load", () => {
+            try {
+              const doc = ifr.contentDocument;
+              if (doc && doc.head && !doc.getElementById("app-embed-css")) {
+                const st = doc.createElement("style");
+                st.id = "app-embed-css";
+                st.textContent = "html,body{overflow:hidden!important;background:transparent!important}.page{max-width:100%!important;padding:0 2px 8px!important;margin:0!important}.mast,#themeBtn{display:none!important}";
+                doc.head.appendChild(st);
+              }
+              syncIframeTheme(ifr, root.dataset.theme || "light");
+              setTimeout(() => resizeIframe(ifr), 180);
+              setTimeout(() => resizeIframe(ifr), 700);
+            } catch (_) {}
+          });
+          body.appendChild(ifr);
+        }
+      } else {
+        btn.textContent = "Load interactive figure";
+        const ifr = body.querySelector("iframe");
+        if (ifr) ifr.remove();
+      }
+    });
+  });
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    themeBtn.textContent = theme === "dark" ? "White page" : "Black page";
+    syncThemeImages(theme);
+    document.querySelectorAll("iframe.app-iframe").forEach((f) => syncIframeTheme(f, theme));
+  }
+  themeBtn.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+  const qt = new URLSearchParams(window.location.search).get("theme");
+  if (qt === "dark" || qt === "light") setTheme(qt);
+
+  const progressBar = document.getElementById("progressBar");
+  const navLinks = Array.from(document.querySelectorAll("#navLinks a"));
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  function onScroll() {
+    const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    progressBar.style.width = Math.min(100, Math.max(0, (window.scrollY / maxS) * 100)).toFixed(2) + "%";
+    let activeId = sections[0] ? sections[0].id : "";
+    for (const sec of sections) if (sec.getBoundingClientRect().top <= 140) activeId = sec.id;
+    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + activeId));
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,949 @@
+[
+  {
+    "site_id": "morven_east",
+    "site_name": "Morven East / Southern Albemarle",
+    "total_qualifying": 24,
+    "top_patches": [
+      {
+        "loss_year": 2015,
+        "year_counts": {
+          "2015": 1331,
+          "2014": 521
+        },
+        "pixels": 1852,
+        "acres": 279.4,
+        "core_radius_px": 10,
+        "core_diam_m": 500,
+        "tc2000_mean": 92.4,
+        "core_lat": 37.96187,
+        "core_lon": -78.44513,
+        "bbox": [
+          -78.45713,
+          37.95837,
+          -78.43788,
+          37.96963
+        ],
+        "ctrl_lat": 37.97138,
+        "ctrl_lon": -78.45037,
+        "ctrl_tc2000": 99.4,
+        "ctrl_dist_m": 1085
+      },
+      {
+        "loss_year": 2015,
+        "year_counts": {
+          "2016": 126,
+          "2015": 1323
+        },
+        "pixels": 1449,
+        "acres": 218.6,
+        "core_radius_px": 8,
+        "core_diam_m": 400,
+        "tc2000_mean": 95.0,
+        "core_lat": 37.95813,
+        "core_lon": -78.45113,
+        "bbox": [
+          -78.46337,
+          37.95188,
+          -78.44537,
+          37.96113
+        ],
+        "ctrl_lat": 37.95038,
+        "ctrl_lon": -78.45637,
+        "ctrl_tc2000": 98.9,
+        "ctrl_dist_m": 936
+      },
+      {
+        "loss_year": 2014,
+        "year_counts": {
+          "2014": 1603
+        },
+        "pixels": 1603,
+        "acres": 241.8,
+        "core_radius_px": 10,
+        "core_diam_m": 500,
+        "tc2000_mean": 93.0,
+        "core_lat": 37.97187,
+        "core_lon": -78.44312,
+        "bbox": [
+          -78.44888,
+          37.96737,
+          -78.42637,
+          37.97888
+        ],
+        "ctrl_lat": 37.97837,
+        "ctrl_lon": -78.44038,
+        "ctrl_tc2000": 100.0,
+        "ctrl_dist_m": 706
+      },
+      {
+        "loss_year": 2014,
+        "year_counts": {
+          "2014": 678,
+          "2015": 173
+        },
+        "pixels": 851,
+        "acres": 128.4,
+        "core_radius_px": 10,
+        "core_diam_m": 500,
+        "tc2000_mean": 89.0,
+        "core_lat": 37.93888,
+        "core_lon": -78.45363,
+        "bbox": [
+          -78.45588,
+          37.93413,
+          -78.44312,
+          37.94338
+        ],
+        "ctrl_lat": 37.94138,
+        "ctrl_lon": -78.45838,
+        "ctrl_tc2000": 93.7,
+        "ctrl_dist_m": 537
+      },
+      {
+        "loss_year": 2015,
+        "year_counts": {
+          "2015": 290
+        },
+        "pixels": 290,
+        "acres": 43.7,
+        "core_radius_px": 7,
+        "core_diam_m": 350,
+        "tc2000_mean": 98.3,
+        "core_lat": 38.00988,
+        "core_lon": -78.49988,
+        "bbox": [
+          -78.50213,
+          38.00812,
+          -78.49613,
+          38.01262
+        ],
+        "ctrl_lat": 38.01038,
+        "ctrl_lon": -78.49338,
+        "ctrl_tc2000": 88.3,
+        "ctrl_dist_m": 652
+      }
+    ]
+  },
+  {
+    "site_id": "woodridge",
+    "site_name": "Woodridge / Secretary's Rd (Albemarle)",
+    "total_qualifying": 36,
+    "top_patches": [
+      {
+        "loss_year": 2015,
+        "year_counts": {
+          "2014": 800,
+          "2015": 1545
+        },
+        "pixels": 2345,
+        "acres": 354.2,
+        "core_radius_px": 17,
+        "core_diam_m": 850,
+        "tc2000_mean": 91.1,
+        "core_lat": 37.90062,
+        "core_lon": -78.40863,
+        "bbox": [
+          -78.42113,
+          37.89462,
+          -78.39812,
+          37.91387
+        ],
+        "ctrl_lat": 37.89337,
+        "ctrl_lon": -78.40637,
+        "ctrl_tc2000": 100.0,
+        "ctrl_dist_m": 759
+      },
+      {
+        "loss_year": 2017,
+        "year_counts": {
+          "2017": 846
+        },
+        "pixels": 846,
+        "acres": 127.8,
+        "core_radius_px": 9,
+        "core_diam_m": 450,
+        "tc2000_mean": 99.7,
+        "core_lat": 37.87163,
+        "core_lon": -78.41237,
+        "bbox": [
+          -78.41738,
+          37.86838,
+          -78.40287,
+          37.87412
+        ],
+        "ctrl_lat": 37.86838,
+        "ctrl_lon": -78.41638,
+        "ctrl_tc2000": 100.0,
+        "ctrl_dist_m": 515
+      },
+      {
+        "loss_year": 2018,
+        "year_counts": {
+          "2018": 894
+        },
+        "pixels": 894,
+        "acres": 135.0,
+        "core_radius_px": 8,
+        "core_diam_m": 400,
+        "tc2000_mean": 96.1,
+        "core_lat": 37.90863,
+        "core_lon": -78.40412,
+        "bbox": [
+          -78.40812,
+          37.89988,
+          -78.39562,
+          37.91363
+        ],
+        "ctrl_lat": 37.91537,
+        "ctrl_lon": -78.39838,
+        "ctrl_tc2000": 99.2,
+        "ctrl_dist_m": 887
+      },
+      {
+        "loss_year": 2015,
+        "year_counts": {
+          "2015": 435
+        },
+        "pixels": 435,
+        "acres": 65.7,
+        "core_radius_px": 10,
+        "core_diam_m": 500,
+        "tc2000_mean": 98.6,
+        "core_lat": 37.92912,
+        "core_lon": -78.38587,
+        "bbox": [
+          -78.38913,
+          37.92513,
+          -78.38112,
+          37.93162
+        ],
+        "ctrl_lat": 37.92437,
+        "ctrl_lon": -78.38837,
+        "ctrl_tc2000": 97.0,
+        "ctrl_dist_m": 537
+      },
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2016": 591
+        },
+        "pixels": 591,
+        "acres": 89.3,
+        "core_radius_px": 7,
+        "core_diam_m": 350,
+        "tc2000_mean": 96.9,
+        "core_lat": 37.90463,
+        "core_lon": -78.46988,
+        "bbox": [
+          -78.47288,
+          37.89963,
+          -78.46062,
+          37.90763
+        ],
+        "ctrl_lat": 37.89937,
+        "ctrl_lon": -78.46937,
+        "ctrl_tc2000": 98.7,
+        "ctrl_dist_m": 527
+      }
+    ]
+  },
+  {
+    "site_id": "hardware_wma",
+    "site_name": "Hardware River WMA & Fluvanna Timberlands",
+    "total_qualifying": 42,
+    "top_patches": [
+      {
+        "loss_year": 2018,
+        "year_counts": {
+          "2018": 1451,
+          "2019": 47
+        },
+        "pixels": 1498,
+        "acres": 226.6,
+        "core_radius_px": 9,
+        "core_diam_m": 450,
+        "tc2000_mean": 85.5,
+        "core_lat": 37.72463,
+        "core_lon": -78.47662,
+        "bbox": [
+          -78.48288,
+          37.71787,
+          -78.46788,
+          37.72662
+        ],
+        "ctrl_lat": 37.71737,
+        "ctrl_lon": -78.47338,
+        "ctrl_tc2000": 100.0,
+        "ctrl_dist_m": 795
+      },
+      {
+        "loss_year": 2018,
+        "year_counts": {
+          "2018": 939
+        },
+        "pixels": 939,
+        "acres": 142.1,
+        "core_radius_px": 7,
+        "core_diam_m": 350,
+        "tc2000_mean": 93.5,
+        "core_lat": 37.73137,
+        "core_lon": -78.44463,
+        "bbox": [
+          -78.45163,
+          37.72138,
+          -78.44088,
+          37.73712
+        ],
+        "ctrl_lat": 37.73638,
+        "ctrl_lon": -78.44638,
+        "ctrl_tc2000": 93.9,
+        "ctrl_dist_m": 530
+      },
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2016": 1023,
+          "2017": 8
+        },
+        "pixels": 1031,
+        "acres": 156.0,
+        "core_radius_px": 6,
+        "core_diam_m": 300,
+        "tc2000_mean": 90.8,
+        "core_lat": 37.71063,
+        "core_lon": -78.39363,
+        "bbox": [
+          -78.40337,
+          37.70913,
+          -78.38962,
+          37.72062
+        ],
+        "ctrl_lat": 37.71737,
+        "ctrl_lon": -78.39437,
+        "ctrl_tc2000": 99.1,
+        "ctrl_dist_m": 679
+      },
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2016": 509,
+          "2017": 2
+        },
+        "pixels": 511,
+        "acres": 77.3,
+        "core_radius_px": 11,
+        "core_diam_m": 550,
+        "tc2000_mean": 93.6,
+        "core_lat": 37.76637,
+        "core_lon": -78.38187,
+        "bbox": [
+          -78.38712,
+          37.76262,
+          -78.37862,
+          37.76913
+        ],
+        "ctrl_lat": 37.76237,
+        "ctrl_lon": -78.37838,
+        "ctrl_tc2000": 97.3,
+        "ctrl_dist_m": 532
+      },
+      {
+        "loss_year": 2015,
+        "year_counts": {
+          "2015": 465,
+          "2016": 2,
+          "2014": 140
+        },
+        "pixels": 607,
+        "acres": 91.8,
+        "core_radius_px": 6,
+        "core_diam_m": 300,
+        "tc2000_mean": 89.4,
+        "core_lat": 37.73063,
+        "core_lon": -78.42113,
+        "bbox": [
+          -78.42387,
+          37.71887,
+          -78.41463,
+          37.73212
+        ],
+        "ctrl_lat": 37.73537,
+        "ctrl_lon": -78.42337,
+        "ctrl_tc2000": 100.0,
+        "ctrl_dist_m": 526
+      }
+    ]
+  },
+  {
+    "site_id": "cumberland_sf",
+    "site_name": "Cumberland State Forest (VDOF)",
+    "total_qualifying": 74,
+    "top_patches": [
+      {
+        "loss_year": 2018,
+        "year_counts": {
+          "2018": 998,
+          "2019": 1
+        },
+        "pixels": 999,
+        "acres": 151.7,
+        "core_radius_px": 9,
+        "core_diam_m": 450,
+        "tc2000_mean": 99.1,
+        "core_lat": 37.54062,
+        "core_lon": -78.27388,
+        "bbox": [
+          -78.28612,
+          37.53563,
+          -78.27012,
+          37.54263
+        ],
+        "ctrl_lat": 37.53937,
+        "ctrl_lon": -78.26838,
+        "ctrl_tc2000": 99.4,
+        "ctrl_dist_m": 564
+      },
+      {
+        "loss_year": 2017,
+        "year_counts": {
+          "2017": 828,
+          "2018": 529,
+          "2016": 4
+        },
+        "pixels": 1361,
+        "acres": 206.6,
+        "core_radius_px": 7,
+        "core_diam_m": 350,
+        "tc2000_mean": 98.8,
+        "core_lat": 37.46663,
+        "core_lon": -78.28812,
+        "bbox": [
+          -78.29988,
+          37.46213,
+          -78.28538,
+          37.47288
+        ],
+        "ctrl_lat": 37.47037,
+        "ctrl_lon": -78.28437,
+        "ctrl_tc2000": 99.1,
+        "ctrl_dist_m": 530
+      },
+      {
+        "loss_year": 2018,
+        "year_counts": {
+          "2019": 89,
+          "2018": 566,
+          "2020": 34
+        },
+        "pixels": 689,
+        "acres": 104.6,
+        "core_radius_px": 10,
+        "core_diam_m": 500,
+        "tc2000_mean": 99.3,
+        "core_lat": 37.46762,
+        "core_lon": -78.31663,
+        "bbox": [
+          -78.32313,
+          37.46363,
+          -78.31288,
+          37.47087
+        ],
+        "ctrl_lat": 37.46238,
+        "ctrl_lon": -78.31737,
+        "ctrl_tc2000": 99.9,
+        "ctrl_dist_m": 530
+      },
+      {
+        "loss_year": 2015,
+        "year_counts": {
+          "2015": 766,
+          "2016": 187
+        },
+        "pixels": 953,
+        "acres": 144.7,
+        "core_radius_px": 6,
+        "core_diam_m": 300,
+        "tc2000_mean": 92.4,
+        "core_lat": 37.44987,
+        "core_lon": -78.35813,
+        "bbox": [
+          -78.36213,
+          37.44812,
+          -78.34812,
+          37.46012
+        ],
+        "ctrl_lat": 37.46238,
+        "ctrl_lon": -78.35438,
+        "ctrl_tc2000": 98.7,
+        "ctrl_dist_m": 1305
+      },
+      {
+        "loss_year": 2017,
+        "year_counts": {
+          "2017": 503,
+          "2018": 168
+        },
+        "pixels": 671,
+        "acres": 101.9,
+        "core_radius_px": 7,
+        "core_diam_m": 350,
+        "tc2000_mean": 96.6,
+        "core_lat": 37.52063,
+        "core_lon": -78.22763,
+        "bbox": [
+          -78.23438,
+          37.51738,
+          -78.22612,
+          37.52562
+        ],
+        "ctrl_lat": 37.51537,
+        "ctrl_lon": -78.22837,
+        "ctrl_tc2000": 100.0,
+        "ctrl_dist_m": 530
+      }
+    ]
+  },
+  {
+    "site_id": "appomattox_sf",
+    "site_name": "Appomattox-Buckingham State Forest (VDOF)",
+    "total_qualifying": 74,
+    "top_patches": [
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2017": 4,
+          "2016": 543,
+          "2018": 260
+        },
+        "pixels": 807,
+        "acres": 122.7,
+        "core_radius_px": 9,
+        "core_diam_m": 450,
+        "tc2000_mean": 96.8,
+        "core_lat": 37.39363,
+        "core_lon": -78.66062,
+        "bbox": [
+          -78.67163,
+          37.38938,
+          -78.65462,
+          37.39838
+        ],
+        "ctrl_lat": 37.39737,
+        "ctrl_lon": -78.66338,
+        "ctrl_tc2000": 99.6,
+        "ctrl_dist_m": 465
+      },
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2015": 384,
+          "2016": 476
+        },
+        "pixels": 860,
+        "acres": 130.8,
+        "core_radius_px": 8,
+        "core_diam_m": 400,
+        "tc2000_mean": 89.0,
+        "core_lat": 37.40138,
+        "core_lon": -78.78238,
+        "bbox": [
+          -78.79013,
+          37.39688,
+          -78.77763,
+          37.40487
+        ],
+        "ctrl_lat": 37.39937,
+        "ctrl_lon": -78.77638,
+        "ctrl_tc2000": 94.4,
+        "ctrl_dist_m": 632
+      },
+      {
+        "loss_year": 2017,
+        "year_counts": {
+          "2017": 643,
+          "2016": 15,
+          "2018": 1
+        },
+        "pixels": 659,
+        "acres": 100.2,
+        "core_radius_px": 9,
+        "core_diam_m": 450,
+        "tc2000_mean": 95.5,
+        "core_lat": 37.33212,
+        "core_lon": -78.70113,
+        "bbox": [
+          -78.71138,
+          37.33013,
+          -78.69638,
+          37.33512
+        ],
+        "ctrl_lat": 37.33637,
+        "ctrl_lon": -78.70538,
+        "ctrl_tc2000": 99.6,
+        "ctrl_dist_m": 601
+      },
+      {
+        "loss_year": 2017,
+        "year_counts": {
+          "2017": 697
+        },
+        "pixels": 697,
+        "acres": 106.0,
+        "core_radius_px": 7,
+        "core_diam_m": 350,
+        "tc2000_mean": 98.9,
+        "core_lat": 37.44812,
+        "core_lon": -78.73587,
+        "bbox": [
+          -78.73887,
+          37.44588,
+          -78.72713,
+          37.45538
+        ],
+        "ctrl_lat": 37.44038,
+        "ctrl_lon": -78.73037,
+        "ctrl_tc2000": 94.8,
+        "ctrl_dist_m": 950
+      },
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2016": 474,
+          "2017": 120
+        },
+        "pixels": 594,
+        "acres": 90.3,
+        "core_radius_px": 7,
+        "core_diam_m": 350,
+        "tc2000_mean": 99.8,
+        "core_lat": 37.41112,
+        "core_lon": -78.79913,
+        "bbox": [
+          -78.80388,
+          37.40937,
+          -78.79488,
+          37.41662
+        ],
+        "ctrl_lat": 37.40738,
+        "ctrl_lon": -78.80237,
+        "ctrl_tc2000": 97.4,
+        "ctrl_dist_m": 496
+      }
+    ]
+  },
+  {
+    "site_id": "snp_rocky_mt",
+    "site_name": "SNP \u2014 Rocky Mount Fire (South District)",
+    "total_qualifying": 33,
+    "top_patches": [
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2016": 799,
+          "2017": 31
+        },
+        "pixels": 830,
+        "acres": 124.6,
+        "core_radius_px": 10,
+        "core_diam_m": 500,
+        "tc2000_mean": 98.7,
+        "core_lat": 38.31587,
+        "core_lon": -78.68263,
+        "bbox": [
+          -78.68563,
+          38.30562,
+          -78.67637,
+          38.31887
+        ],
+        "ctrl_lat": 38.31038,
+        "ctrl_lon": -78.68337,
+        "ctrl_tc2000": 100.0,
+        "ctrl_dist_m": 555
+      },
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2016": 473,
+          "2017": 8
+        },
+        "pixels": 481,
+        "acres": 72.2,
+        "core_radius_px": 10,
+        "core_diam_m": 500,
+        "tc2000_mean": 99.4,
+        "core_lat": 38.34137,
+        "core_lon": -78.66237,
+        "bbox": [
+          -78.66638,
+          38.33787,
+          -78.65987,
+          38.34613
+        ],
+        "ctrl_lat": 38.33738,
+        "ctrl_lon": -78.65937,
+        "ctrl_tc2000": 99.9,
+        "ctrl_dist_m": 500
+      },
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2016": 542,
+          "2017": 95
+        },
+        "pixels": 637,
+        "acres": 95.6,
+        "core_radius_px": 6,
+        "core_diam_m": 300,
+        "tc2000_mean": 99.5,
+        "core_lat": 38.30662,
+        "core_lon": -78.66662,
+        "bbox": [
+          -78.66863,
+          38.30188,
+          -78.66062,
+          38.30938
+        ],
+        "ctrl_lat": 38.30938,
+        "ctrl_lon": -78.67038,
+        "ctrl_tc2000": 99.6,
+        "ctrl_dist_m": 465
+      },
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2016": 479,
+          "2017": 10
+        },
+        "pixels": 489,
+        "acres": 73.4,
+        "core_radius_px": 7,
+        "core_diam_m": 350,
+        "tc2000_mean": 94.5,
+        "core_lat": 38.30412,
+        "core_lon": -78.68762,
+        "bbox": [
+          -78.69112,
+          38.30062,
+          -78.68212,
+          38.31038
+        ],
+        "ctrl_lat": 38.30038,
+        "ctrl_lon": -78.68438,
+        "ctrl_tc2000": 99.7,
+        "ctrl_dist_m": 496
+      },
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2016": 554,
+          "2017": 26
+        },
+        "pixels": 580,
+        "acres": 87.1,
+        "core_radius_px": 5,
+        "core_diam_m": 250,
+        "tc2000_mean": 98.4,
+        "core_lat": 38.34613,
+        "core_lon": -78.65738,
+        "bbox": [
+          -78.66038,
+          38.33787,
+          -78.64912,
+          38.34987
+        ],
+        "ctrl_lat": 38.35037,
+        "ctrl_lon": -78.65538,
+        "ctrl_tc2000": 100.0,
+        "ctrl_dist_m": 470
+      }
+    ]
+  },
+  {
+    "site_id": "snp_quaker_run",
+    "site_name": "SNP / Rapidan WMA \u2014 Quaker Run & Madison",
+    "total_qualifying": 1,
+    "top_patches": [
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2016": 50,
+          "2015": 43
+        },
+        "pixels": 93,
+        "acres": 13.9,
+        "core_radius_px": 3,
+        "core_diam_m": 150,
+        "tc2000_mean": 98.5,
+        "core_lat": 38.52087,
+        "core_lon": -78.47012,
+        "bbox": [
+          -78.47062,
+          38.51987,
+          -78.46712,
+          38.52237
+        ],
+        "ctrl_lat": 38.52237,
+        "ctrl_lon": -78.47437,
+        "ctrl_tc2000": 100.0,
+        "ctrl_dist_m": 451
+      }
+    ]
+  },
+  {
+    "site_id": "gwnf_pedlar",
+    "site_name": "GWNF \u2014 Pedlar River North (Amherst)",
+    "total_qualifying": 24,
+    "top_patches": [
+      {
+        "loss_year": 2015,
+        "year_counts": {
+          "2015": 286,
+          "2016": 34
+        },
+        "pixels": 320,
+        "acres": 48.5,
+        "core_radius_px": 6,
+        "core_diam_m": 300,
+        "tc2000_mean": 97.2,
+        "core_lat": 37.64288,
+        "core_lon": -79.23313,
+        "bbox": [
+          -79.23587,
+          37.63912,
+          -79.23063,
+          37.64538
+        ],
+        "ctrl_lat": 37.64737,
+        "ctrl_lon": -79.23337,
+        "ctrl_tc2000": 98.3,
+        "ctrl_dist_m": 451
+      },
+      {
+        "loss_year": 2019,
+        "year_counts": {
+          "2019": 355
+        },
+        "pixels": 355,
+        "acres": 53.8,
+        "core_radius_px": 7,
+        "core_diam_m": 350,
+        "tc2000_mean": 95.0,
+        "core_lat": 37.66587,
+        "core_lon": -79.21513,
+        "bbox": [
+          -79.21712,
+          37.66213,
+          -79.20963,
+          37.66788
+        ],
+        "ctrl_lat": 37.66038,
+        "ctrl_lon": -79.21337,
+        "ctrl_tc2000": 99.5,
+        "ctrl_dist_m": 577
+      },
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2016": 160,
+          "2017": 28
+        },
+        "pixels": 188,
+        "acres": 28.5,
+        "core_radius_px": 6,
+        "core_diam_m": 300,
+        "tc2000_mean": 90.9,
+        "core_lat": 37.63262,
+        "core_lon": -79.23037,
+        "bbox": [
+          -79.23562,
+          37.63137,
+          -79.22813,
+          37.63537
+        ],
+        "ctrl_lat": 37.63038,
+        "ctrl_lon": -79.23637,
+        "ctrl_tc2000": 91.8,
+        "ctrl_dist_m": 641
+      },
+      {
+        "loss_year": 2017,
+        "year_counts": {
+          "2017": 162,
+          "2018": 26
+        },
+        "pixels": 188,
+        "acres": 28.5,
+        "core_radius_px": 5,
+        "core_diam_m": 250,
+        "tc2000_mean": 99.7,
+        "core_lat": 37.62638,
+        "core_lon": -79.29637,
+        "bbox": [
+          -79.30062,
+          37.62438,
+          -79.29538,
+          37.62888
+        ],
+        "ctrl_lat": 37.63137,
+        "ctrl_lon": -79.29637,
+        "ctrl_tc2000": 100.0,
+        "ctrl_dist_m": 500
+      },
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2017": 82,
+          "2016": 149
+        },
+        "pixels": 231,
+        "acres": 35.0,
+        "core_radius_px": 4,
+        "core_diam_m": 200,
+        "tc2000_mean": 99.7,
+        "core_lat": 37.62662,
+        "core_lon": -79.28463,
+        "bbox": [
+          -79.28912,
+          37.62512,
+          -79.28262,
+          37.63112
+        ],
+        "ctrl_lat": 37.62837,
+        "ctrl_lon": -79.28038,
+        "ctrl_tc2000": 99.9,
+        "ctrl_dist_m": 460
+      }
+    ]
+  },
+  {
+    "site_id": "gwnf_nshen",
+    "site_name": "GWNF \u2014 North Shenandoah Mtn / Feltz Ridge",
+    "total_qualifying": 1,
+    "top_patches": [
+      {
+        "loss_year": 2016,
+        "year_counts": {
+          "2017": 10,
+          "2016": 325
+        },
+        "pixels": 335,
+        "acres": 50.1,
+        "core_radius_px": 4,
+        "core_diam_m": 200,
+        "tc2000_mean": 95.0,
+        "core_lat": 38.54888,
+        "core_lon": -79.15963,
+        "bbox": [
+          -79.16988,
+          38.54613,
+          -79.15738,
+          38.55138
+        ],
+        "ctrl_lat": 38.54738,
+        "ctrl_lon": -79.15538,
+        "ctrl_tc2000": 98.3,
+        "ctrl_dist_m": 451
+      }
+    ]
+  }
+]

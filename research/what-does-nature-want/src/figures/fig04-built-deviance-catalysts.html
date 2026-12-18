@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Figure 5 // Built-Adjacency Regional Highlight &amp; Positive-Deviance Inspector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="../../data/ae_built_deviance.js"></script>
+<script src="../../data/ae_six_class_segmentation.js"></script>
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --ink-2: #4c4c4c;
+    --ink-3: #767676;
+    --rule: #e6e6e6;
+    --rule-strong: #111111;
+    --tint: #f8f8f6;
+    --pos: #3f7a32;
+    --neg: #9e3b85;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --font-serif: "EB Garamond", Georgia, serif;
+  }
+  html[data-theme="dark"] {
+    --paper: #0e0e0e;
+    --ink: #f2f2f2;
+    --ink-2: #b8b8b8;
+    --ink-3: #888888;
+    --rule: #252525;
+    --rule-strong: #f2f2f2;
+    --tint: #151515;
+    --pos: #86ba54;
+    --neg: #d982be;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .page { max-width: 1180px; margin: 0 auto; padding: 14px 16px 22px; }
+  .mast {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--rule);
+  }
+  .mast-t { font-family: var(--font-serif); font-size: 17px; }
+  .btn {
+    font-family: var(--font-sans); font-size: 10px; font-weight: 500;
+    letter-spacing: 0.11em; text-transform: uppercase;
+    background: transparent; color: var(--ink); border: 1px solid var(--rule);
+    padding: 5px 10px; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--rule-strong); }
+  .btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .part-head {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--rule); margin-bottom: 10px;
+  }
+  .pk { font-size: 10px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-3); }
+  .pt { font-family: var(--font-serif); font-size: 20px; font-weight: 400; color: var(--ink); margin-bottom: 4px; }
+  .pc { font-size: 12.2px; color: var(--ink-2); max-width: 940px; line-height: 1.5; margin-bottom: 12px; }
+
+  /* NEW FIGURE 4a: FULL-REGION MAP WITH DISTANT AREAS FADED TO HIGHLIGHT 15-100 M BUILT COLLAR */
+  .map-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .map-frame img { width: 100%; height: 100%; object-fit: fill; display: block; }
+  .map-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .map-legend {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px 20px; margin-top: 9px; margin-bottom: 24px;
+    font-size: 11px; color: var(--ink-2);
+  }
+  .grad-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .grad-swatch {
+    width: 180px; height: 8px; border: 1px solid var(--rule);
+    background: linear-gradient(90deg, #65134A 0%, #AF4B93 25%, #FFFFFF 50%, #55883B 75%, #1C451F 100%);
+  }
+  html[data-theme="dark"] .grad-swatch {
+    background: linear-gradient(90deg, #F2CCE2 0%, #C36BAB 25%, #0E0E0E 50%, #77A340 75%, #C4DF9D 100%);
+  }
+
+  /* NEW FIGURE 4b (FORMER 4a): GRADIENT + POSITIVE-DEVIANCE INSPECTOR */
+  .part-b { padding-top: 16px; border-top: 1px solid var(--rule-strong); }
+  .part-b-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .grad-box {
+    border: 1px solid var(--rule);
+    background: var(--tint);
+    padding: 14px 16px;
+  }
+  .grad-box svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .grad-note {
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule);
+    font-size: 11.5px; color: var(--ink-2); line-height: 1.48;
+  }
+
+  .inspector-box {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 14px 16px;
+  }
+  .site-pills { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+  .site-pill {
+    font-family: var(--font-sans); font-size: 10px; font-weight: 500;
+    padding: 4px 8px; border: 1px solid var(--rule);
+    background: var(--tint); color: var(--ink-2); cursor: pointer;
+  }
+  .site-pill:hover { border-color: var(--ink-3); color: var(--ink); }
+  .site-pill.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .site-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .site-name { font-family: var(--font-serif); font-size: 19px; color: var(--ink); }
+  .site-coords { font-size: 11px; color: var(--ink-3); }
+
+  .crop-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .crop-card figure { margin: 0; }
+  .crop-card img {
+    width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;
+    border: 1px solid var(--rule); background: var(--tint);
+  }
+  .crop-card figcaption {
+    font-size: 10.5px; color: var(--ink-2); margin-top: 5px;
+    display: flex; justify-content: space-between;
+  }
+  .crop-card figcaption strong { color: var(--ink); font-weight: 500; }
+
+  .site-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+  }
+  .sk-k { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .sk-v { font-family: var(--font-serif); font-size: 17px; color: var(--ink); margin-top: 2px; }
+  .sk-v.cool { color: var(--pos); }
+
+  @media (max-width: 900px) {
+    .part-b-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="mast">
+    <span class="mast-t">Figure 5 &nbsp;&middot;&nbsp; Built-Adjacency Regional Highlight (5a) &amp; Positive-Deviance Inspector (5b)</span>
+    <button class="btn" id="themeBtn" type="button">Black page</button>
+  </header>
+
+  <!-- FIGURE 5a: FULL REGIONAL MAP WITH DISTANT AREAS FADED TO HIGHLIGHT 15-100 M BUILT COLLAR -->
+  <section>
+    <div class="part-head">
+      <span class="pk">Figure 5a · Full Central Virginia Map Highlighting the 15–100 m Built-Adjacent Collar (362,563 Buildings)</span>
+      <button class="btn active" id="btnRoads" type="button">Roads &amp; Rivers</button>
+    </div>
+    <h2 class="pt">Isolating the built-adjacent footprint: 15–100 m collar at full saturation vs. distant forest faded</h2>
+    <p class="pc">
+      Areas distant from structures (&gt;100 m) are reduced to 18% opacity so the 2,653.5 km&sup2; built-adjacent collar stands out clearly across the entire 164 &times; 82 km region. Pink reveals dominant canopy loss near settlement corridors (265.0 km&sup2;), punctuated by vivid green pockets of active built-adjacent recovery (45.7 km&sup2;). Click any numbered marker (#1–#5) to inspect it below.
+    </p>
+
+    <div class="map-frame">
+      <img id="collarMapImg" alt="Regional Central Virginia map highlighting the 15-100 m built-adjacent collar" />
+      <svg id="collarOverlay" viewBox="0 0 2048 1024" preserveAspectRatio="none" aria-label="Built-adjacent pins, roads, and landmarks"></svg>
+    </div>
+
+    <div class="map-legend">
+      <div class="grad-bar-wrap">
+        <span>Loss (&minus;0.65)</span>
+        <span class="grad-swatch"></span>
+        <span>Recovery (+0.65)</span>
+      </div>
+      <span>100% opacity: <strong>15–100 m built collar</strong> &middot; 18% opacity: distant rural/ridge context (&gt;100 m)</span>
+    </div>
+  </section>
+
+  <!-- FIGURE 5b: GRADIENT + 5-SITE BUILT-ADJACENT POSITIVE-DEVIANCE INSPECTOR -->
+  <section class="part-b">
+    <div class="part-head">
+      <span class="pk">Figure 5b · Building-Distance Recovery Gradient &amp; Top 5 Positive-Deviant Collar Patches</span>
+      <span class="pk">1.2 &times; 1.2 km Windows · 2017 &rarr; 2025</span>
+    </div>
+
+    <div class="part-b-grid">
+      <div class="grad-box">
+        <div class="pk" style="margin-bottom:6px">Recovery-to-Loss Ratio by Building Distance Band</div>
+        <svg id="gradSvg" viewBox="0 0 420 245" role="img" aria-label="Up-to-down recovery ratio across building distance bands"></svg>
+        <p class="grad-note">
+          <strong>Key contrast:</strong> Within <strong>15–100 m</strong> of buildings, spontaneous recovery falls 3&times; to <strong>0.17&times;</strong> (45.7 km&sup2; up vs. 265.0 km&sup2; down). Yet those 45.7 km&sup2; prove physical proximity does not block cooling—and quiet mid-successional thickening (+V2&perp;) averages just <strong>300.0 m</strong> from structures.
+        </p>
+      </div>
+
+      <div class="inspector-box">
+        <div class="pk" style="margin-bottom:8px">Top 5 Positive-Deviant Patches Inside the 15–100 m Built Collar</div>
+        <div class="site-pills" id="sitePills"></div>
+
+        <div class="site-header">
+          <div class="site-name" id="siteName">—</div>
+          <div class="site-coords" id="siteCoords">—</div>
+        </div>
+
+        <div class="crop-row">
+          <div class="crop-card">
+            <figure>
+              <img id="img17" alt="2017 satellite view of built-adjacent patch" />
+              <figcaption><strong>2017 RGB</strong><span id="lbl17"></span></figcaption>
+            </figure>
+          </div>
+          <div class="crop-card">
+            <figure>
+              <img id="img25" alt="2025 satellite view of built-adjacent patch" />
+              <figcaption><strong>2025 RGB</strong><span id="lbl25"></span></figcaption>
+            </figure>
+          </div>
+          <div class="crop-card">
+            <figure>
+              <img id="imgVel" alt="2017-2025 10 m AlphaEarth velocity map" />
+              <figcaption><strong id="lblVelT">10 m Bam</strong><span id="lblVel"></span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="site-kpis">
+          <div><div class="sk-k">Patch Area</div><div class="sk-v" id="kArea">—</div></div>
+          <div><div class="sk-k">&Delta;LST Cooling</div><div class="sk-v cool" id="kCool">—</div></div>
+          <div><div class="sk-k">NDVI Shift</div><div class="sk-v" id="kNdvi">—</div></div>
+          <div><div class="sk-k">AEF Score</div><div class="sk-v" id="kScore">—</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const D = window.AE_BUILT_DEVIANCE;
+  const SIX = window.AE_SIX_CLASS;
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const btnRoads = document.getElementById("btnRoads");
+  const gradSvg = document.getElementById("gradSvg");
+  const pillsEl = document.getElementById("sitePills");
+
+  let selIdx = 0;
+  let showRoads = true;
+
+  function cssVar(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
+  function isDark() { return root.dataset.theme === "dark"; }
+
+  function utmToHoriz(ux, uy) {
+    const [ux0, uy0, ux1, uy1] = SIX.meta.map_utm_bbox;
+    const xv = ((ux - ux0) / (ux1 - ux0)) * 1024.0;
+    const yv = ((uy1 - uy) / (uy1 - uy0)) * 2048.0;
+    return [yv, 1024.0 - xv];
+  }
+
+  function renderCollarMap() {
+    const dark = isDark();
+    document.getElementById("collarMapImg").src = dark
+      ? "../../data/ae_built_deviance/central_va_built_collar_highlight_dark_horiz.png"
+      : "../../data/ae_built_deviance/central_va_built_collar_highlight_light_horiz.png";
+
+    const svg = document.getElementById("collarOverlay");
+    const ns = "http://www.w3.org/2000/svg";
+    svg.innerHTML = "";
+    const el = (tag, a, t) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(a || {})) n.setAttribute(k, v);
+      if (t != null) n.textContent = t;
+      return n;
+    };
+
+    if (showRoads && SIX.overlays) {
+      const g = el("g", { transform: "translate(0, 1024) rotate(-90)" });
+      const rdCol = dark ? "rgba(255,255,255,0.22)" : "rgba(20,20,20,0.18)";
+      const hwCol = dark ? "rgba(255,255,255,0.38)" : "rgba(18,18,18,0.34)";
+      const rvCol = dark ? "rgba(130,192,245,0.42)" : "rgba(38,108,182,0.38)";
+      if (SIX.overlays.rivers_d) g.appendChild(el("path", { d: SIX.overlays.rivers_d, fill: "none", stroke: rvCol, "stroke-width": 2.0 }));
+      if (SIX.overlays.primaries_d) g.appendChild(el("path", { d: SIX.overlays.primaries_d, fill: "none", stroke: rdCol, "stroke-width": 1.2 }));
+      if (SIX.overlays.highways_d) g.appendChild(el("path", { d: SIX.overlays.highways_d, fill: "none", stroke: hwCol, "stroke-width": 2.0 }));
+      svg.appendChild(g);
+    }
+
+    const halo = dark ? "rgba(14,14,14,0.86)" : "rgba(255,255,255,0.90)";
+    const ink = dark ? "#f2f2f2" : "#111111";
+    const places = [
+      ["CHARLOTTESVILLE", 720500, 4211500],
+      ["WAYNESBORO", 684600, 4215200],
+      ["FARMVILLE", 730500, 4131500],
+    ];
+    places.forEach(([lbl, ux, uy]) => {
+      const [x, y] = utmToHoriz(ux, uy);
+      svg.appendChild(el("circle", { cx: x, cy: y, r: 5, fill: ink, stroke: halo, "stroke-width": 2.5 }));
+      svg.appendChild(el("text", {
+        x: x + 11, y: y + 6, fill: ink, stroke: halo, "stroke-width": 6, "paint-order": "stroke",
+        "font-family": "Inter, sans-serif", "font-size": 22, "font-weight": 600, "letter-spacing": "0.10em"
+      }, lbl));
+    });
+
+    // Clickable #1-#5 Positive-Deviant Built-Adjacent Site Markers
+    const posCol = cssVar("--pos");
+    D.positive_sites.forEach((s, i) => {
+      const [rx, ry] = utmToHoriz(s.utm_x, s.utm_y);
+      const x = Math.max(26, Math.min(2022, rx));
+      const y = Math.max(26, Math.min(998, ry));
+      const isSel = i === selIdx;
+      const g = el("g", { style: "cursor:pointer" });
+      if (isSel) g.appendChild(el("circle", { cx: x, cy: y, r: 28, fill: posCol, opacity: 0.25 }));
+      g.appendChild(el("circle", { cx: x, cy: y, r: isSel ? 17 : 14, fill: isSel ? posCol : halo, stroke: posCol, "stroke-width": 3.5 }));
+      g.appendChild(el("text", {
+        x: x, y: y + 6, "text-anchor": "middle",
+        fill: isSel ? "#ffffff" : ink, "font-family": "Inter, sans-serif", "font-size": 17, "font-weight": 700
+      }, String(s.rank)));
+      g.addEventListener("click", () => renderSite(i));
+      svg.appendChild(g);
+    });
+
+    // 20 km Scale Bar + North Arrow
+    const sbBg = dark ? "rgba(14,14,14,0.82)" : "rgba(255,255,255,0.88)";
+    const sbBd = dark ? "rgba(255,255,255,0.22)" : "rgba(17,17,17,0.18)";
+    svg.appendChild(el("rect", { x: 26, y: 24, width: 356, height: 68, rx: 2, fill: sbBg, stroke: sbBd, "stroke-width": 1.5 }));
+    svg.appendChild(el("line", { x1: 46, y1: 68, x2: 296, y2: 68, stroke: ink, "stroke-width": 3.2 }));
+    svg.appendChild(el("line", { x1: 46, y1: 60, x2: 46, y2: 76, stroke: ink, "stroke-width": 3 }));
+    svg.appendChild(el("line", { x1: 296, y1: 60, x2: 296, y2: 76, stroke: ink, "stroke-width": 3 }));
+    svg.appendChild(el("text", { x: 46, y: 50, fill: ink, "font-size": 21, "font-weight": 500, "font-family": "Inter, sans-serif" }, "20 km"));
+    svg.appendChild(el("text", { x: 322, y: 66, fill: ink, "font-size": 22, "font-weight": 600, "font-family": "Inter, sans-serif" }, "← N"));
+  }
+
+  function renderGradientSvg() {
+    const ink = cssVar("--ink"), ink2 = cssVar("--ink-2"), ink3 = cssVar("--ink-3"), rule = cssVar("--rule");
+    const pos = cssVar("--pos"), neg = cssVar("--neg");
+    const ns = "http://www.w3.org/2000/svg";
+    gradSvg.innerHTML = "";
+    const el = (tag, a, t) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(a || {})) n.setAttribute(k, v);
+      if (t != null) n.textContent = t;
+      return n;
+    };
+
+    const bands = D.distance_bands;
+    const maxR = 0.60;
+    const x0 = 96, x1 = 342, barW = x1 - x0;
+
+    [0, 0.25, 0.50].forEach((val) => {
+      const x = x0 + (val / maxR) * barW;
+      gradSvg.appendChild(el("line", { x1: x, y1: 18, x2: x, y2: 204, stroke: rule, "stroke-width": 1, "stroke-dasharray": val === 0 ? "none" : "3 3" }));
+      gradSvg.appendChild(el("text", { x: x, y: 222, "text-anchor": "middle", fill: ink3, "font-size": 10 }, val.toFixed(2) + "×"));
+    });
+    gradSvg.appendChild(el("text", { x: (x0 + x1) / 2, y: 240, "text-anchor": "middle", fill: ink2, "font-size": 10, "letter-spacing": "0.08em" }, "UP / DOWN RECOVERY RATIO (ACTIVE AREA)"));
+
+    bands.forEach((b, i) => {
+      const y = 34 + i * 44;
+      const w = (b.net_ratio / maxR) * barW;
+      const isCollar = i === 0;
+      gradSvg.appendChild(el("text", { x: x0 - 8, y: y + 14, "text-anchor": "end", fill: isCollar ? ink : ink2, "font-size": 11.5, "font-weight": isCollar ? 600 : 400 }, b.band));
+      gradSvg.appendChild(el("rect", { x: x0, y: y, width: barW, height: 20, fill: rule, opacity: 0.35 }));
+      gradSvg.appendChild(el("rect", { x: x0, y: y, width: w, height: 20, fill: isCollar ? neg : pos, opacity: isCollar ? 0.88 : (0.55 + i * 0.14) }));
+      gradSvg.appendChild(el("text", { x: x0 + w + 7, y: y + 14, fill: ink, "font-size": 11.5, "font-weight": 600 }, b.net_ratio.toFixed(2) + "×"));
+      gradSvg.appendChild(el("text", { x: x0 + 6, y: y + 31, fill: ink3, "font-size": 9.8 }, `+${b.pos_km2.toFixed(1)} km² up (${b.pos_pct}%)  vs.  −${b.neg_km2.toFixed(1)} km² down (${b.neg_pct}%)`));
+    });
+  }
+
+  function renderSite(idx) {
+    selIdx = idx;
+    const s = D.positive_sites[idx];
+    const ls = s.landsat;
+    const dark = isDark();
+    Array.from(pillsEl.children).forEach((b, j) => b.classList.toggle("active", j === idx));
+
+    const place = s.geocode.locality ? `${s.geocode.locality}, ${s.geocode.county}` : (s.geocode.county || "Central Virginia");
+    document.getElementById("siteName").textContent = `#${s.rank} · ${place} (${s.area_ha.toFixed(2)} ha)`;
+    document.getElementById("siteCoords").textContent = `${s.lat.toFixed(4)}°N, ${Math.abs(s.lon).toFixed(4)}°W · 15–100 m built collar`;
+
+    document.getElementById("img17").src = s.img_2017_rgb;
+    document.getElementById("img25").src = s.img_2025_rgb;
+    document.getElementById("imgVel").src = dark ? s.img_vanimo : s.img_bam;
+    document.getElementById("lbl17").textContent = `ΔLST ${ls.dlst_2017_c >= 0 ? "+" : ""}${ls.dlst_2017_c.toFixed(1)} °C`;
+    document.getElementById("lbl25").textContent = `ΔLST ${ls.dlst_2025_c >= 0 ? "+" : ""}${ls.dlst_2025_c.toFixed(1)} °C`;
+    document.getElementById("lblVelT").textContent = dark ? "10 m Vanimo" : "10 m Bam";
+    document.getElementById("lblVel").textContent = `cos ${s.mean_cos_dir.toFixed(2)}`;
+
+    document.getElementById("kArea").textContent = `${s.area_ha.toFixed(2)} ha`;
+    document.getElementById("kCool").textContent = `${ls.dlst_shift_17_25_c.toFixed(2)} °C`;
+    document.getElementById("kNdvi").textContent = `${ls.ndvi_2017.toFixed(2)} → ${ls.ndvi_2025.toFixed(2)}`;
+    document.getElementById("kScore").textContent = `+${s.mean_score.toFixed(3)}`;
+    renderCollarMap();
+  }
+
+  D.positive_sites.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "site-pill" + (i === 0 ? " active" : "");
+    const cty = (s.geocode.county || "Site").replace(" County", "");
+    b.textContent = `#${s.rank} ${cty} (${s.landsat.dlst_shift_17_25_c.toFixed(1)} °C)`;
+    b.addEventListener("click", () => renderSite(i));
+    pillsEl.appendChild(b);
+  });
+
+  btnRoads.addEventListener("click", () => {
+    showRoads = !showRoads;
+    btnRoads.classList.toggle("active", showRoads);
+    renderCollarMap();
+  });
+
+  function setTheme(t) {
+    root.dataset.theme = t;
+    themeBtn.textContent = t === "dark" ? "White page" : "Black page";
+    renderGradientSvg();
+    renderSite(selIdx);
+  }
+  themeBtn.addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
+
+  const qt = new URLSearchParams(window.location.search).get("theme");
+  if (qt === "dark" || qt === "light") root.dataset.theme = qt;
+  setTheme(root.dataset.theme || "light");
+})();
+</script>
+</body>
+</html>

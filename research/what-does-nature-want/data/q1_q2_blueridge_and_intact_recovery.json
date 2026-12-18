@@ -1,0 +1,3938 @@
+{
+  "blueridge_spatial_comparison": {
+    "inside": {
+      "area_ha": 863.0,
+      "elev_m": 568.2,
+      "elev_p10_p90": [
+        410.0,
+        749.0
+      ],
+      "slope_deg": 19.8,
+      "chm_2024_m": 15.87,
+      "southness": 0.047,
+      "eastness": -0.288,
+      "mean_s_rec": 0.378,
+      "mean_beta_mag": 0.0513
+    },
+    "surround": {
+      "area_ha": 18458.8,
+      "elev_m": 511.5,
+      "elev_p10_p90": [
+        316.0,
+        787.0
+      ],
+      "slope_deg": 14.3,
+      "chm_2024_m": 21.07,
+      "southness": -0.052,
+      "eastness": -0.054,
+      "mean_s_rec": -0.105,
+      "mean_beta_mag": 0.0299
+    }
+  },
+  "blueridge_sites": [
+    {
+      "group": "blueridge_cluster",
+      "id": "br_rockymount_N",
+      "tile": "north_cville",
+      "lat": 38.3292,
+      "lon": -78.6576,
+      "area_ha": 51.0,
+      "chm_m": 11.7,
+      "elev_m": 600,
+      "slope_deg": 23.7,
+      "s_rec": 0.374,
+      "mag": 0.0553,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.461,
+        "min_nbr_13_17": 0.027,
+        "ndvi_17_18": 0.717,
+        "ndvi_24_25": 0.877,
+        "ndvi_shift": 0.16,
+        "dlst_17_18": -1.06,
+        "dlst_24_25": -2.41,
+        "dlst_shift": -1.35,
+        "dlst_slope_c_per_yr": -0.203,
+        "ndvi_slope_per_yr": 0.0203,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.912,
+          "ndmi": 0.434,
+          "nbr": 0.749,
+          "lst_c": 27.93,
+          "dlst_c": 0.1
+        },
+        {
+          "year": 2014,
+          "ndvi": 0.885,
+          "ndmi": 0.43,
+          "nbr": 0.73,
+          "lst_c": 30.67,
+          "dlst_c": 2.9
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.889,
+          "ndmi": 0.423,
+          "nbr": 0.736,
+          "lst_c": 26.8,
+          "dlst_c": -4.1
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.461,
+          "ndmi": -0.144,
+          "nbr": 0.027,
+          "lst_c": 45.53,
+          "dlst_c": 16.43
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.677,
+          "ndmi": 0.112,
+          "nbr": 0.356,
+          "lst_c": 30.25,
+          "dlst_c": -0.13
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.757,
+          "ndmi": 0.221,
+          "nbr": 0.491,
+          "lst_c": 24.29,
+          "dlst_c": -2.0
+        },
+        {
+          "year": 2019,
+          "ndvi": 0.832,
+          "ndmi": 0.338,
+          "nbr": 0.62,
+          "lst_c": 30.42,
+          "dlst_c": 0.56
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.839,
+          "ndmi": 0.335,
+          "nbr": 0.632,
+          "lst_c": 33.54,
+          "dlst_c": 0.32
+        },
+        {
+          "year": 2021,
+          "ndvi": 0.831,
+          "ndmi": 0.322,
+          "nbr": 0.639,
+          "lst_c": 30.18,
+          "dlst_c": -1.7
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.858,
+          "ndmi": 0.335,
+          "nbr": 0.652,
+          "lst_c": 28.83,
+          "dlst_c": -0.32
+        },
+        {
+          "year": 2023,
+          "ndvi": 0.849,
+          "ndmi": 0.374,
+          "nbr": 0.678,
+          "lst_c": 29.78,
+          "dlst_c": -0.46
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.865,
+          "ndmi": 0.386,
+          "nbr": 0.685,
+          "lst_c": 29.64,
+          "dlst_c": -3.2
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.888,
+          "ndmi": 0.412,
+          "nbr": 0.713,
+          "lst_c": 30.81,
+          "dlst_c": -1.61
+        },
+        {
+          "year": 2026,
+          "ndvi": 0.884,
+          "ndmi": 0.437,
+          "nbr": 0.727,
+          "lst_c": 24.83,
+          "dlst_c": -4.09
+        }
+      ],
+      "geocode": {
+        "county": "Rockingham County",
+        "locality": "",
+        "park": "",
+        "display": "Rockingham County, Virginia, United States"
+      }
+    },
+    {
+      "group": "blueridge_cluster",
+      "id": "br_rockymount_S",
+      "tile": "north_cville",
+      "lat": 38.3057,
+      "lon": -78.6651,
+      "area_ha": 46.6,
+      "chm_m": 14.8,
+      "elev_m": 680,
+      "slope_deg": 24.0,
+      "s_rec": 0.419,
+      "mag": 0.0543,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.645,
+        "min_nbr_13_17": 0.258,
+        "ndvi_17_18": 0.774,
+        "ndvi_24_25": 0.897,
+        "ndvi_shift": 0.123,
+        "dlst_17_18": -2.69,
+        "dlst_24_25": -0.27,
+        "dlst_shift": 2.42,
+        "dlst_slope_c_per_yr": 0.102,
+        "ndvi_slope_per_yr": 0.016,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.914,
+          "ndmi": 0.435,
+          "nbr": 0.745,
+          "lst_c": 26.63,
+          "dlst_c": -1.2
+        },
+        {
+          "year": 2014,
+          "ndvi": 0.903,
+          "ndmi": 0.465,
+          "nbr": 0.764,
+          "lst_c": 30.75,
+          "dlst_c": 2.98
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.888,
+          "ndmi": 0.378,
+          "nbr": 0.688,
+          "lst_c": 25.21,
+          "dlst_c": -5.69
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.645,
+          "ndmi": -0.033,
+          "nbr": 0.258,
+          "lst_c": 40.13,
+          "dlst_c": 11.03
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.764,
+          "ndmi": 0.16,
+          "nbr": 0.442,
+          "lst_c": 28.06,
+          "dlst_c": -2.32
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.785,
+          "ndmi": 0.248,
+          "nbr": 0.525,
+          "lst_c": 23.23,
+          "dlst_c": -3.06
+        },
+        {
+          "year": 2019,
+          "ndvi": 0.856,
+          "ndmi": 0.349,
+          "nbr": 0.651,
+          "lst_c": 30.18,
+          "dlst_c": 0.31
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.868,
+          "ndmi": 0.379,
+          "nbr": 0.678,
+          "lst_c": 34.88,
+          "dlst_c": 1.66
+        },
+        {
+          "year": 2021,
+          "ndvi": 0.854,
+          "ndmi": 0.383,
+          "nbr": 0.676,
+          "lst_c": 26.98,
+          "dlst_c": -4.9
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.886,
+          "ndmi": 0.411,
+          "nbr": 0.71,
+          "lst_c": 25.83,
+          "dlst_c": -3.32
+        },
+        {
+          "year": 2023,
+          "ndvi": 0.894,
+          "ndmi": 0.439,
+          "nbr": 0.731,
+          "lst_c": 28.53,
+          "dlst_c": -1.71
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.897,
+          "ndmi": 0.431,
+          "nbr": 0.731,
+          "lst_c": 33.96,
+          "dlst_c": 1.12
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.896,
+          "ndmi": 0.423,
+          "nbr": 0.724,
+          "lst_c": 30.75,
+          "dlst_c": -1.67
+        },
+        {
+          "year": 2026,
+          "ndvi": 0.892,
+          "ndmi": 0.442,
+          "nbr": 0.73,
+          "lst_c": 24.82,
+          "dlst_c": -4.1
+        }
+      ],
+      "geocode": {
+        "county": "Rockingham County",
+        "locality": "",
+        "park": "",
+        "display": "Rockingham County, Virginia, United States"
+      }
+    },
+    {
+      "group": "blueridge_cluster",
+      "id": "br_rockymount_W",
+      "tile": "north_cville",
+      "lat": 38.3133,
+      "lon": -78.6814,
+      "area_ha": 49.5,
+      "chm_m": 13.0,
+      "elev_m": 511,
+      "slope_deg": 18.3,
+      "s_rec": 0.385,
+      "mag": 0.0534,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.586,
+        "min_nbr_13_17": 0.113,
+        "ndvi_17_18": 0.738,
+        "ndvi_24_25": 0.825,
+        "ndvi_shift": 0.087,
+        "dlst_17_18": -0.03,
+        "dlst_24_25": 2.11,
+        "dlst_shift": 2.14,
+        "dlst_slope_c_per_yr": 0.195,
+        "ndvi_slope_per_yr": 0.0118,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.868,
+          "ndmi": 0.376,
+          "nbr": 0.697,
+          "lst_c": 28.85,
+          "dlst_c": 1.02
+        },
+        {
+          "year": 2014,
+          "ndvi": 0.87,
+          "ndmi": 0.396,
+          "nbr": 0.703,
+          "lst_c": 26.82,
+          "dlst_c": -0.95
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.848,
+          "ndmi": 0.367,
+          "nbr": 0.683,
+          "lst_c": 27.23,
+          "dlst_c": -3.67
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.586,
+          "ndmi": -0.047,
+          "nbr": 0.113,
+          "lst_c": 46.49,
+          "dlst_c": 17.39
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.729,
+          "ndmi": 0.153,
+          "nbr": 0.408,
+          "lst_c": 30.75,
+          "dlst_c": 0.37
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.747,
+          "ndmi": 0.209,
+          "nbr": 0.483,
+          "lst_c": 25.86,
+          "dlst_c": -0.43
+        },
+        {
+          "year": 2019,
+          "ndvi": 0.798,
+          "ndmi": 0.274,
+          "nbr": 0.58,
+          "lst_c": 30.8,
+          "dlst_c": 0.94
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.807,
+          "ndmi": 0.279,
+          "nbr": 0.596,
+          "lst_c": 34.47,
+          "dlst_c": 1.25
+        },
+        {
+          "year": 2021,
+          "ndvi": 0.808,
+          "ndmi": 0.274,
+          "nbr": 0.6,
+          "lst_c": 29.11,
+          "dlst_c": -2.77
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.822,
+          "ndmi": 0.289,
+          "nbr": 0.618,
+          "lst_c": 29.0,
+          "dlst_c": -0.15
+        },
+        {
+          "year": 2023,
+          "ndvi": 0.83,
+          "ndmi": 0.338,
+          "nbr": 0.656,
+          "lst_c": 31.12,
+          "dlst_c": 0.88
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.818,
+          "ndmi": 0.298,
+          "nbr": 0.639,
+          "lst_c": 36.28,
+          "dlst_c": 3.45
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.833,
+          "ndmi": 0.313,
+          "nbr": 0.648,
+          "lst_c": 33.19,
+          "dlst_c": 0.77
+        },
+        {
+          "year": 2026,
+          "ndvi": 0.834,
+          "ndmi": 0.351,
+          "nbr": 0.666,
+          "lst_c": 25.34,
+          "dlst_c": -3.58
+        }
+      ],
+      "geocode": {
+        "county": "Rockingham County",
+        "locality": "",
+        "park": "",
+        "display": "Rockingham County, Virginia, United States"
+      }
+    },
+    {
+      "group": "blueridge_surround",
+      "id": "br_unburned_ctrl",
+      "tile": "north_cville",
+      "lat": 38.305,
+      "lon": -78.63,
+      "area_ha": 50.0,
+      "chm_m": 22.0,
+      "elev_m": 620,
+      "slope_deg": 18.0,
+      "s_rec": -0.05,
+      "mag": 0.025,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.884,
+        "min_nbr_13_17": 0.741,
+        "ndvi_17_18": 0.897,
+        "ndvi_24_25": 0.894,
+        "ndvi_shift": -0.003,
+        "dlst_17_18": -4.76,
+        "dlst_24_25": -1.26,
+        "dlst_shift": 3.5,
+        "dlst_slope_c_per_yr": 0.345,
+        "ndvi_slope_per_yr": -0.0003,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.917,
+          "ndmi": 0.457,
+          "nbr": 0.758,
+          "lst_c": 26.81,
+          "dlst_c": -1.02
+        },
+        {
+          "year": 2014,
+          "ndvi": 0.904,
+          "ndmi": 0.48,
+          "nbr": 0.772,
+          "lst_c": 30.21,
+          "dlst_c": 2.44
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.884,
+          "ndmi": 0.445,
+          "nbr": 0.741,
+          "lst_c": 25.57,
+          "dlst_c": -5.33
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.91,
+          "ndmi": 0.467,
+          "nbr": 0.754,
+          "lst_c": 24.69,
+          "dlst_c": -5.69
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.885,
+          "ndmi": 0.432,
+          "nbr": 0.722,
+          "lst_c": 22.46,
+          "dlst_c": -3.83
+        },
+        {
+          "year": 2019,
+          "ndvi": 0.894,
+          "ndmi": 0.438,
+          "nbr": 0.74,
+          "lst_c": 29.06,
+          "dlst_c": -0.8
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.9,
+          "ndmi": 0.452,
+          "nbr": 0.754,
+          "lst_c": 29.79,
+          "dlst_c": -3.43
+        },
+        {
+          "year": 2021,
+          "ndvi": 0.902,
+          "ndmi": 0.449,
+          "nbr": 0.75,
+          "lst_c": 26.83,
+          "dlst_c": -5.06
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.905,
+          "ndmi": 0.452,
+          "nbr": 0.753,
+          "lst_c": 24.63,
+          "dlst_c": -4.52
+        },
+        {
+          "year": 2023,
+          "ndvi": 0.903,
+          "ndmi": 0.475,
+          "nbr": 0.765,
+          "lst_c": 27.7,
+          "dlst_c": -2.54
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.898,
+          "ndmi": 0.441,
+          "nbr": 0.745,
+          "lst_c": 31.77,
+          "dlst_c": -1.07
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.89,
+          "ndmi": 0.41,
+          "nbr": 0.725,
+          "lst_c": 30.97,
+          "dlst_c": -1.45
+        },
+        {
+          "year": 2026,
+          "ndvi": 0.896,
+          "ndmi": 0.465,
+          "nbr": 0.752,
+          "lst_c": 24.11,
+          "dlst_c": -4.81
+        }
+      ],
+      "geocode": {
+        "county": "Rockingham County",
+        "locality": "Simmons Gap",
+        "park": "",
+        "display": "Simmons Gap, Rockingham County, Virginia, United States"
+      }
+    }
+  ],
+  "intact_non_clearcut_sites": [
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_1",
+      "tile": "south_cumb",
+      "lat": 37.44367,
+      "lon": -78.34216,
+      "area_ha": 26.8,
+      "chm_m": 22.6,
+      "elev_m": 109.0,
+      "slope_deg": 6.0,
+      "s_rec": 0.538,
+      "mag": 0.0816,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.876,
+        "min_nbr_13_17": 0.71,
+        "ndvi_17_18": 0.869,
+        "ndvi_24_25": 0.887,
+        "ndvi_shift": 0.018,
+        "dlst_17_18": 2.74,
+        "dlst_24_25": -2.8,
+        "dlst_shift": -5.54,
+        "dlst_slope_c_per_yr": -0.824,
+        "ndvi_slope_per_yr": 0.0021,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.901,
+          "ndmi": 0.466,
+          "nbr": 0.761,
+          "lst_c": 27.64,
+          "dlst_c": -0.19
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.889,
+          "ndmi": 0.42,
+          "nbr": 0.739,
+          "lst_c": 30.81,
+          "dlst_c": -0.09
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.882,
+          "ndmi": 0.392,
+          "nbr": 0.721,
+          "lst_c": 32.71,
+          "dlst_c": 3.61
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.876,
+          "ndmi": 0.392,
+          "nbr": 0.71,
+          "lst_c": 34.64,
+          "dlst_c": 4.26
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.863,
+          "ndmi": 0.371,
+          "nbr": 0.676,
+          "lst_c": 27.51,
+          "dlst_c": 1.22
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.892,
+          "ndmi": 0.447,
+          "nbr": 0.756,
+          "lst_c": 35.13,
+          "dlst_c": 1.91
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.888,
+          "ndmi": 0.433,
+          "nbr": 0.743,
+          "lst_c": 30.06,
+          "dlst_c": -2.77
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.887,
+          "ndmi": 0.409,
+          "nbr": 0.73,
+          "lst_c": 29.59,
+          "dlst_c": -2.83
+        }
+      ],
+      "geocode": {
+        "county": "Cumberland County",
+        "locality": "Guinea Mills",
+        "park": "",
+        "display": "Guinea Mills, Cumberland County, Virginia, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_6",
+      "tile": "south_cumb",
+      "lat": 37.46816,
+      "lon": -78.29309,
+      "area_ha": 18.1,
+      "chm_m": 23.7,
+      "elev_m": 121.0,
+      "slope_deg": 4.1,
+      "s_rec": 0.609,
+      "mag": 0.0696,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.885,
+        "min_nbr_13_17": 0.738,
+        "ndvi_17_18": 0.786,
+        "ndvi_24_25": 0.879,
+        "ndvi_shift": 0.093,
+        "dlst_17_18": 3.51,
+        "dlst_24_25": -1.81,
+        "dlst_shift": -5.32,
+        "dlst_slope_c_per_yr": -0.776,
+        "ndvi_slope_per_yr": 0.0134,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.896,
+          "ndmi": 0.472,
+          "nbr": 0.761,
+          "lst_c": 28.79,
+          "dlst_c": 0.96
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.885,
+          "ndmi": 0.412,
+          "nbr": 0.738,
+          "lst_c": 30.67,
+          "dlst_c": -0.23
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.885,
+          "ndmi": 0.419,
+          "nbr": 0.746,
+          "lst_c": 30.12,
+          "dlst_c": 1.02
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.891,
+          "ndmi": 0.442,
+          "nbr": 0.75,
+          "lst_c": 31.84,
+          "dlst_c": 1.46
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.68,
+          "ndmi": 0.083,
+          "nbr": 0.365,
+          "lst_c": 31.85,
+          "dlst_c": 5.56
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.714,
+          "ndmi": 0.106,
+          "nbr": 0.421,
+          "lst_c": 40.29,
+          "dlst_c": 7.07
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.847,
+          "ndmi": 0.301,
+          "nbr": 0.655,
+          "lst_c": 31.47,
+          "dlst_c": 2.32
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.866,
+          "ndmi": 0.373,
+          "nbr": 0.702,
+          "lst_c": 31.47,
+          "dlst_c": -1.36
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.893,
+          "ndmi": 0.443,
+          "nbr": 0.752,
+          "lst_c": 30.17,
+          "dlst_c": -2.25
+        }
+      ],
+      "geocode": {
+        "county": "Cumberland County",
+        "locality": "McRae",
+        "park": "",
+        "display": "McRae, Cumberland County, Virginia, 23040, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_8",
+      "tile": "south_cumb",
+      "lat": 37.22312,
+      "lon": -78.57797,
+      "area_ha": 17.3,
+      "chm_m": 23.7,
+      "elev_m": 134.0,
+      "slope_deg": 4.5,
+      "s_rec": 0.632,
+      "mag": 0.0683,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.874,
+        "min_nbr_13_17": 0.738,
+        "ndvi_17_18": 0.82,
+        "ndvi_24_25": 0.895,
+        "ndvi_shift": 0.075,
+        "dlst_17_18": 2.24,
+        "dlst_24_25": -0.94,
+        "dlst_shift": -3.18,
+        "dlst_slope_c_per_yr": -0.337,
+        "ndvi_slope_per_yr": 0.009,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.901,
+          "ndmi": 0.468,
+          "nbr": 0.759,
+          "lst_c": 27.56,
+          "dlst_c": -0.27
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.874,
+          "ndmi": 0.429,
+          "nbr": 0.745,
+          "lst_c": 30.4,
+          "dlst_c": -0.5
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.883,
+          "ndmi": 0.423,
+          "nbr": 0.738,
+          "lst_c": 29.83,
+          "dlst_c": 0.73
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.903,
+          "ndmi": 0.474,
+          "nbr": 0.763,
+          "lst_c": 28.94,
+          "dlst_c": -1.44
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.737,
+          "ndmi": 0.179,
+          "nbr": 0.491,
+          "lst_c": 32.2,
+          "dlst_c": 5.91
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.865,
+          "ndmi": 0.375,
+          "nbr": 0.703,
+          "lst_c": 33.46,
+          "dlst_c": 0.24
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.889,
+          "ndmi": 0.418,
+          "nbr": 0.741,
+          "lst_c": 29.71,
+          "dlst_c": 0.56
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.898,
+          "ndmi": 0.462,
+          "nbr": 0.762,
+          "lst_c": 31.16,
+          "dlst_c": -1.67
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.893,
+          "ndmi": 0.443,
+          "nbr": 0.759,
+          "lst_c": 32.2,
+          "dlst_c": -0.21
+        }
+      ],
+      "geocode": {
+        "county": "Prince Edward County",
+        "locality": "Five Forks",
+        "park": "",
+        "display": "Five Forks, Prince Edward County, Virginia, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_9",
+      "tile": "north_cville",
+      "lat": 37.93996,
+      "lon": -78.44063,
+      "area_ha": 12.8,
+      "chm_m": 20.4,
+      "elev_m": 112.0,
+      "slope_deg": 4.7,
+      "s_rec": 0.513,
+      "mag": 0.0754,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.789,
+        "min_nbr_13_17": 0.553,
+        "ndvi_17_18": 0.818,
+        "ndvi_24_25": 0.883,
+        "ndvi_shift": 0.065,
+        "dlst_17_18": 3.17,
+        "dlst_24_25": 2.02,
+        "dlst_shift": -1.15,
+        "dlst_slope_c_per_yr": -0.245,
+        "ndvi_slope_per_yr": 0.0092,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.868,
+          "ndmi": 0.446,
+          "nbr": 0.738,
+          "lst_c": 27.44,
+          "dlst_c": -0.39
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.789,
+          "ndmi": 0.234,
+          "nbr": 0.572,
+          "lst_c": 34.07,
+          "dlst_c": 3.17
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.811,
+          "ndmi": 0.266,
+          "nbr": 0.596,
+          "lst_c": 30.36,
+          "dlst_c": 1.26
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.8,
+          "ndmi": 0.231,
+          "nbr": 0.553,
+          "lst_c": 33.94,
+          "dlst_c": 3.56
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.836,
+          "ndmi": 0.316,
+          "nbr": 0.635,
+          "lst_c": 29.08,
+          "dlst_c": 2.79
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.863,
+          "ndmi": 0.338,
+          "nbr": 0.685,
+          "lst_c": 36.13,
+          "dlst_c": 2.91
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.863,
+          "ndmi": 0.327,
+          "nbr": 0.689,
+          "lst_c": 28.62,
+          "dlst_c": -0.53
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.883,
+          "ndmi": 0.395,
+          "nbr": 0.726,
+          "lst_c": 35.65,
+          "dlst_c": 2.81
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.884,
+          "ndmi": 0.398,
+          "nbr": 0.732,
+          "lst_c": 33.64,
+          "dlst_c": 1.22
+        }
+      ],
+      "geocode": {
+        "county": "Albemarle County",
+        "locality": "",
+        "park": "",
+        "display": "Albemarle County, Virginia, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_3",
+      "tile": "north_cville",
+      "lat": 37.85718,
+      "lon": -78.63545,
+      "area_ha": 17.0,
+      "chm_m": 20.3,
+      "elev_m": 165.0,
+      "slope_deg": 7.0,
+      "s_rec": 0.573,
+      "mag": 0.0775,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.847,
+        "min_nbr_13_17": 0.659,
+        "ndvi_17_18": 0.87,
+        "ndvi_24_25": 0.881,
+        "ndvi_shift": 0.011,
+        "dlst_17_18": 1.3,
+        "dlst_24_25": 0.96,
+        "dlst_shift": -0.34,
+        "dlst_slope_c_per_yr": -0.121,
+        "ndvi_slope_per_yr": 0.0012,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.888,
+          "ndmi": 0.401,
+          "nbr": 0.721,
+          "lst_c": 27.91,
+          "dlst_c": 0.08
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.862,
+          "ndmi": 0.351,
+          "nbr": 0.677,
+          "lst_c": 33.94,
+          "dlst_c": 3.04
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.847,
+          "ndmi": 0.33,
+          "nbr": 0.659,
+          "lst_c": 26.71,
+          "dlst_c": -2.39
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.885,
+          "ndmi": 0.408,
+          "nbr": 0.711,
+          "lst_c": 32.86,
+          "dlst_c": 2.48
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.855,
+          "ndmi": 0.389,
+          "nbr": 0.689,
+          "lst_c": 26.41,
+          "dlst_c": 0.12
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.875,
+          "ndmi": 0.364,
+          "nbr": 0.7,
+          "lst_c": 36.7,
+          "dlst_c": 3.48
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.882,
+          "ndmi": 0.376,
+          "nbr": 0.709,
+          "lst_c": 29.61,
+          "dlst_c": 0.46
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.882,
+          "ndmi": 0.391,
+          "nbr": 0.719,
+          "lst_c": 33.57,
+          "dlst_c": 0.73
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.879,
+          "ndmi": 0.377,
+          "nbr": 0.721,
+          "lst_c": 33.62,
+          "dlst_c": 1.2
+        }
+      ],
+      "geocode": {
+        "county": "Albemarle County",
+        "locality": "Bungletown",
+        "park": "",
+        "display": "Bungletown, Albemarle County, Virginia, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_3",
+      "tile": "south_cumb",
+      "lat": 37.57862,
+      "lon": -79.02191,
+      "area_ha": 19.4,
+      "chm_m": 21.3,
+      "elev_m": 192.0,
+      "slope_deg": 6.2,
+      "s_rec": 0.507,
+      "mag": 0.0583,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.882,
+        "min_nbr_13_17": 0.711,
+        "ndvi_17_18": 0.814,
+        "ndvi_24_25": 0.889,
+        "ndvi_shift": 0.075,
+        "dlst_17_18": 1.72,
+        "dlst_24_25": 0.81,
+        "dlst_shift": -0.91,
+        "dlst_slope_c_per_yr": -0.105,
+        "ndvi_slope_per_yr": 0.0092,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.906,
+          "ndmi": 0.457,
+          "nbr": 0.747,
+          "lst_c": 27.86,
+          "dlst_c": 0.03
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.885,
+          "ndmi": 0.411,
+          "nbr": 0.73,
+          "lst_c": 28.49,
+          "dlst_c": -2.41
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.882,
+          "ndmi": 0.396,
+          "nbr": 0.711,
+          "lst_c": 27.5,
+          "dlst_c": -1.6
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.896,
+          "ndmi": 0.439,
+          "nbr": 0.73,
+          "lst_c": 28.19,
+          "dlst_c": -2.19
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.732,
+          "ndmi": 0.275,
+          "nbr": 0.546,
+          "lst_c": 31.92,
+          "dlst_c": 5.63
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.848,
+          "ndmi": 0.327,
+          "nbr": 0.663,
+          "lst_c": 37.46,
+          "dlst_c": 4.24
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.882,
+          "ndmi": 0.379,
+          "nbr": 0.716,
+          "lst_c": 30.36,
+          "dlst_c": 1.21
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.886,
+          "ndmi": 0.413,
+          "nbr": 0.73,
+          "lst_c": 33.61,
+          "dlst_c": 0.77
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.892,
+          "ndmi": 0.431,
+          "nbr": 0.753,
+          "lst_c": 33.26,
+          "dlst_c": 0.85
+        }
+      ],
+      "geocode": {
+        "county": "Amherst County",
+        "locality": "",
+        "park": "",
+        "display": "Amherst County, Virginia, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_10",
+      "tile": "south_cumb",
+      "lat": 37.23352,
+      "lon": -78.93115,
+      "area_ha": 15.8,
+      "chm_m": 19.1,
+      "elev_m": 193.0,
+      "slope_deg": 5.2,
+      "s_rec": 0.481,
+      "mag": 0.0616,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.795,
+        "min_nbr_13_17": 0.555,
+        "ndvi_17_18": 0.879,
+        "ndvi_24_25": 0.895,
+        "ndvi_shift": 0.016,
+        "dlst_17_18": 2.54,
+        "dlst_24_25": 1.89,
+        "dlst_shift": -0.65,
+        "dlst_slope_c_per_yr": -0.1,
+        "ndvi_slope_per_yr": 0.002,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.9,
+          "ndmi": 0.452,
+          "nbr": 0.76,
+          "lst_c": 28.59,
+          "dlst_c": 0.76
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.795,
+          "ndmi": 0.233,
+          "nbr": 0.555,
+          "lst_c": 34.49,
+          "dlst_c": 3.59
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.88,
+          "ndmi": 0.361,
+          "nbr": 0.664,
+          "lst_c": 32.11,
+          "dlst_c": 3.01
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.882,
+          "ndmi": 0.384,
+          "nbr": 0.7,
+          "lst_c": 31.96,
+          "dlst_c": 1.58
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.875,
+          "ndmi": 0.396,
+          "nbr": 0.719,
+          "lst_c": 29.78,
+          "dlst_c": 3.49
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.877,
+          "ndmi": 0.386,
+          "nbr": 0.729,
+          "lst_c": 35.63,
+          "dlst_c": 2.41
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.869,
+          "ndmi": 0.354,
+          "nbr": 0.706,
+          "lst_c": 30.73,
+          "dlst_c": 1.58
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.892,
+          "ndmi": 0.432,
+          "nbr": 0.755,
+          "lst_c": 35.52,
+          "dlst_c": 2.68
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.897,
+          "ndmi": 0.424,
+          "nbr": 0.758,
+          "lst_c": 33.51,
+          "dlst_c": 1.1
+        }
+      ],
+      "geocode": {
+        "county": "Campbell County",
+        "locality": "",
+        "park": "",
+        "display": "Campbell County, Virginia, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_12",
+      "tile": "south_cumb",
+      "lat": 37.25943,
+      "lon": -78.48279,
+      "area_ha": 14.9,
+      "chm_m": 22.3,
+      "elev_m": 117.0,
+      "slope_deg": 6.1,
+      "s_rec": 0.546,
+      "mag": 0.0533,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.83,
+        "min_nbr_13_17": 0.649,
+        "ndvi_17_18": 0.878,
+        "ndvi_24_25": 0.861,
+        "ndvi_shift": -0.017,
+        "dlst_17_18": 0.79,
+        "dlst_24_25": 1.25,
+        "dlst_shift": 0.46,
+        "dlst_slope_c_per_yr": 0.049,
+        "ndvi_slope_per_yr": -0.0005,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.905,
+          "ndmi": 0.47,
+          "nbr": 0.76,
+          "lst_c": 28.36,
+          "dlst_c": 0.53
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.83,
+          "ndmi": 0.315,
+          "nbr": 0.649,
+          "lst_c": 31.3,
+          "dlst_c": 0.4
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.877,
+          "ndmi": 0.368,
+          "nbr": 0.697,
+          "lst_c": 29.92,
+          "dlst_c": 0.82
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.878,
+          "ndmi": 0.356,
+          "nbr": 0.672,
+          "lst_c": 31.17,
+          "dlst_c": 0.79
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.822,
+          "ndmi": 0.316,
+          "nbr": 0.64,
+          "lst_c": 35.1,
+          "dlst_c": 1.88
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.851,
+          "ndmi": 0.35,
+          "nbr": 0.678,
+          "lst_c": 31.4,
+          "dlst_c": 2.25
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.857,
+          "ndmi": 0.385,
+          "nbr": 0.697,
+          "lst_c": 33.58,
+          "dlst_c": 0.74
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.864,
+          "ndmi": 0.386,
+          "nbr": 0.713,
+          "lst_c": 34.18,
+          "dlst_c": 1.76
+        }
+      ],
+      "geocode": {
+        "county": "Prince Edward County",
+        "locality": "Hampden Sydney",
+        "park": "",
+        "display": "Hampden Sydney, Prince Edward County, Virginia, 23943, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_6",
+      "tile": "north_cville",
+      "lat": 38.32165,
+      "lon": -78.64945,
+      "area_ha": 13.4,
+      "chm_m": 19.1,
+      "elev_m": 556.0,
+      "slope_deg": 18.4,
+      "s_rec": 0.443,
+      "mag": 0.0532,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.793,
+        "min_nbr_13_17": 0.501,
+        "ndvi_17_18": 0.793,
+        "ndvi_24_25": 0.872,
+        "ndvi_shift": 0.079,
+        "dlst_17_18": -2.02,
+        "dlst_24_25": -1.07,
+        "dlst_shift": 0.95,
+        "dlst_slope_c_per_yr": 0.06,
+        "ndvi_slope_per_yr": 0.0107,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.918,
+          "ndmi": 0.447,
+          "nbr": 0.75,
+          "lst_c": 24.32,
+          "dlst_c": -3.51
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.886,
+          "ndmi": 0.415,
+          "nbr": 0.737,
+          "lst_c": 26.64,
+          "dlst_c": -4.26
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.793,
+          "ndmi": 0.222,
+          "nbr": 0.501,
+          "lst_c": 29.24,
+          "dlst_c": -1.14
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.793,
+          "ndmi": 0.27,
+          "nbr": 0.553,
+          "lst_c": 23.38,
+          "dlst_c": -2.91
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.859,
+          "ndmi": 0.343,
+          "nbr": 0.67,
+          "lst_c": 36.94,
+          "dlst_c": 3.72
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.858,
+          "ndmi": 0.381,
+          "nbr": 0.694,
+          "lst_c": 30.34,
+          "dlst_c": -2.49
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.886,
+          "ndmi": 0.404,
+          "nbr": 0.725,
+          "lst_c": 32.77,
+          "dlst_c": 0.36
+        }
+      ]
+    }
+  ],
+  "all_tall_canopy_screened": [
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_1",
+      "tile": "north_cville",
+      "lat": 38.30487,
+      "lon": -78.66475,
+      "area_ha": 21.8,
+      "chm_m": 20.6,
+      "elev_m": 688.0,
+      "slope_deg": 24.1,
+      "s_rec": 0.426,
+      "mag": 0.0535,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.599,
+        "min_nbr_13_17": 0.127,
+        "ndvi_17_18": 0.768,
+        "ndvi_24_25": 0.88,
+        "ndvi_shift": 0.112,
+        "dlst_17_18": -2.51,
+        "dlst_24_25": 0.04,
+        "dlst_shift": 2.55,
+        "dlst_slope_c_per_yr": 0.203,
+        "ndvi_slope_per_yr": 0.0158,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.907,
+          "ndmi": 0.433,
+          "nbr": 0.744,
+          "lst_c": 26.57,
+          "dlst_c": -1.26
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.838,
+          "ndmi": 0.387,
+          "nbr": 0.688,
+          "lst_c": 24.95,
+          "dlst_c": -5.95
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.599,
+          "ndmi": -0.051,
+          "nbr": 0.127,
+          "lst_c": 41.61,
+          "dlst_c": 12.51
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.752,
+          "ndmi": 0.161,
+          "nbr": 0.41,
+          "lst_c": 28.33,
+          "dlst_c": -2.05
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.783,
+          "ndmi": 0.257,
+          "nbr": 0.526,
+          "lst_c": 23.31,
+          "dlst_c": -2.98
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.866,
+          "ndmi": 0.382,
+          "nbr": 0.68,
+          "lst_c": 35.32,
+          "dlst_c": 2.1
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.878,
+          "ndmi": 0.399,
+          "nbr": 0.701,
+          "lst_c": 25.94,
+          "dlst_c": -3.21
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.873,
+          "ndmi": 0.404,
+          "nbr": 0.718,
+          "lst_c": 34.36,
+          "dlst_c": 1.53
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.887,
+          "ndmi": 0.413,
+          "nbr": 0.718,
+          "lst_c": 30.95,
+          "dlst_c": -1.46
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_3",
+      "tile": "north_cville",
+      "lat": 37.85718,
+      "lon": -78.63545,
+      "area_ha": 17.0,
+      "chm_m": 20.3,
+      "elev_m": 165.0,
+      "slope_deg": 7.0,
+      "s_rec": 0.573,
+      "mag": 0.0775,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.847,
+        "min_nbr_13_17": 0.659,
+        "ndvi_17_18": 0.87,
+        "ndvi_24_25": 0.881,
+        "ndvi_shift": 0.011,
+        "dlst_17_18": 1.3,
+        "dlst_24_25": 0.96,
+        "dlst_shift": -0.34,
+        "dlst_slope_c_per_yr": -0.121,
+        "ndvi_slope_per_yr": 0.0012,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.888,
+          "ndmi": 0.401,
+          "nbr": 0.721,
+          "lst_c": 27.91,
+          "dlst_c": 0.08
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.862,
+          "ndmi": 0.351,
+          "nbr": 0.677,
+          "lst_c": 33.94,
+          "dlst_c": 3.04
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.847,
+          "ndmi": 0.33,
+          "nbr": 0.659,
+          "lst_c": 26.71,
+          "dlst_c": -2.39
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.885,
+          "ndmi": 0.408,
+          "nbr": 0.711,
+          "lst_c": 32.86,
+          "dlst_c": 2.48
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.855,
+          "ndmi": 0.389,
+          "nbr": 0.689,
+          "lst_c": 26.41,
+          "dlst_c": 0.12
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.875,
+          "ndmi": 0.364,
+          "nbr": 0.7,
+          "lst_c": 36.7,
+          "dlst_c": 3.48
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.882,
+          "ndmi": 0.376,
+          "nbr": 0.709,
+          "lst_c": 29.61,
+          "dlst_c": 0.46
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.882,
+          "ndmi": 0.391,
+          "nbr": 0.719,
+          "lst_c": 33.57,
+          "dlst_c": 0.73
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.879,
+          "ndmi": 0.377,
+          "nbr": 0.721,
+          "lst_c": 33.62,
+          "dlst_c": 1.2
+        }
+      ],
+      "geocode": {
+        "county": "Albemarle County",
+        "locality": "Bungletown",
+        "park": "",
+        "display": "Bungletown, Albemarle County, Virginia, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_2",
+      "tile": "north_cville",
+      "lat": 37.79076,
+      "lon": -78.25934,
+      "area_ha": 17.5,
+      "chm_m": 23.4,
+      "elev_m": 87.0,
+      "slope_deg": 7.8,
+      "s_rec": 0.582,
+      "mag": 0.0825,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.666,
+        "min_nbr_13_17": 0.347,
+        "ndvi_17_18": 0.724,
+        "ndvi_24_25": 0.871,
+        "ndvi_shift": 0.147,
+        "dlst_17_18": 3.73,
+        "dlst_24_25": -1.0,
+        "dlst_shift": -4.73,
+        "dlst_slope_c_per_yr": -0.739,
+        "ndvi_slope_per_yr": 0.0218,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.887,
+          "ndmi": 0.399,
+          "nbr": 0.727,
+          "lst_c": 27.6,
+          "dlst_c": -0.23
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.844,
+          "ndmi": 0.329,
+          "nbr": 0.659,
+          "lst_c": 31.53,
+          "dlst_c": 0.63
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.805,
+          "ndmi": 0.257,
+          "nbr": 0.608,
+          "lst_c": 32.91,
+          "dlst_c": 3.81
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.666,
+          "ndmi": 0.055,
+          "nbr": 0.347,
+          "lst_c": 38.93,
+          "dlst_c": 8.55
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.782,
+          "ndmi": 0.243,
+          "nbr": 0.553,
+          "lst_c": 25.19,
+          "dlst_c": -1.1
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.82,
+          "ndmi": 0.278,
+          "nbr": 0.619,
+          "lst_c": 33.76,
+          "dlst_c": 0.54
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.867,
+          "ndmi": 0.365,
+          "nbr": 0.71,
+          "lst_c": 30.28,
+          "dlst_c": 1.13
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.873,
+          "ndmi": 0.386,
+          "nbr": 0.718,
+          "lst_c": 32.94,
+          "dlst_c": 0.1
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.87,
+          "ndmi": 0.356,
+          "nbr": 0.702,
+          "lst_c": 30.32,
+          "dlst_c": -2.1
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_6",
+      "tile": "north_cville",
+      "lat": 38.32165,
+      "lon": -78.64945,
+      "area_ha": 13.4,
+      "chm_m": 19.1,
+      "elev_m": 556.0,
+      "slope_deg": 18.4,
+      "s_rec": 0.443,
+      "mag": 0.0532,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.793,
+        "min_nbr_13_17": 0.501,
+        "ndvi_17_18": 0.793,
+        "ndvi_24_25": 0.872,
+        "ndvi_shift": 0.079,
+        "dlst_17_18": -2.02,
+        "dlst_24_25": -1.07,
+        "dlst_shift": 0.95,
+        "dlst_slope_c_per_yr": 0.06,
+        "ndvi_slope_per_yr": 0.0107,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.918,
+          "ndmi": 0.447,
+          "nbr": 0.75,
+          "lst_c": 24.32,
+          "dlst_c": -3.51
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.886,
+          "ndmi": 0.415,
+          "nbr": 0.737,
+          "lst_c": 26.64,
+          "dlst_c": -4.26
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.793,
+          "ndmi": 0.222,
+          "nbr": 0.501,
+          "lst_c": 29.24,
+          "dlst_c": -1.14
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.793,
+          "ndmi": 0.27,
+          "nbr": 0.553,
+          "lst_c": 23.38,
+          "dlst_c": -2.91
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.859,
+          "ndmi": 0.343,
+          "nbr": 0.67,
+          "lst_c": 36.94,
+          "dlst_c": 3.72
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.858,
+          "ndmi": 0.381,
+          "nbr": 0.694,
+          "lst_c": 30.34,
+          "dlst_c": -2.49
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.886,
+          "ndmi": 0.404,
+          "nbr": 0.725,
+          "lst_c": 32.77,
+          "dlst_c": 0.36
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_4",
+      "tile": "north_cville",
+      "lat": 37.93744,
+      "lon": -78.44592,
+      "area_ha": 16.4,
+      "chm_m": 20.7,
+      "elev_m": 110.0,
+      "slope_deg": 4.6,
+      "s_rec": 0.603,
+      "mag": 0.0707,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.535,
+        "min_nbr_13_17": 0.218,
+        "ndvi_17_18": 0.665,
+        "ndvi_24_25": 0.868,
+        "ndvi_shift": 0.203,
+        "dlst_17_18": 6.4,
+        "dlst_24_25": 2.81,
+        "dlst_shift": -3.59,
+        "dlst_slope_c_per_yr": -0.628,
+        "ndvi_slope_per_yr": 0.0304,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.874,
+          "ndmi": 0.47,
+          "nbr": 0.753,
+          "lst_c": 28.14,
+          "dlst_c": 0.31
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.762,
+          "ndmi": 0.176,
+          "nbr": 0.521,
+          "lst_c": 33.87,
+          "dlst_c": 2.97
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.807,
+          "ndmi": 0.24,
+          "nbr": 0.582,
+          "lst_c": 30.38,
+          "dlst_c": 1.28
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.535,
+          "ndmi": -0.025,
+          "nbr": 0.218,
+          "lst_c": 39.61,
+          "dlst_c": 9.23
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.795,
+          "ndmi": 0.25,
+          "nbr": 0.575,
+          "lst_c": 29.85,
+          "dlst_c": 3.56
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.834,
+          "ndmi": 0.288,
+          "nbr": 0.638,
+          "lst_c": 36.81,
+          "dlst_c": 3.59
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.857,
+          "ndmi": 0.341,
+          "nbr": 0.684,
+          "lst_c": 29.17,
+          "dlst_c": 0.02
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.863,
+          "ndmi": 0.376,
+          "nbr": 0.707,
+          "lst_c": 36.78,
+          "dlst_c": 3.94
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.873,
+          "ndmi": 0.404,
+          "nbr": 0.731,
+          "lst_c": 34.1,
+          "dlst_c": 1.68
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_5",
+      "tile": "north_cville",
+      "lat": 37.72128,
+      "lon": -78.27584,
+      "area_ha": 14.1,
+      "chm_m": 22.6,
+      "elev_m": 98.0,
+      "slope_deg": 5.6,
+      "s_rec": 0.516,
+      "mag": 0.0694,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.86,
+        "min_nbr_13_17": 0.706,
+        "ndvi_17_18": 0.718,
+        "ndvi_24_25": 0.876,
+        "ndvi_shift": 0.158,
+        "dlst_17_18": 5.44,
+        "dlst_24_25": -1.63,
+        "dlst_shift": -7.07,
+        "dlst_slope_c_per_yr": -0.974,
+        "ndvi_slope_per_yr": 0.023,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.878,
+          "ndmi": 0.436,
+          "nbr": 0.731,
+          "lst_c": 27.24,
+          "dlst_c": -0.59
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.86,
+          "ndmi": 0.391,
+          "nbr": 0.706,
+          "lst_c": 31.05,
+          "dlst_c": 0.15
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.865,
+          "ndmi": 0.446,
+          "nbr": 0.744,
+          "lst_c": 28.64,
+          "dlst_c": -0.46
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.863,
+          "ndmi": 0.426,
+          "nbr": 0.732,
+          "lst_c": 31.2,
+          "dlst_c": 0.82
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.574,
+          "ndmi": -0.0,
+          "nbr": 0.242,
+          "lst_c": 36.34,
+          "dlst_c": 10.05
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.6,
+          "ndmi": -0.014,
+          "nbr": 0.271,
+          "lst_c": 40.54,
+          "dlst_c": 7.32
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.825,
+          "ndmi": 0.311,
+          "nbr": 0.642,
+          "lst_c": 31.7,
+          "dlst_c": 2.55
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.861,
+          "ndmi": 0.405,
+          "nbr": 0.713,
+          "lst_c": 32.24,
+          "dlst_c": -0.6
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.891,
+          "ndmi": 0.491,
+          "nbr": 0.776,
+          "lst_c": 29.75,
+          "dlst_c": -2.66
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_9",
+      "tile": "north_cville",
+      "lat": 37.93996,
+      "lon": -78.44063,
+      "area_ha": 12.8,
+      "chm_m": 20.4,
+      "elev_m": 112.0,
+      "slope_deg": 4.7,
+      "s_rec": 0.513,
+      "mag": 0.0754,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.789,
+        "min_nbr_13_17": 0.553,
+        "ndvi_17_18": 0.818,
+        "ndvi_24_25": 0.883,
+        "ndvi_shift": 0.065,
+        "dlst_17_18": 3.17,
+        "dlst_24_25": 2.02,
+        "dlst_shift": -1.15,
+        "dlst_slope_c_per_yr": -0.245,
+        "ndvi_slope_per_yr": 0.0092,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.868,
+          "ndmi": 0.446,
+          "nbr": 0.738,
+          "lst_c": 27.44,
+          "dlst_c": -0.39
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.789,
+          "ndmi": 0.234,
+          "nbr": 0.572,
+          "lst_c": 34.07,
+          "dlst_c": 3.17
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.811,
+          "ndmi": 0.266,
+          "nbr": 0.596,
+          "lst_c": 30.36,
+          "dlst_c": 1.26
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.8,
+          "ndmi": 0.231,
+          "nbr": 0.553,
+          "lst_c": 33.94,
+          "dlst_c": 3.56
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.836,
+          "ndmi": 0.316,
+          "nbr": 0.635,
+          "lst_c": 29.08,
+          "dlst_c": 2.79
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.863,
+          "ndmi": 0.338,
+          "nbr": 0.685,
+          "lst_c": 36.13,
+          "dlst_c": 2.91
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.863,
+          "ndmi": 0.327,
+          "nbr": 0.689,
+          "lst_c": 28.62,
+          "dlst_c": -0.53
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.883,
+          "ndmi": 0.395,
+          "nbr": 0.726,
+          "lst_c": 35.65,
+          "dlst_c": 2.81
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.884,
+          "ndmi": 0.398,
+          "nbr": 0.732,
+          "lst_c": 33.64,
+          "dlst_c": 1.22
+        }
+      ],
+      "geocode": {
+        "county": "Albemarle County",
+        "locality": "",
+        "park": "",
+        "display": "Albemarle County, Virginia, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_7",
+      "tile": "north_cville",
+      "lat": 38.31796,
+      "lon": -78.66382,
+      "area_ha": 13.0,
+      "chm_m": 20.4,
+      "elev_m": 619.0,
+      "slope_deg": 24.5,
+      "s_rec": 0.446,
+      "mag": 0.0469,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.645,
+        "min_nbr_13_17": 0.301,
+        "ndvi_17_18": 0.74,
+        "ndvi_24_25": 0.859,
+        "ndvi_shift": 0.119,
+        "dlst_17_18": -1.97,
+        "dlst_24_25": 0.61,
+        "dlst_shift": 2.58,
+        "dlst_slope_c_per_yr": 0.231,
+        "ndvi_slope_per_yr": 0.0172,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.883,
+          "ndmi": 0.389,
+          "nbr": 0.706,
+          "lst_c": 28.12,
+          "dlst_c": 0.29
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.876,
+          "ndmi": 0.4,
+          "nbr": 0.716,
+          "lst_c": 26.72,
+          "dlst_c": -4.18
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.645,
+          "ndmi": 0.044,
+          "nbr": 0.301,
+          "lst_c": 41.07,
+          "dlst_c": 11.97
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.722,
+          "ndmi": 0.145,
+          "nbr": 0.414,
+          "lst_c": 28.97,
+          "dlst_c": -1.41
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.759,
+          "ndmi": 0.226,
+          "nbr": 0.502,
+          "lst_c": 23.76,
+          "dlst_c": -2.53
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.805,
+          "ndmi": 0.295,
+          "nbr": 0.592,
+          "lst_c": 36.32,
+          "dlst_c": 3.1
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.849,
+          "ndmi": 0.344,
+          "nbr": 0.654,
+          "lst_c": 28.86,
+          "dlst_c": -0.29
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.851,
+          "ndmi": 0.341,
+          "nbr": 0.667,
+          "lst_c": 35.56,
+          "dlst_c": 2.73
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.866,
+          "ndmi": 0.363,
+          "nbr": 0.679,
+          "lst_c": 30.92,
+          "dlst_c": -1.5
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_10",
+      "tile": "north_cville",
+      "lat": 37.79465,
+      "lon": -78.42957,
+      "area_ha": 12.2,
+      "chm_m": 21.4,
+      "elev_m": 119.0,
+      "slope_deg": 5.2,
+      "s_rec": 0.58,
+      "mag": 0.0674,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.6,
+        "min_nbr_13_17": 0.28,
+        "ndvi_17_18": 0.764,
+        "ndvi_24_25": 0.859,
+        "ndvi_shift": 0.095,
+        "dlst_17_18": 5.67,
+        "dlst_24_25": -0.13,
+        "dlst_shift": -5.8,
+        "dlst_slope_c_per_yr": -0.956,
+        "ndvi_slope_per_yr": 0.0142,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.814,
+          "ndmi": 0.323,
+          "nbr": 0.635,
+          "lst_c": 30.64,
+          "dlst_c": 2.81
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.822,
+          "ndmi": 0.358,
+          "nbr": 0.678,
+          "lst_c": 31.8,
+          "dlst_c": 0.9
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.6,
+          "ndmi": -0.005,
+          "nbr": 0.28,
+          "lst_c": 39.47,
+          "dlst_c": 10.37
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.742,
+          "ndmi": 0.152,
+          "nbr": 0.467,
+          "lst_c": 39.2,
+          "dlst_c": 8.82
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.787,
+          "ndmi": 0.256,
+          "nbr": 0.576,
+          "lst_c": 28.82,
+          "dlst_c": 2.53
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.788,
+          "ndmi": 0.227,
+          "nbr": 0.561,
+          "lst_c": 36.64,
+          "dlst_c": 3.42
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.84,
+          "ndmi": 0.312,
+          "nbr": 0.664,
+          "lst_c": 29.34,
+          "dlst_c": 0.19
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.858,
+          "ndmi": 0.374,
+          "nbr": 0.704,
+          "lst_c": 35.42,
+          "dlst_c": 2.59
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.861,
+          "ndmi": 0.393,
+          "nbr": 0.718,
+          "lst_c": 29.57,
+          "dlst_c": -2.85
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_11",
+      "tile": "north_cville",
+      "lat": 38.3094,
+      "lon": -78.69514,
+      "area_ha": 12.2,
+      "chm_m": 19.2,
+      "elev_m": 534.0,
+      "slope_deg": 16.8,
+      "s_rec": 0.453,
+      "mag": 0.0461,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.72,
+        "min_nbr_13_17": 0.316,
+        "ndvi_17_18": 0.81,
+        "ndvi_24_25": 0.865,
+        "ndvi_shift": 0.055,
+        "dlst_17_18": -0.92,
+        "dlst_24_25": 1.29,
+        "dlst_shift": 2.21,
+        "dlst_slope_c_per_yr": 0.232,
+        "ndvi_slope_per_yr": 0.008,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.911,
+          "ndmi": 0.429,
+          "nbr": 0.738,
+          "lst_c": 25.07,
+          "dlst_c": -2.76
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.887,
+          "ndmi": 0.411,
+          "nbr": 0.732,
+          "lst_c": 27.53,
+          "dlst_c": -3.37
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.72,
+          "ndmi": 0.062,
+          "nbr": 0.316,
+          "lst_c": 44.66,
+          "dlst_c": 15.56
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.807,
+          "ndmi": 0.234,
+          "nbr": 0.533,
+          "lst_c": 29.35,
+          "dlst_c": -1.03
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.814,
+          "ndmi": 0.28,
+          "nbr": 0.58,
+          "lst_c": 25.48,
+          "dlst_c": -0.81
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.847,
+          "ndmi": 0.342,
+          "nbr": 0.667,
+          "lst_c": 33.84,
+          "dlst_c": 0.62
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.871,
+          "ndmi": 0.37,
+          "nbr": 0.699,
+          "lst_c": 27.54,
+          "dlst_c": -1.61
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.862,
+          "ndmi": 0.354,
+          "nbr": 0.69,
+          "lst_c": 35.42,
+          "dlst_c": 2.59
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.869,
+          "ndmi": 0.36,
+          "nbr": 0.698,
+          "lst_c": 32.41,
+          "dlst_c": -0.01
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_8",
+      "tile": "north_cville",
+      "lat": 38.34307,
+      "lon": -78.66392,
+      "area_ha": 12.8,
+      "chm_m": 19.1,
+      "elev_m": 455.0,
+      "slope_deg": 15.9,
+      "s_rec": 0.464,
+      "mag": 0.0519,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.688,
+        "min_nbr_13_17": 0.289,
+        "ndvi_17_18": 0.804,
+        "ndvi_24_25": 0.869,
+        "ndvi_shift": 0.065,
+        "dlst_17_18": -0.9,
+        "dlst_24_25": -1.68,
+        "dlst_shift": -0.78,
+        "dlst_slope_c_per_yr": -0.043,
+        "ndvi_slope_per_yr": 0.0097,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.902,
+          "ndmi": 0.42,
+          "nbr": 0.742,
+          "lst_c": 27.97,
+          "dlst_c": 0.14
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.888,
+          "ndmi": 0.42,
+          "nbr": 0.738,
+          "lst_c": 27.05,
+          "dlst_c": -3.85
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.688,
+          "ndmi": 0.063,
+          "nbr": 0.289,
+          "lst_c": 41.34,
+          "dlst_c": 12.24
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.793,
+          "ndmi": 0.232,
+          "nbr": 0.524,
+          "lst_c": 28.85,
+          "dlst_c": -1.53
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.815,
+          "ndmi": 0.294,
+          "nbr": 0.581,
+          "lst_c": 26.02,
+          "dlst_c": -0.27
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.808,
+          "ndmi": 0.325,
+          "nbr": 0.615,
+          "lst_c": 24.2,
+          "dlst_c": -9.02
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.871,
+          "ndmi": 0.392,
+          "nbr": 0.718,
+          "lst_c": 34.73,
+          "dlst_c": 1.89
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.868,
+          "ndmi": 0.38,
+          "nbr": 0.702,
+          "lst_c": 27.17,
+          "dlst_c": -5.24
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "north_tall_12",
+      "tile": "north_cville",
+      "lat": 37.7471,
+      "lon": -78.81707,
+      "area_ha": 11.6,
+      "chm_m": 23.2,
+      "elev_m": 263.0,
+      "slope_deg": 11.4,
+      "s_rec": 0.535,
+      "mag": 0.0607,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.732,
+        "min_nbr_13_17": 0.48,
+        "ndvi_17_18": 0.78,
+        "ndvi_24_25": 0.889,
+        "ndvi_shift": 0.109,
+        "dlst_17_18": -3.21,
+        "dlst_24_25": 1.43,
+        "dlst_shift": 4.64,
+        "dlst_slope_c_per_yr": 0.545,
+        "ndvi_slope_per_yr": 0.0158,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.879,
+          "ndmi": 0.443,
+          "nbr": 0.728,
+          "lst_c": 24.85,
+          "dlst_c": -2.98
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.87,
+          "ndmi": 0.397,
+          "nbr": 0.711,
+          "lst_c": 28.56,
+          "dlst_c": -2.34
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.789,
+          "ndmi": 0.366,
+          "nbr": 0.642,
+          "lst_c": 22.6,
+          "dlst_c": -6.5
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.732,
+          "ndmi": 0.207,
+          "nbr": 0.48,
+          "lst_c": 29.91,
+          "dlst_c": -0.47
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.829,
+          "ndmi": 0.362,
+          "nbr": 0.65,
+          "lst_c": 20.35,
+          "dlst_c": -5.94
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.878,
+          "ndmi": 0.376,
+          "nbr": 0.703,
+          "lst_c": 33.45,
+          "dlst_c": 0.23
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.897,
+          "ndmi": 0.406,
+          "nbr": 0.735,
+          "lst_c": 28.24,
+          "dlst_c": -0.91
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.889,
+          "ndmi": 0.409,
+          "nbr": 0.726,
+          "lst_c": 34.48,
+          "dlst_c": 1.65
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.888,
+          "ndmi": 0.404,
+          "nbr": 0.734,
+          "lst_c": 33.63,
+          "dlst_c": 1.21
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_1",
+      "tile": "south_cumb",
+      "lat": 37.44367,
+      "lon": -78.34216,
+      "area_ha": 26.8,
+      "chm_m": 22.6,
+      "elev_m": 109.0,
+      "slope_deg": 6.0,
+      "s_rec": 0.538,
+      "mag": 0.0816,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.876,
+        "min_nbr_13_17": 0.71,
+        "ndvi_17_18": 0.869,
+        "ndvi_24_25": 0.887,
+        "ndvi_shift": 0.018,
+        "dlst_17_18": 2.74,
+        "dlst_24_25": -2.8,
+        "dlst_shift": -5.54,
+        "dlst_slope_c_per_yr": -0.824,
+        "ndvi_slope_per_yr": 0.0021,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.901,
+          "ndmi": 0.466,
+          "nbr": 0.761,
+          "lst_c": 27.64,
+          "dlst_c": -0.19
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.889,
+          "ndmi": 0.42,
+          "nbr": 0.739,
+          "lst_c": 30.81,
+          "dlst_c": -0.09
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.882,
+          "ndmi": 0.392,
+          "nbr": 0.721,
+          "lst_c": 32.71,
+          "dlst_c": 3.61
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.876,
+          "ndmi": 0.392,
+          "nbr": 0.71,
+          "lst_c": 34.64,
+          "dlst_c": 4.26
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.863,
+          "ndmi": 0.371,
+          "nbr": 0.676,
+          "lst_c": 27.51,
+          "dlst_c": 1.22
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.892,
+          "ndmi": 0.447,
+          "nbr": 0.756,
+          "lst_c": 35.13,
+          "dlst_c": 1.91
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.888,
+          "ndmi": 0.433,
+          "nbr": 0.743,
+          "lst_c": 30.06,
+          "dlst_c": -2.77
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.887,
+          "ndmi": 0.409,
+          "nbr": 0.73,
+          "lst_c": 29.59,
+          "dlst_c": -2.83
+        }
+      ],
+      "geocode": {
+        "county": "Cumberland County",
+        "locality": "Guinea Mills",
+        "park": "",
+        "display": "Guinea Mills, Cumberland County, Virginia, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_2",
+      "tile": "south_cumb",
+      "lat": 37.28883,
+      "lon": -78.48552,
+      "area_ha": 19.8,
+      "chm_m": 23.1,
+      "elev_m": 119.0,
+      "slope_deg": 6.0,
+      "s_rec": 0.489,
+      "mag": 0.0831,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.86,
+        "min_nbr_13_17": 0.735,
+        "ndvi_17_18": 0.684,
+        "ndvi_24_25": 0.885,
+        "ndvi_shift": 0.201,
+        "dlst_17_18": 2.81,
+        "dlst_24_25": 0.32,
+        "dlst_shift": -2.49,
+        "dlst_slope_c_per_yr": -0.239,
+        "ndvi_slope_per_yr": 0.0242,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.878,
+          "ndmi": 0.454,
+          "nbr": 0.741,
+          "lst_c": 27.83,
+          "dlst_c": -0.0
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.86,
+          "ndmi": 0.42,
+          "nbr": 0.74,
+          "lst_c": 30.78,
+          "dlst_c": -0.12
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.87,
+          "ndmi": 0.427,
+          "nbr": 0.735,
+          "lst_c": 29.29,
+          "dlst_c": 0.19
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.891,
+          "ndmi": 0.454,
+          "nbr": 0.752,
+          "lst_c": 29.01,
+          "dlst_c": -1.37
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.477,
+          "ndmi": 0.057,
+          "nbr": 0.318,
+          "lst_c": 33.27,
+          "dlst_c": 6.98
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.826,
+          "ndmi": 0.296,
+          "nbr": 0.628,
+          "lst_c": 35.53,
+          "dlst_c": 2.31
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.868,
+          "ndmi": 0.351,
+          "nbr": 0.698,
+          "lst_c": 31.67,
+          "dlst_c": 2.52
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.875,
+          "ndmi": 0.417,
+          "nbr": 0.726,
+          "lst_c": 32.63,
+          "dlst_c": -0.2
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.896,
+          "ndmi": 0.459,
+          "nbr": 0.769,
+          "lst_c": 33.27,
+          "dlst_c": 0.85
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_4",
+      "tile": "south_cumb",
+      "lat": 37.46888,
+      "lon": -78.49578,
+      "area_ha": 18.6,
+      "chm_m": 23.3,
+      "elev_m": 154.0,
+      "slope_deg": 8.9,
+      "s_rec": 0.461,
+      "mag": 0.0674,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.885,
+        "min_nbr_13_17": 0.753,
+        "ndvi_17_18": 0.711,
+        "ndvi_24_25": 0.889,
+        "ndvi_shift": 0.178,
+        "dlst_17_18": 2.2,
+        "dlst_24_25": 0.11,
+        "dlst_shift": -2.09,
+        "dlst_slope_c_per_yr": -0.217,
+        "ndvi_slope_per_yr": 0.0208,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.901,
+          "ndmi": 0.464,
+          "nbr": 0.762,
+          "lst_c": 28.16,
+          "dlst_c": 0.33
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.885,
+          "ndmi": 0.443,
+          "nbr": 0.76,
+          "lst_c": 30.52,
+          "dlst_c": -0.38
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.896,
+          "ndmi": 0.441,
+          "nbr": 0.753,
+          "lst_c": 28.73,
+          "dlst_c": -0.37
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.921,
+          "ndmi": 0.494,
+          "nbr": 0.783,
+          "lst_c": 27.94,
+          "dlst_c": -2.44
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.5,
+          "ndmi": -0.02,
+          "nbr": 0.204,
+          "lst_c": 33.13,
+          "dlst_c": 6.84
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.839,
+          "ndmi": 0.342,
+          "nbr": 0.666,
+          "lst_c": 37.25,
+          "dlst_c": 4.03
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.878,
+          "ndmi": 0.391,
+          "nbr": 0.731,
+          "lst_c": 31.32,
+          "dlst_c": 2.17
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.883,
+          "ndmi": 0.434,
+          "nbr": 0.756,
+          "lst_c": 32.41,
+          "dlst_c": -0.43
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.895,
+          "ndmi": 0.455,
+          "nbr": 0.773,
+          "lst_c": 33.06,
+          "dlst_c": 0.65
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_3",
+      "tile": "south_cumb",
+      "lat": 37.57862,
+      "lon": -79.02191,
+      "area_ha": 19.4,
+      "chm_m": 21.3,
+      "elev_m": 192.0,
+      "slope_deg": 6.2,
+      "s_rec": 0.507,
+      "mag": 0.0583,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.882,
+        "min_nbr_13_17": 0.711,
+        "ndvi_17_18": 0.814,
+        "ndvi_24_25": 0.889,
+        "ndvi_shift": 0.075,
+        "dlst_17_18": 1.72,
+        "dlst_24_25": 0.81,
+        "dlst_shift": -0.91,
+        "dlst_slope_c_per_yr": -0.105,
+        "ndvi_slope_per_yr": 0.0092,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.906,
+          "ndmi": 0.457,
+          "nbr": 0.747,
+          "lst_c": 27.86,
+          "dlst_c": 0.03
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.885,
+          "ndmi": 0.411,
+          "nbr": 0.73,
+          "lst_c": 28.49,
+          "dlst_c": -2.41
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.882,
+          "ndmi": 0.396,
+          "nbr": 0.711,
+          "lst_c": 27.5,
+          "dlst_c": -1.6
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.896,
+          "ndmi": 0.439,
+          "nbr": 0.73,
+          "lst_c": 28.19,
+          "dlst_c": -2.19
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.732,
+          "ndmi": 0.275,
+          "nbr": 0.546,
+          "lst_c": 31.92,
+          "dlst_c": 5.63
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.848,
+          "ndmi": 0.327,
+          "nbr": 0.663,
+          "lst_c": 37.46,
+          "dlst_c": 4.24
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.882,
+          "ndmi": 0.379,
+          "nbr": 0.716,
+          "lst_c": 30.36,
+          "dlst_c": 1.21
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.886,
+          "ndmi": 0.413,
+          "nbr": 0.73,
+          "lst_c": 33.61,
+          "dlst_c": 0.77
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.892,
+          "ndmi": 0.431,
+          "nbr": 0.753,
+          "lst_c": 33.26,
+          "dlst_c": 0.85
+        }
+      ],
+      "geocode": {
+        "county": "Amherst County",
+        "locality": "",
+        "park": "",
+        "display": "Amherst County, Virginia, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_6",
+      "tile": "south_cumb",
+      "lat": 37.46816,
+      "lon": -78.29309,
+      "area_ha": 18.1,
+      "chm_m": 23.7,
+      "elev_m": 121.0,
+      "slope_deg": 4.1,
+      "s_rec": 0.609,
+      "mag": 0.0696,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.885,
+        "min_nbr_13_17": 0.738,
+        "ndvi_17_18": 0.786,
+        "ndvi_24_25": 0.879,
+        "ndvi_shift": 0.093,
+        "dlst_17_18": 3.51,
+        "dlst_24_25": -1.81,
+        "dlst_shift": -5.32,
+        "dlst_slope_c_per_yr": -0.776,
+        "ndvi_slope_per_yr": 0.0134,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.896,
+          "ndmi": 0.472,
+          "nbr": 0.761,
+          "lst_c": 28.79,
+          "dlst_c": 0.96
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.885,
+          "ndmi": 0.412,
+          "nbr": 0.738,
+          "lst_c": 30.67,
+          "dlst_c": -0.23
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.885,
+          "ndmi": 0.419,
+          "nbr": 0.746,
+          "lst_c": 30.12,
+          "dlst_c": 1.02
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.891,
+          "ndmi": 0.442,
+          "nbr": 0.75,
+          "lst_c": 31.84,
+          "dlst_c": 1.46
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.68,
+          "ndmi": 0.083,
+          "nbr": 0.365,
+          "lst_c": 31.85,
+          "dlst_c": 5.56
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.714,
+          "ndmi": 0.106,
+          "nbr": 0.421,
+          "lst_c": 40.29,
+          "dlst_c": 7.07
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.847,
+          "ndmi": 0.301,
+          "nbr": 0.655,
+          "lst_c": 31.47,
+          "dlst_c": 2.32
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.866,
+          "ndmi": 0.373,
+          "nbr": 0.702,
+          "lst_c": 31.47,
+          "dlst_c": -1.36
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.893,
+          "ndmi": 0.443,
+          "nbr": 0.752,
+          "lst_c": 30.17,
+          "dlst_c": -2.25
+        }
+      ],
+      "geocode": {
+        "county": "Cumberland County",
+        "locality": "McRae",
+        "park": "",
+        "display": "McRae, Cumberland County, Virginia, 23040, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_5",
+      "tile": "south_cumb",
+      "lat": 37.65399,
+      "lon": -79.08231,
+      "area_ha": 18.4,
+      "chm_m": 23.6,
+      "elev_m": 209.0,
+      "slope_deg": 9.1,
+      "s_rec": 0.542,
+      "mag": 0.0684,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.874,
+        "min_nbr_13_17": 0.726,
+        "ndvi_17_18": 0.681,
+        "ndvi_24_25": 0.877,
+        "ndvi_shift": 0.196,
+        "dlst_17_18": 2.56,
+        "dlst_24_25": 1.5,
+        "dlst_shift": -1.06,
+        "dlst_slope_c_per_yr": -0.049,
+        "ndvi_slope_per_yr": 0.0233,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.874,
+          "ndmi": 0.44,
+          "nbr": 0.73,
+          "lst_c": 23.54,
+          "dlst_c": -4.29
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.874,
+          "ndmi": 0.399,
+          "nbr": 0.726,
+          "lst_c": 29.15,
+          "dlst_c": -1.75
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.885,
+          "ndmi": 0.433,
+          "nbr": 0.737,
+          "lst_c": 27.52,
+          "dlst_c": -1.58
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.886,
+          "ndmi": 0.458,
+          "nbr": 0.739,
+          "lst_c": 24.27,
+          "dlst_c": -6.11
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.476,
+          "ndmi": -0.075,
+          "nbr": 0.157,
+          "lst_c": 37.53,
+          "dlst_c": 11.24
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.823,
+          "ndmi": 0.293,
+          "nbr": 0.622,
+          "lst_c": 38.21,
+          "dlst_c": 4.99
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.857,
+          "ndmi": 0.315,
+          "nbr": 0.66,
+          "lst_c": 30.88,
+          "dlst_c": 1.73
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.865,
+          "ndmi": 0.37,
+          "nbr": 0.698,
+          "lst_c": 34.89,
+          "dlst_c": 2.06
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.889,
+          "ndmi": 0.417,
+          "nbr": 0.738,
+          "lst_c": 33.37,
+          "dlst_c": 0.95
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_7",
+      "tile": "south_cumb",
+      "lat": 37.69071,
+      "lon": -78.50394,
+      "area_ha": 17.7,
+      "chm_m": 20.8,
+      "elev_m": 129.0,
+      "slope_deg": 4.7,
+      "s_rec": 0.531,
+      "mag": 0.0708,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.718,
+        "min_nbr_13_17": 0.489,
+        "ndvi_17_18": 0.719,
+        "ndvi_24_25": 0.859,
+        "ndvi_shift": 0.14,
+        "dlst_17_18": 4.35,
+        "dlst_24_25": 2.29,
+        "dlst_shift": -2.06,
+        "dlst_slope_c_per_yr": -0.357,
+        "ndvi_slope_per_yr": 0.0172,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.86,
+          "ndmi": 0.389,
+          "nbr": 0.69,
+          "lst_c": 29.26,
+          "dlst_c": 1.43
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.849,
+          "ndmi": 0.405,
+          "nbr": 0.715,
+          "lst_c": 31.41,
+          "dlst_c": 0.51
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.718,
+          "ndmi": 0.176,
+          "nbr": 0.489,
+          "lst_c": 34.28,
+          "dlst_c": 5.18
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.84,
+          "ndmi": 0.302,
+          "nbr": 0.62,
+          "lst_c": 35.37,
+          "dlst_c": 4.99
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.598,
+          "ndmi": 0.104,
+          "nbr": 0.346,
+          "lst_c": 30.0,
+          "dlst_c": 3.71
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.81,
+          "ndmi": 0.29,
+          "nbr": 0.609,
+          "lst_c": 39.17,
+          "dlst_c": 5.95
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.842,
+          "ndmi": 0.335,
+          "nbr": 0.68,
+          "lst_c": 32.21,
+          "dlst_c": 3.06
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.851,
+          "ndmi": 0.354,
+          "nbr": 0.682,
+          "lst_c": 35.69,
+          "dlst_c": 2.86
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.866,
+          "ndmi": 0.41,
+          "nbr": 0.719,
+          "lst_c": 34.12,
+          "dlst_c": 1.71
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_8",
+      "tile": "south_cumb",
+      "lat": 37.22312,
+      "lon": -78.57797,
+      "area_ha": 17.3,
+      "chm_m": 23.7,
+      "elev_m": 134.0,
+      "slope_deg": 4.5,
+      "s_rec": 0.632,
+      "mag": 0.0683,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.874,
+        "min_nbr_13_17": 0.738,
+        "ndvi_17_18": 0.82,
+        "ndvi_24_25": 0.895,
+        "ndvi_shift": 0.075,
+        "dlst_17_18": 2.24,
+        "dlst_24_25": -0.94,
+        "dlst_shift": -3.18,
+        "dlst_slope_c_per_yr": -0.337,
+        "ndvi_slope_per_yr": 0.009,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.901,
+          "ndmi": 0.468,
+          "nbr": 0.759,
+          "lst_c": 27.56,
+          "dlst_c": -0.27
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.874,
+          "ndmi": 0.429,
+          "nbr": 0.745,
+          "lst_c": 30.4,
+          "dlst_c": -0.5
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.883,
+          "ndmi": 0.423,
+          "nbr": 0.738,
+          "lst_c": 29.83,
+          "dlst_c": 0.73
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.903,
+          "ndmi": 0.474,
+          "nbr": 0.763,
+          "lst_c": 28.94,
+          "dlst_c": -1.44
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.737,
+          "ndmi": 0.179,
+          "nbr": 0.491,
+          "lst_c": 32.2,
+          "dlst_c": 5.91
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.865,
+          "ndmi": 0.375,
+          "nbr": 0.703,
+          "lst_c": 33.46,
+          "dlst_c": 0.24
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.889,
+          "ndmi": 0.418,
+          "nbr": 0.741,
+          "lst_c": 29.71,
+          "dlst_c": 0.56
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.898,
+          "ndmi": 0.462,
+          "nbr": 0.762,
+          "lst_c": 31.16,
+          "dlst_c": -1.67
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.893,
+          "ndmi": 0.443,
+          "nbr": 0.759,
+          "lst_c": 32.2,
+          "dlst_c": -0.21
+        }
+      ],
+      "geocode": {
+        "county": "Prince Edward County",
+        "locality": "Five Forks",
+        "park": "",
+        "display": "Five Forks, Prince Edward County, Virginia, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_9",
+      "tile": "south_cumb",
+      "lat": 37.44972,
+      "lon": -78.25907,
+      "area_ha": 16.5,
+      "chm_m": 21.6,
+      "elev_m": 113.0,
+      "slope_deg": 4.6,
+      "s_rec": 0.557,
+      "mag": 0.0857,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.574,
+        "min_nbr_13_17": 0.281,
+        "ndvi_17_18": 0.575,
+        "ndvi_24_25": 0.855,
+        "ndvi_shift": 0.28,
+        "dlst_17_18": 8.32,
+        "dlst_24_25": -0.85,
+        "dlst_shift": -9.17,
+        "dlst_slope_c_per_yr": -1.326,
+        "ndvi_slope_per_yr": 0.0395,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.878,
+          "ndmi": 0.434,
+          "nbr": 0.724,
+          "lst_c": 27.11,
+          "dlst_c": -0.72
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.887,
+          "ndmi": 0.458,
+          "nbr": 0.756,
+          "lst_c": 31.12,
+          "dlst_c": 0.22
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.883,
+          "ndmi": 0.47,
+          "nbr": 0.763,
+          "lst_c": 30.31,
+          "dlst_c": 1.21
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.574,
+          "ndmi": 0.014,
+          "nbr": 0.281,
+          "lst_c": 41.68,
+          "dlst_c": 11.3
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.577,
+          "ndmi": 0.047,
+          "nbr": 0.283,
+          "lst_c": 31.64,
+          "dlst_c": 5.35
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.74,
+          "ndmi": 0.12,
+          "nbr": 0.433,
+          "lst_c": 37.36,
+          "dlst_c": 4.14
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.852,
+          "ndmi": 0.353,
+          "nbr": 0.68,
+          "lst_c": 31.51,
+          "dlst_c": 2.36
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.868,
+          "ndmi": 0.402,
+          "nbr": 0.714,
+          "lst_c": 31.89,
+          "dlst_c": -0.94
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.841,
+          "ndmi": 0.359,
+          "nbr": 0.675,
+          "lst_c": 31.65,
+          "dlst_c": -0.77
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_11",
+      "tile": "south_cumb",
+      "lat": 37.15587,
+      "lon": -78.95629,
+      "area_ha": 15.1,
+      "chm_m": 20.8,
+      "elev_m": 158.0,
+      "slope_deg": 7.2,
+      "s_rec": 0.495,
+      "mag": 0.0913,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.441,
+        "min_nbr_13_17": 0.055,
+        "ndvi_17_18": 0.633,
+        "ndvi_24_25": 0.87,
+        "ndvi_shift": 0.237,
+        "dlst_17_18": 8.59,
+        "dlst_24_25": 0.38,
+        "dlst_shift": -8.21,
+        "dlst_slope_c_per_yr": -1.171,
+        "ndvi_slope_per_yr": 0.0342,
+        "never_clearcut": false
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.861,
+          "ndmi": 0.405,
+          "nbr": 0.705,
+          "lst_c": 28.19,
+          "dlst_c": 0.36
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.59,
+          "ndmi": -0.019,
+          "nbr": 0.232,
+          "lst_c": 36.87,
+          "dlst_c": 5.97
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.441,
+          "ndmi": -0.164,
+          "nbr": 0.055,
+          "lst_c": 41.19,
+          "dlst_c": 12.09
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.583,
+          "ndmi": -0.032,
+          "nbr": 0.211,
+          "lst_c": 39.13,
+          "dlst_c": 8.75
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.684,
+          "ndmi": 0.109,
+          "nbr": 0.4,
+          "lst_c": 34.71,
+          "dlst_c": 8.42
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.804,
+          "ndmi": 0.284,
+          "nbr": 0.61,
+          "lst_c": 37.27,
+          "dlst_c": 4.05
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.872,
+          "ndmi": 0.44,
+          "nbr": 0.738,
+          "lst_c": 29.95,
+          "dlst_c": 0.8
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.868,
+          "ndmi": 0.456,
+          "nbr": 0.752,
+          "lst_c": 33.24,
+          "dlst_c": 0.4
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.872,
+          "ndmi": 0.465,
+          "nbr": 0.768,
+          "lst_c": 32.78,
+          "dlst_c": 0.36
+        }
+      ]
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_10",
+      "tile": "south_cumb",
+      "lat": 37.23352,
+      "lon": -78.93115,
+      "area_ha": 15.8,
+      "chm_m": 19.1,
+      "elev_m": 193.0,
+      "slope_deg": 5.2,
+      "s_rec": 0.481,
+      "mag": 0.0616,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.795,
+        "min_nbr_13_17": 0.555,
+        "ndvi_17_18": 0.879,
+        "ndvi_24_25": 0.895,
+        "ndvi_shift": 0.016,
+        "dlst_17_18": 2.54,
+        "dlst_24_25": 1.89,
+        "dlst_shift": -0.65,
+        "dlst_slope_c_per_yr": -0.1,
+        "ndvi_slope_per_yr": 0.002,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.9,
+          "ndmi": 0.452,
+          "nbr": 0.76,
+          "lst_c": 28.59,
+          "dlst_c": 0.76
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.795,
+          "ndmi": 0.233,
+          "nbr": 0.555,
+          "lst_c": 34.49,
+          "dlst_c": 3.59
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.88,
+          "ndmi": 0.361,
+          "nbr": 0.664,
+          "lst_c": 32.11,
+          "dlst_c": 3.01
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.882,
+          "ndmi": 0.384,
+          "nbr": 0.7,
+          "lst_c": 31.96,
+          "dlst_c": 1.58
+        },
+        {
+          "year": 2018,
+          "ndvi": 0.875,
+          "ndmi": 0.396,
+          "nbr": 0.719,
+          "lst_c": 29.78,
+          "dlst_c": 3.49
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.877,
+          "ndmi": 0.386,
+          "nbr": 0.729,
+          "lst_c": 35.63,
+          "dlst_c": 2.41
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.869,
+          "ndmi": 0.354,
+          "nbr": 0.706,
+          "lst_c": 30.73,
+          "dlst_c": 1.58
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.892,
+          "ndmi": 0.432,
+          "nbr": 0.755,
+          "lst_c": 35.52,
+          "dlst_c": 2.68
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.897,
+          "ndmi": 0.424,
+          "nbr": 0.758,
+          "lst_c": 33.51,
+          "dlst_c": 1.1
+        }
+      ],
+      "geocode": {
+        "county": "Campbell County",
+        "locality": "",
+        "park": "",
+        "display": "Campbell County, Virginia, United States"
+      }
+    },
+    {
+      "group": "tall_canopy_pos",
+      "id": "south_tall_12",
+      "tile": "south_cumb",
+      "lat": 37.25943,
+      "lon": -78.48279,
+      "area_ha": 14.9,
+      "chm_m": 22.3,
+      "elev_m": 117.0,
+      "slope_deg": 6.1,
+      "s_rec": 0.546,
+      "mag": 0.0533,
+      "diagnostics": {
+        "min_ndvi_13_17": 0.83,
+        "min_nbr_13_17": 0.649,
+        "ndvi_17_18": 0.878,
+        "ndvi_24_25": 0.861,
+        "ndvi_shift": -0.017,
+        "dlst_17_18": 0.79,
+        "dlst_24_25": 1.25,
+        "dlst_shift": 0.46,
+        "dlst_slope_c_per_yr": 0.049,
+        "ndvi_slope_per_yr": -0.0005,
+        "never_clearcut": true
+      },
+      "annual": [
+        {
+          "year": 2013,
+          "ndvi": 0.905,
+          "ndmi": 0.47,
+          "nbr": 0.76,
+          "lst_c": 28.36,
+          "dlst_c": 0.53
+        },
+        {
+          "year": 2015,
+          "ndvi": 0.83,
+          "ndmi": 0.315,
+          "nbr": 0.649,
+          "lst_c": 31.3,
+          "dlst_c": 0.4
+        },
+        {
+          "year": 2016,
+          "ndvi": 0.877,
+          "ndmi": 0.368,
+          "nbr": 0.697,
+          "lst_c": 29.92,
+          "dlst_c": 0.82
+        },
+        {
+          "year": 2017,
+          "ndvi": 0.878,
+          "ndmi": 0.356,
+          "nbr": 0.672,
+          "lst_c": 31.17,
+          "dlst_c": 0.79
+        },
+        {
+          "year": 2020,
+          "ndvi": 0.822,
+          "ndmi": 0.316,
+          "nbr": 0.64,
+          "lst_c": 35.1,
+          "dlst_c": 1.88
+        },
+        {
+          "year": 2022,
+          "ndvi": 0.851,
+          "ndmi": 0.35,
+          "nbr": 0.678,
+          "lst_c": 31.4,
+          "dlst_c": 2.25
+        },
+        {
+          "year": 2024,
+          "ndvi": 0.857,
+          "ndmi": 0.385,
+          "nbr": 0.697,
+          "lst_c": 33.58,
+          "dlst_c": 0.74
+        },
+        {
+          "year": 2025,
+          "ndvi": 0.864,
+          "ndmi": 0.386,
+          "nbr": 0.713,
+          "lst_c": 34.18,
+          "dlst_c": 1.76
+        }
+      ],
+      "geocode": {
+        "county": "Prince Edward County",
+        "locality": "Hampden Sydney",
+        "park": "",
+        "display": "Hampden Sydney, Prince Edward County, Virginia, 23943, United States"
+      }
+    }
+  ]
+}

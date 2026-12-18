@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 2 // Piedmont Surface Temperature Trajectories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="../../data/piedmont_diverging_trajectories.js"></script>
+<script src="../../data/piedmont_fig3_charts.js"></script>
+<script src="../../data/piedmont_wide_imagery.js"></script>
+<style>
+:root{
+  --paper:#ffffff; --tint:#f7f7f5; --card:#ffffff;
+  --rule:#e2e2df; --stroke:#9a9a96;
+  --muted:#70706c; --text:#444440; --ink:#141414;
+  --c-ctrl:#1e526b; --c-regen:#2c8c52; --c-pine:#5c7a38;
+  --c-past:#c9772c; --c-turf:#b83232; --c-clear:#222220; --c-sigma:#7c3a82;
+  --sans:"Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"EB Garamond",Garamond,Georgia,serif;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --paper:#0e0e0e; --tint:#151515; --card:#121212;
+  --rule:#282828; --stroke:#6c6c6c;
+  --muted:#969696; --text:#c4c4c4; --ink:#f2f2f2;
+  --c-ctrl:#4fa2c9; --c-regen:#4ec97b; --c-pine:#9bc45e;
+  --c-past:#f0a352; --c-turf:#ee6666; --c-clear:#d6d6d2; --c-sigma:#c97fd1;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:13px; line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.figure{max-width:1200px;margin:0 auto;padding:8px 4px 10px}
+.top-bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:12px}
+.btn{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid var(--rule);padding:4px 9px;border-radius:1px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+
+/* ---------- Shared Controls ---------- */
+.ctrl-bar{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:0 0 12px;border-bottom:1px solid var(--rule);margin-bottom:14px}
+.ctrl-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctrl-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctrl-group{display:inline-flex;align-items:center;gap:7px}
+.t-label{font-size:10px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:1px;overflow:hidden}
+.seg button{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.03em;padding:4.5px 10px;border:none;background:none;color:var(--muted);cursor:pointer;border-right:1px solid var(--rule);white-space:nowrap;line-height:1.2}
+.seg button:last-child{border-right:none}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.scrubber{display:flex;align-items:center;gap:9px;min-width:220px}
+.scrubber input[type=range]{width:150px;accent-color:var(--ink);cursor:pointer;height:4px;margin:0}
+.yr-read{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--ink);min-width:40px;text-align:right}
+.mini-play{font-family:var(--sans);font-size:10px;border:1px solid var(--rule);background:none;color:var(--muted);width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:1px}
+.mini-play:hover{color:var(--ink);border-color:var(--ink)}
+
+/* ---------- Full-Width Panoramic Zoomed-Out Map Row (3.84 x 3.84 km) ---------- */
+.pano-wrap{margin-bottom:18px}
+.pano-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.pano-ttl{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--ink)}
+.pano-meta{font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:500}
+.pano-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:740px){.pano-grid{grid-template-columns:1fr}}
+.map-pane{position:relative;width:100%;aspect-ratio:1/1;background:var(--tint);border:1px solid var(--rule);overflow:hidden}
+.map-pane canvas{width:100%;height:100%;display:block}
+.pane-tag{position:absolute;top:10px;left:10px;font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;background:rgba(0,0,0,.66);color:#f3f3f3;pointer-events:none;border-radius:1px}
+.scale-tag{position:absolute;bottom:10px;right:10px;font-family:var(--sans);font-size:9.5px;letter-spacing:.08em;padding:2px 7px;background:rgba(0,0,0,.58);color:#f3f3f3;pointer-events:none;border-radius:1px}
+
+.img-key{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;font-size:11px;color:var(--muted)}
+.vik-bar{display:inline-flex;align-items:center;gap:6px}
+.vik-grad{width:110px;height:7px;border-radius:1px;border:1px solid var(--rule);display:inline-block}
+.box-leg{display:inline-flex;align-items:center;gap:12px}
+.box-leg span{display:inline-flex;align-items:center;gap:5px;color:var(--text)}
+.box-leg i{width:10px;height:10px;display:inline-block}
+.box-leg i.sol{border:1.6px solid var(--ink)}
+.box-leg i.dash{border:1.4px dashed var(--stroke)}
+
+/* ---------- Clean 3-Panel Bottom Row ---------- */
+.proof-grid{display:grid;grid-template-columns:1.28fr 1fr 1fr;gap:14px;padding-top:16px;border-top:1px solid var(--rule)}
+@media (max-width:960px){.proof-grid{grid-template-columns:1fr}}
+.proof-card{border:1px solid var(--rule);background:var(--tint);padding:12px 14px 10px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.pc-t{font-family:var(--serif);font-size:16.5px;color:var(--ink);line-height:1.2;margin-bottom:8px}
+.proof-card svg{width:100%;height:auto;display:block;overflow:visible}
+</style>
+</head>
+<body>
+<figure class="figure">
+  <div class="top-bar">
+    <span class="t-label">Figure 2 · Piedmont Surface Temperature Trajectories</span>
+    <button class="btn" id="themeBtn" type="button">Black page</button>
+  </div>
+
+  <!-- Shared site + timeline controls -->
+  <div class="ctrl-bar">
+    <div class="ctrl-left">
+      <div class="ctrl-group">
+        <span class="t-label">Landscape</span>
+        <div class="seg" id="siteSeg">
+          <button type="button" data-s="cumberland_regen" aria-pressed="true">Cumberland</button>
+          <button type="button" data-s="appomattox_regen" aria-pressed="false">Appomattox</button>
+          <button type="button" data-s="morven_pasture" aria-pressed="false">Pasture</button>
+          <button type="button" data-s="farmington_turf" aria-pressed="false">Turf</button>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl-right">
+      <div class="scrubber">
+        <button class="mini-play" id="playToggle" type="button" title="Toggle auto-stepping" aria-label="Toggle auto-stepping">❚❚</button>
+        <span class="t-label">Summer</span>
+        <input id="yearSlider" type="range" min="0" max="13" step="1" value="5" aria-label="Observation year">
+        <span class="yr-read" id="yearRead">2018</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP ROW: FULL-WIDTH PANORAMIC ZOOMED-OUT 3.84 km SIDE-BY-SIDE MAPS -->
+  <section class="pano-wrap">
+    <div class="pano-head">
+      <span class="pano-ttl" id="mapTitle">Cumberland · 2018</span>
+      <span class="pano-meta" id="imgMeta"></span>
+    </div>
+    <div class="pano-grid">
+      <div class="map-pane">
+        <canvas id="rgbCanvas" aria-label="Zoomed-out 3.84 km Landsat true-color satellite scene"></canvas>
+        <span class="pane-tag">True Color</span>
+        <span class="scale-tag">3.84 × 3.84 km</span>
+      </div>
+      <div class="map-pane">
+        <canvas id="thmCanvas" aria-label="Zoomed-out 3.84 km Landsat surface temperature differential"></canvas>
+        <span class="pane-tag">Thermal &Delta;LST</span>
+        <span class="scale-tag">3.84 × 3.84 km</span>
+      </div>
+    </div>
+    <div class="img-key">
+      <div class="vik-bar">
+        <span>&minus;3&deg;C</span>
+        <i class="vik-grad" id="vikGrad"></i>
+        <span>+14&deg;C</span>
+      </div>
+      <div class="box-leg">
+        <span><i class="sol"></i>study parcel</span>
+        <span><i class="dash"></i>control forest</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM ROW: COMBINED REGIME + GREENNESS PANEL, RECOVERY LAG PANEL, PINE COMPARISON PANEL -->
+  <section class="proof-grid">
+    <article class="proof-card">
+      <div>
+        <div class="pc-t">&Delta;LST &amp; Greenness by Landscape Type</div>
+        <svg id="svgCombo" viewBox="0 0 430 248" role="img" aria-label="Surface temperature differential and summer NDVI across landscape types with live year marker"></svg>
+      </div>
+    </article>
+
+    <article class="proof-card">
+      <div>
+        <div class="pc-t">Cooling and Heterogeneity Lag Greenness</div>
+        <svg id="svgLag" viewBox="0 0 340 248" role="img" aria-label="Recovery curves for NDVI, Delta LST, and spatial thermal heterogeneity over years since clear-cut"></svg>
+      </div>
+    </article>
+
+    <article class="proof-card">
+      <div>
+        <div class="pc-t">Natural Regen vs. Pine Plantation</div>
+        <svg id="svgPine" viewBox="0 0 340 248" role="img" aria-label="Natural regeneration versus pine plantation across Delta LST, albedo, and spatial thermal heterogeneity"></svg>
+      </div>
+    </article>
+  </section>
+</figure>
+
+<script>
+(function () {
+  "use strict";
+  const DATA = window.PIEDMONT_TRAJECTORIES;
+  const CH = window.PIEDMONT_FIG3_CHARTS;
+  const WIDE = window.PIEDMONT_WIDE;
+  const YEARS = [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+  const WIDE_BASE = "../../data/imagery_wide/";
+
+  const root = document.documentElement;
+  const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
+  const isDark = () => root.dataset.theme === "dark";
+
+  const VIK = ["#001260","#023E8A","#1E6CA8","#65A1C8","#B5D5E6","#ECECE9","#E9C5AD","#D48863","#B54D2B","#8B1E14","#590007"];
+  document.getElementById("vikGrad").style.background = `linear-gradient(90deg, ${VIK.join(",")})`;
+
+  const state = {
+    siteId: "cumberland_regen",
+    yearIdx: 5, // starts at 2018 clear-cut, auto-steps automatically!
+    playing: true,
+    lastTs: 0,
+    accumMs: 0,
+  };
+
+  const imgCache = {};
+  function loadImg(name, cb) {
+    if (!name) return null;
+    if (imgCache[name]) return imgCache[name].complete ? imgCache[name] : null;
+    const im = new Image();
+    im.onload = () => { if (cb) cb(); };
+    im.src = WIDE_BASE + name;
+    imgCache[name] = im;
+    return null;
+  }
+
+  function preloadSite(sid) {
+    const frames = (WIDE.sites[sid] || {}).frames || {};
+    Object.values(frames).forEach((f) => { loadImg(f.rgb); loadImg(f.thm); });
+  }
+
+  function rowFor(sid, yr) {
+    const arr = DATA.sites[sid].annual;
+    return arr.find((r) => r.year === yr) || arr[arr.length - 1];
+  }
+
+  function pal() {
+    return {
+      ink: css("--ink"), text: css("--text"), muted: css("--muted"),
+      rule: css("--rule"), stroke: css("--stroke"), paper: css("--paper"), tint: css("--tint"),
+      ctrl: css("--c-ctrl"), regen: css("--c-regen"), pine: css("--c-pine"),
+      past: css("--c-past"), turf: css("--c-turf"), clear: css("--c-clear"), sigma: css("--c-sigma"),
+    };
+  }
+
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(NS, tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function drawBox(ctx, box, size, dashed, label) {
+    if (!box) return;
+    const x = box.x0 * size, y = box.y0 * size, w = Math.max(18, box.w * size), h = Math.max(18, box.h * size);
+    const cx = (box.x0 + box.w * 0.5) * size, cy = (box.y0 + box.h * 0.5) * size;
+    const bx = cx - w * 0.5, by = cy - h * 0.5;
+    ctx.save();
+    if (dashed) ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = "rgba(0,0,0,0.72)";
+    ctx.lineWidth = 3.2;
+    ctx.strokeRect(bx, by, w, h);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(bx, by, w, h);
+    ctx.setLineDash([]);
+    ctx.font = '500 10px "Inter", sans-serif';
+    const tw = ctx.measureText(label).width;
+    const lx = Math.max(6, Math.min(size - tw - 10, cx - tw * 0.5));
+    const ly = by > 22 ? by - 6 : by + h + 13;
+    ctx.fillStyle = "rgba(0,0,0,0.68)";
+    ctx.fillRect(lx - 4, ly - 10, tw + 8, 14);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(label, lx, ly + 0.5);
+    ctx.restore();
+  }
+
+  function renderPane(canvasId, imgName, sid) {
+    const canvas = document.getElementById(canvasId);
+    const size = Math.max(240, Math.floor(canvas.parentElement.clientWidth));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(size * dpr) || canvas.height !== Math.round(size * dpr)) {
+      canvas.width = Math.round(size * dpr);
+      canvas.height = Math.round(size * dpr);
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = css("--tint");
+    ctx.fillRect(0, 0, size, size);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+
+    const im = loadImg(imgName, renderMaps);
+    if (im) ctx.drawImage(im, 0, 0, size, size);
+
+    const wsite = WIDE.sites[sid];
+    if (wsite) {
+      const pLab = sid === "morven_pasture" ? "pasture" : (sid === "farmington_turf" ? "irrigated turf" : "clear-cut");
+      drawBox(ctx, wsite.parcel_box, size, false, pLab);
+      drawBox(ctx, wsite.control_box, size, true, "control forest");
+    }
+    ctx.restore();
+  }
+
+  function renderMaps() {
+    const sid = state.siteId;
+    const yr = YEARS[state.yearIdx];
+    const frames = (WIDE.sites[sid] || {}).frames || {};
+    const f = frames[String(yr)] || frames["2018"] || {};
+    renderPane("rgbCanvas", f.rgb, sid);
+    renderPane("thmCanvas", f.thm, sid);
+
+    const names = {
+      cumberland_regen: "Cumberland",
+      appomattox_regen: "Appomattox",
+      morven_pasture: "Morven Pasture",
+      farmington_turf: "Farmington Turf",
+    };
+    const row = rowFor(sid, yr);
+    document.getElementById("mapTitle").textContent = `${names[sid]} · ${yr}`;
+    document.getElementById("imgMeta").textContent = `ΔLST ${row.delta_lst_c >= 0 ? "+" : ""}${row.delta_lst_c.toFixed(1)} °C · NDVI ${row.ndvi.toFixed(2)} · σT ${row.sigma_t.toFixed(2)} °C`;
+  }
+
+  /* =========================================================
+     PANEL 1 (COMBINED): ΔLST + PAIRED GREENNESS (NDVI) BY REGIME + LIVE YEAR BEACON
+     ========================================================= */
+  function renderCombo() {
+    const p = pal();
+    const svg = document.getElementById("svgCombo");
+    svg.innerHTML = "";
+
+    const x0 = 104, x1 = 310, y0 = 18, rowH = 22.5;
+    const maxV = 14.5;
+    const sx = (v) => x0 + (Math.max(0, Math.min(maxV, v)) / maxV) * (x1 - x0);
+
+    const regimes = [
+      { key: "permanently_cleared", label: "Cleared / urban",  col: p.clear, greenBand: false },
+      { key: "fresh_clearcut",      label: "Fresh clear-cut",  col: p.clear, greenBand: false },
+      { key: "rotational_tillage",  label: "Tilled rotation",  col: p.turf,  greenBand: false },
+      { key: "irrigated_turf",      label: "Irrigated turf",   col: p.turf,  greenBand: true  },
+      { key: "unirrigated_pasture", label: "Pasture",          col: p.past,  greenBand: true  },
+      { key: "pine_plantation_late",label: "Pine plantation",  col: p.pine,  greenBand: true  },
+      { key: "natural_regen_late",  label: "Natural regen",    col: p.regen, greenBand: true  },
+      { key: "mature_control",      label: "Mature forest",    col: p.ctrl,  greenBand: true  },
+    ];
+    const byKey = {};
+    (CH.regime_summary || []).forEach((r) => { byKey[r.key] = r; });
+
+    // Column headers
+    svg.appendChild(el("text", { x: x0, y: 10, fill: p.muted, "font-size": 8.5, "font-weight": 600, "letter-spacing": "0.06em" }, "MIDDAY ΔLST (°C)"));
+    svg.appendChild(el("text", { x: 374, y: 10, "text-anchor": "middle", fill: p.muted, "font-size": 8.5, "font-weight": 600, "letter-spacing": "0.06em" }, "SUMMER NDVI"));
+
+    // Subtle highlight box around the green-parity band (bottom 5 green rows)
+    const gbY0 = y0 + 3 * rowH - 2;
+    const gbH = 5 * rowH + 2;
+    svg.appendChild(el("rect", { x: 344, y: gbY0, width: 62, height: gbH, rx: 2, fill: p.regen, opacity: 0.10 }));
+    svg.appendChild(el("text", { x: 410, y: gbY0 + gbH * 0.5 + 3, fill: p.regen, "font-size": 8, "font-weight": 600, transform: `rotate(-90 416 ${gbY0 + gbH * 0.5})` }, "SAME GREEN"));
+
+    const bottomY = y0 + regimes.length * rowH + 2;
+    [0, 4, 8, 12].forEach((v) => {
+      const gx = sx(v);
+      svg.appendChild(el("line", {
+        x1: gx, y1: y0 - 2, x2: gx, y2: bottomY,
+        stroke: v === 0 ? p.stroke : p.rule, "stroke-width": v === 0 ? 1.1 : 0.8,
+        "stroke-dasharray": v === 0 ? "none" : "2 3"
+      }));
+      svg.appendChild(el("text", { x: gx, y: bottomY + 11, "text-anchor": "middle", fill: p.muted, "font-size": 8.8 }, (v > 0 ? "+" : "") + v + "°"));
+    });
+
+    regimes.forEach((rg, i) => {
+      const r = byKey[rg.key];
+      if (!r) return;
+      const cy = y0 + i * rowH + 10;
+      svg.appendChild(el("text", { x: x0 - 7, y: cy + 3.2, "text-anchor": "end", fill: p.ink, "font-size": 9.8, "font-weight": rg.key === "mature_control" ? 600 : 400 }, rg.label));
+
+      const m = r.dlst_mean;
+      const barW = Math.max(2.5, sx(m) - sx(0));
+      svg.appendChild(el("rect", { x: sx(0), y: cy - 5.5, width: barW, height: 11, fill: rg.col, opacity: 0.88 }));
+      svg.appendChild(el("text", { x: sx(0) + barW + 5, y: cy + 3.2, fill: p.ink, "font-size": 9.3, "font-weight": 600 }, (m >= 0 ? "+" : "") + m.toFixed(1) + "°"));
+
+      // Paired NDVI mini-bar + numeric readout in right column
+      const nx = 349, nwMax = 26;
+      const nw = Math.max(2, (r.ndvi_mean / 1.0) * nwMax);
+      svg.appendChild(el("rect", { x: nx, y: cy - 4, width: nw, height: 8, fill: p.regen, opacity: rg.greenBand ? 0.72 : 0.30 }));
+      svg.appendChild(el("text", { x: nx + nwMax + 5, y: cy + 3.2, fill: rg.greenBand ? p.ink : p.muted, "font-size": 9.2, "font-weight": rg.greenBand ? 600 : 400 }, r.ndvi_mean.toFixed(2)));
+    });
+
+    // Live auto-stepping year tracker at bottom
+    const yr = YEARS[state.yearIdx];
+    const row = rowFor(state.siteId, yr);
+    const liveVal = Math.max(0, Math.min(maxV, row.delta_lst_c));
+    const ly = bottomY + 30;
+
+    svg.appendChild(el("line", { x1: x0, y1: ly - 13, x2: 406, y2: ly - 13, stroke: p.rule, "stroke-width": 0.9 }));
+    const shortMap = state.siteId === "cumberland_regen" ? "Cumberland" :
+                     state.siteId === "appomattox_regen" ? "Appomattox" :
+                     state.siteId === "morven_pasture" ? "Pasture" : "Turf";
+    svg.appendChild(el("text", { x: x0 - 7, y: ly + 3.2, "text-anchor": "end", fill: p.ink, "font-size": 9.8, "font-weight": 600 }, `${shortMap} (${yr})`));
+    const bx = sx(liveVal);
+    svg.appendChild(el("line", { x1: sx(0), y1: ly, x2: bx, y2: ly, stroke: p.ink, "stroke-width": 2.2, opacity: 0.78 }));
+    svg.appendChild(el("polygon", {
+      points: `${bx},${ly - 5.5} ${bx + 5.5},${ly} ${bx},${ly + 5.5} ${bx - 5.5},${ly}`,
+      fill: p.ink, stroke: p.paper, "stroke-width": 1.3
+    }));
+    svg.appendChild(el("text", { x: bx + 9, y: ly + 3.2, fill: p.ink, "font-size": 9.5, "font-weight": 600 }, (row.delta_lst_c >= 0 ? "+" : "") + row.delta_lst_c.toFixed(1) + "°"));
+    svg.appendChild(el("text", { x: 380, y: ly + 3.2, "text-anchor": "middle", fill: p.ink, "font-size": 9.3, "font-weight": 600 }, row.ndvi.toFixed(2)));
+  }
+
+  /* =========================================================
+     PANEL 2: STAGGERED RECOVERY LAG
+     ========================================================= */
+  function renderLag() {
+    const p = pal();
+    const svg = document.getElementById("svgLag");
+    svg.innerHTML = "";
+
+    const x0 = 36, x1 = 328, y0 = 24, y1 = 204;
+    const sx = (t) => x0 + (t / 9.5) * (x1 - x0);
+    const sy = (frac) => y1 - frac * (y1 - y0);
+
+    [0, 0.5, 1.0].forEach((v) => {
+      svg.appendChild(el("line", { x1: x0, y1: sy(v), x2: x1, y2: sy(v), stroke: p.rule, "stroke-width": 0.9 }));
+      svg.appendChild(el("text", { x: x0 - 6, y: sy(v) + 3.5, "text-anchor": "end", fill: p.muted, "font-size": 9.3 }, Math.round(v * 100) + "%"));
+    });
+    [0, 2, 4, 6, 8].forEach((yr) => {
+      svg.appendChild(el("text", { x: sx(yr), y: y1 + 15, "text-anchor": "middle", fill: p.muted, "font-size": 9.3 }, "Yr " + yr));
+    });
+    svg.appendChild(el("text", { x: (x0 + x1) / 2, y: 238, "text-anchor": "middle", fill: p.muted, "font-size": 9, "letter-spacing": "0.07em" }, "YEARS SINCE CLEAR-CUT"));
+
+    const curves = [
+      { lbl: "Greenness (NDVI)",           tau: 2.4, col: p.regen },
+      { lbl: "Surface cooling (ΔLST)",     tau: 3.0, col: p.past },
+      { lbl: "Thermal heterogeneity (σT)", tau: 7.6, col: p.sigma },
+    ];
+    curves.forEach((c) => {
+      let d = "";
+      for (let t = 0; t <= 9.25; t += 0.25) {
+        d += (t === 0 ? "M " : " L ") + `${sx(t).toFixed(1)} ${sy(Math.exp(-t / c.tau)).toFixed(1)}`;
+      }
+      svg.appendChild(el("path", { d, fill: "none", stroke: c.col, "stroke-width": 2.4 }));
+    });
+
+    if (state.siteId === "cumberland_regen" || state.siteId === "appomattox_regen") {
+      const cutYr = DATA.sites[state.siteId].cut_year;
+      const rel = YEARS[state.yearIdx] - cutYr;
+      if (rel >= 0 && rel <= 9) {
+        const hx = sx(rel);
+        svg.appendChild(el("line", { x1: hx, y1: y0, x2: hx, y2: y1, stroke: p.ink, "stroke-width": 1.2, opacity: 0.65 }));
+        svg.appendChild(el("text", { x: Math.min(x1 - 24, hx + 3), y: y0 - 6, fill: p.ink, "font-size": 9.2, "font-weight": 600 }, "Yr +" + rel));
+      }
+    }
+
+    curves.forEach((c, i) => {
+      const ly = y0 + 10 + i * 16;
+      svg.appendChild(el("line", { x1: 168, y1: ly, x2: 184, y2: ly, stroke: c.col, "stroke-width": 2.6 }));
+      svg.appendChild(el("text", { x: 190, y: ly + 3.5, fill: p.ink, "font-size": 9.5, "font-weight": 500 }, c.lbl));
+    });
+  }
+
+  /* =========================================================
+     PANEL 3: NATURAL REGEN vs PINE PLANTATION
+     ========================================================= */
+  function renderPine() {
+    const p = pal();
+    const svg = document.getElementById("svgPine");
+    svg.innerHTML = "";
+
+    svg.appendChild(el("rect", { x: 6, y: 6, width: 10, height: 10, fill: p.regen, opacity: 0.9 }));
+    svg.appendChild(el("text", { x: 20, y: 14.5, fill: p.ink, "font-size": 9.8, "font-weight": 500 }, "Natural regen"));
+    svg.appendChild(el("rect", { x: 112, y: 6, width: 10, height: 10, fill: p.pine, opacity: 0.92 }));
+    svg.appendChild(el("text", { x: 126, y: 14.5, fill: p.ink, "font-size": 9.8, "font-weight": 500 }, "Pine plantation"));
+
+    const x0 = 6, x1 = 278;
+    const metrics = [
+      { title: "SURFACE TEMP. DIFFERENTIAL (ΔLST)",  min: 0,    max: 2.0,  regen: 1.04,  pine: 1.21,  fmt: (v) => "+" + v.toFixed(2) + "°C", y: 50 },
+      { title: "SURFACE REFLECTIVITY (ALBEDO)",      min: 0.10, max: 0.20, regen: 0.176, pine: 0.134, fmt: (v) => v.toFixed(3),               y: 126 },
+      { title: "SPATIAL THERMAL HETEROGENEITY (σT)", min: 0.0,  max: 0.50, regen: 0.41,  pine: 0.23,  fmt: (v) => v.toFixed(2) + "°C",       y: 202 },
+    ];
+    metrics.forEach((m) => {
+      const sx = (v) => x0 + ((v - m.min) / (m.max - m.min)) * (x1 - x0);
+      svg.appendChild(el("text", { x: x0, y: m.y - 9, fill: p.muted, "font-size": 8.8, "font-weight": 600, "letter-spacing": "0.06em" }, m.title));
+
+      const wR = Math.max(8, sx(m.regen) - x0);
+      svg.appendChild(el("rect", { x: x0, y: m.y, width: wR, height: 12, fill: p.regen, opacity: 0.9 }));
+      svg.appendChild(el("text", { x: x0 + wR + 6, y: m.y + 9.5, fill: p.ink, "font-size": 9.8, "font-weight": 600 }, m.fmt(m.regen)));
+
+      const wP = Math.max(8, sx(m.pine) - x0);
+      svg.appendChild(el("rect", { x: x0, y: m.y + 17, width: wP, height: 12, fill: p.pine, opacity: 0.92 }));
+      svg.appendChild(el("text", { x: x0 + wP + 6, y: m.y + 26.5, fill: p.ink, "font-size": 9.8, "font-weight": 600 }, m.fmt(m.pine)));
+    });
+  }
+
+  function renderAll() {
+    document.getElementById("yearSlider").value = String(state.yearIdx);
+    document.getElementById("yearRead").textContent = String(YEARS[state.yearIdx]);
+    renderMaps();
+    renderCombo();
+    renderLag();
+    renderPine();
+  }
+
+  const playToggle = document.getElementById("playToggle");
+  function syncPlayBtn() {
+    playToggle.textContent = state.playing ? "❚❚" : "▶";
+  }
+  playToggle.addEventListener("click", () => {
+    state.playing = !state.playing;
+    state.lastTs = 0; state.accumMs = 0;
+    syncPlayBtn();
+  });
+
+  function tick(ts) {
+    if (!state.lastTs) state.lastTs = ts;
+    const dt = Math.min(80, ts - state.lastTs);
+    state.lastTs = ts;
+    if (state.playing) {
+      state.accumMs += dt;
+      const hold = state.yearIdx === YEARS.length - 1 ? 1700 : 1050;
+      if (state.accumMs >= hold) {
+        state.accumMs -= hold;
+        state.yearIdx = state.yearIdx >= YEARS.length - 1 ? 0 : state.yearIdx + 1;
+        renderAll();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  document.getElementById("yearSlider").addEventListener("input", (e) => {
+    state.yearIdx = Number(e.target.value);
+    state.playing = false;
+    syncPlayBtn();
+    renderAll();
+  });
+
+  document.getElementById("siteSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    state.siteId = b.dataset.s;
+    document.querySelectorAll("#siteSeg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    preloadSite(state.siteId);
+    renderAll();
+  });
+
+  const themeBtn = document.getElementById("themeBtn");
+  const qt = new URLSearchParams(window.location.search).get("theme");
+  root.dataset.theme = (qt === "dark" || qt === "light") ? qt : "light";
+  function syncTheme() { themeBtn.textContent = isDark() ? "White page" : "Black page"; }
+  themeBtn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    syncTheme();
+    renderAll();
+  });
+  syncTheme();
+  syncPlayBtn();
+
+  let rz;
+  window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderAll, 120); });
+
+  preloadSite("cumberland_regen");
+  preloadSite("appomattox_regen");
+  renderAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderAll);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

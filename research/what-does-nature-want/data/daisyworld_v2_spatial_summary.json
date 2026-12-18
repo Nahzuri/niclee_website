@@ -1,0 +1,225 @@
+{
+  "params": {
+    "grid_side": 56,
+    "cell_size_m": 1.0,
+    "solar_constant": 680.0,
+    "bare_albedo": 0.3,
+    "t_air_base_c": 16.5,
+    "t_air_slope_c": 15.0,
+    "h_eff": 21.0,
+    "diffusion_sigma_m": 1.5,
+    "thermal_relaxation": 0.55,
+    "n_species": 12,
+    "pool_size": 12,
+    "t_niche_cool_c": 22.0,
+    "t_niche_warm_c": 38.0,
+    "niche_half_width_c": 6.2,
+    "albedo_cool": 0.14,
+    "albedo_warm": 0.25,
+    "et_cool": 0.82,
+    "et_warm": 0.42,
+    "growth_cool": 1.5,
+    "growth_warm": 1.15,
+    "mortality_base": 0.035,
+    "mortality_jc": 0.14,
+    "mortality_stress": 0.55,
+    "seed_rain": 0.016,
+    "local_dispersal": 1.45
+  },
+  "species_pool": [
+    {
+      "pool_idx": 0,
+      "t_opt_c": 22.0,
+      "half_width_c": 6.2,
+      "k_temp": 0.02601456815816857,
+      "albedo": 0.14,
+      "lambda_et": 0.82,
+      "r_max": 1.5
+    },
+    {
+      "pool_idx": 1,
+      "t_opt_c": 23.455,
+      "half_width_c": 6.2,
+      "k_temp": 0.02601456815816857,
+      "albedo": 0.15,
+      "lambda_et": 0.7836,
+      "r_max": 1.4682
+    },
+    {
+      "pool_idx": 2,
+      "t_opt_c": 24.909,
+      "half_width_c": 6.2,
+      "k_temp": 0.02601456815816857,
+      "albedo": 0.16,
+      "lambda_et": 0.7473,
+      "r_max": 1.4364
+    },
+    {
+      "pool_idx": 3,
+      "t_opt_c": 26.364,
+      "half_width_c": 6.2,
+      "k_temp": 0.02601456815816857,
+      "albedo": 0.17,
+      "lambda_et": 0.7109,
+      "r_max": 1.4045
+    },
+    {
+      "pool_idx": 4,
+      "t_opt_c": 27.818,
+      "half_width_c": 6.2,
+      "k_temp": 0.02601456815816857,
+      "albedo": 0.18,
+      "lambda_et": 0.6745,
+      "r_max": 1.3727
+    },
+    {
+      "pool_idx": 5,
+      "t_opt_c": 29.273,
+      "half_width_c": 6.2,
+      "k_temp": 0.02601456815816857,
+      "albedo": 0.19,
+      "lambda_et": 0.6382,
+      "r_max": 1.3409
+    },
+    {
+      "pool_idx": 6,
+      "t_opt_c": 30.727,
+      "half_width_c": 6.2,
+      "k_temp": 0.02601456815816857,
+      "albedo": 0.2,
+      "lambda_et": 0.6018,
+      "r_max": 1.3091
+    },
+    {
+      "pool_idx": 7,
+      "t_opt_c": 32.182,
+      "half_width_c": 6.2,
+      "k_temp": 0.02601456815816857,
+      "albedo": 0.21,
+      "lambda_et": 0.5655,
+      "r_max": 1.2773
+    },
+    {
+      "pool_idx": 8,
+      "t_opt_c": 33.636,
+      "half_width_c": 6.2,
+      "k_temp": 0.02601456815816857,
+      "albedo": 0.22,
+      "lambda_et": 0.5291,
+      "r_max": 1.2455
+    },
+    {
+      "pool_idx": 9,
+      "t_opt_c": 35.091,
+      "half_width_c": 6.2,
+      "k_temp": 0.02601456815816857,
+      "albedo": 0.23,
+      "lambda_et": 0.4927,
+      "r_max": 1.2136
+    },
+    {
+      "pool_idx": 10,
+      "t_opt_c": 36.545,
+      "half_width_c": 6.2,
+      "k_temp": 0.02601456815816857,
+      "albedo": 0.24,
+      "lambda_et": 0.4564,
+      "r_max": 1.1818
+    },
+    {
+      "pool_idx": 11,
+      "t_opt_c": 38.0,
+      "half_width_c": 6.2,
+      "k_temp": 0.02601456815816857,
+      "albedo": 0.25,
+      "lambda_et": 0.42,
+      "r_max": 1.15
+    }
+  ],
+  "runs": {
+    "steady_n2": {
+      "mode": "steady",
+      "n_species": 2,
+      "mean_t_surface_c": 28.61,
+      "end_t_surface_c": 26.078,
+      "end_delta_t_c": -10.829,
+      "mean_sigma_t_c": 1.13,
+      "mean_f_bio": 427.92,
+      "mean_le_flux": 230.22,
+      "mean_w_met": 489.88,
+      "mean_abundance": 0.832,
+      "end_abundance": 0.8377,
+      "mean_shannon_h": 0.483
+    },
+    "steady_n5": {
+      "mode": "steady",
+      "n_species": 5,
+      "mean_t_surface_c": 26.79,
+      "end_t_surface_c": 25.723,
+      "end_delta_t_c": -11.183,
+      "mean_sigma_t_c": 0.77,
+      "mean_f_bio": 449.84,
+      "mean_le_flux": 277.89,
+      "mean_w_met": 565.82,
+      "mean_abundance": 0.86,
+      "end_abundance": 0.8517,
+      "mean_shannon_h": 0.734
+    },
+    "steady_n12": {
+      "mode": "steady",
+      "n_species": 12,
+      "mean_t_surface_c": 26.94,
+      "end_t_surface_c": 25.6,
+      "end_delta_t_c": -11.307,
+      "mean_sigma_t_c": 0.82,
+      "mean_f_bio": 457.26,
+      "mean_le_flux": 274.51,
+      "mean_w_met": 563.81,
+      "mean_abundance": 0.877,
+      "end_abundance": 0.8964,
+      "mean_shannon_h": 1.394
+    },
+    "warming_n2": {
+      "mode": "warming",
+      "n_species": 2,
+      "mean_t_surface_c": 33.31,
+      "end_t_surface_c": 44.404,
+      "end_delta_t_c": -0.036,
+      "mean_sigma_t_c": 1.02,
+      "mean_f_bio": 236.21,
+      "mean_le_flux": 158.35,
+      "mean_w_met": 313.61,
+      "mean_abundance": 0.448,
+      "end_abundance": 0.0,
+      "mean_shannon_h": 0.049
+    },
+    "warming_n5": {
+      "mode": "warming",
+      "n_species": 5,
+      "mean_t_surface_c": 30.44,
+      "end_t_surface_c": 42.408,
+      "end_delta_t_c": -2.032,
+      "mean_sigma_t_c": 1.98,
+      "mean_f_bio": 423.43,
+      "mean_le_flux": 237.17,
+      "mean_w_met": 505.94,
+      "mean_abundance": 0.781,
+      "end_abundance": 0.2079,
+      "mean_shannon_h": 0.95
+    },
+    "warming_n12": {
+      "mode": "warming",
+      "n_species": 12,
+      "mean_t_surface_c": 29.82,
+      "end_t_surface_c": 35.01,
+      "end_delta_t_c": -9.43,
+      "mean_sigma_t_c": 1.27,
+      "mean_f_bio": 458.96,
+      "mean_le_flux": 252.81,
+      "mean_w_met": 547.63,
+      "mean_abundance": 0.845,
+      "end_abundance": 0.8715,
+      "mean_shannon_h": 1.481
+    }
+  }
+}

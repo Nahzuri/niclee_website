@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Figure 3 // Central Virginia Six-Class Forest Trajectory Atlas (10 m &amp; 1 m Crowns)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="../../data/ae_six_class_segmentation.js"></script>
+<script src="../../data/ae_canopy_1m_summary.js"></script>
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --ink-2: #4c4c4c;
+    --ink-3: #767676;
+    --rule: #e6e6e6;
+    --rule-strong: #111111;
+    --tint: #f8f8f6;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --font-serif: "EB Garamond", Georgia, serif;
+  }
+  html[data-theme="dark"] {
+    --paper: #0e0e0e;
+    --ink: #f2f2f2;
+    --ink-2: #b8b8b8;
+    --ink-3: #888888;
+    --rule: #252525;
+    --rule-strong: #f2f2f2;
+    --tint: #151515;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .page { max-width: 1180px; margin: 0 auto; padding: 14px 16px 22px; }
+  .mast {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--rule);
+  }
+  .mast-t { font-family: var(--font-serif); font-size: 17px; }
+  .btn {
+    font-family: var(--font-sans); font-size: 10px; font-weight: 500;
+    letter-spacing: 0.11em; text-transform: uppercase;
+    background: transparent; color: var(--ink); border: 1px solid var(--rule);
+    padding: 5px 10px; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--rule-strong); }
+  .btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* 6-Category Legend Cards */
+  .cls-strip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cls-card {
+    border: 1px solid var(--rule);
+    border-top-width: 3px;
+    background: var(--paper);
+    padding: 8px 10px;
+  }
+  .cc-k { font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); line-height: 1.25; min-height: 22px; }
+  .cc-v { font-family: var(--font-serif); font-size: 18px; color: var(--ink); line-height: 1.12; margin-top: 2px; }
+  .cc-s { font-size: 10px; color: var(--ink-3); margin-top: 2px; line-height: 1.3; }
+
+  /* Regional Map Header & Controls */
+  .map-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .map-kicker { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+  .map-controls { display: inline-flex; gap: 5px; flex-wrap: wrap; }
+
+  .map-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .map-frame img { width: 100%; height: 100%; object-fit: fill; display: block; }
+  .map-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  .map-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; flex-wrap: wrap; margin-top: 7px; margin-bottom: 18px;
+    font-size: 11px; color: var(--ink-3);
+  }
+
+  /* Compact 3-Chart Row Directly Below Map */
+  .charts-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .chart-card {
+    border: 1px solid var(--rule);
+    background: var(--tint);
+    padding: 12px 13px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ch-k { font-size: 9.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px; }
+  .ch-t { font-family: var(--font-serif); font-size: 16.5px; color: var(--ink); line-height: 1.2; margin-bottom: 8px; }
+  .chart-card svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .ch-cap { font-size: 10.5px; color: var(--ink-2); margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--rule); line-height: 1.42; }
+
+  /* Optional Deep Explorer Links Row */
+  .deep-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--rule);
+    font-size: 11px; color: var(--ink-3);
+  }
+  .deep-links { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+  .deep-links a {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none; border: 1px solid var(--rule); padding: 4px 9px;
+  }
+  .deep-links a:hover { border-color: var(--rule-strong); }
+
+  @media (max-width: 960px) {
+    .cls-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .charts-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .cls-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="mast">
+    <span class="mast-t">Figure 3 &nbsp;&middot;&nbsp; Central Virginia Six-Class Forest Trajectory Map &amp; Piedmont Thermal Proofs</span>
+    <button class="btn" id="themeBtn" type="button">Black page</button>
+  </header>
+
+  <!-- TOP: 6-CATEGORY CARDS -->
+  <div class="cls-strip" id="clsStrip"></div>
+
+  <!-- TOP PRIMARY VISUAL: FULL-WIDTH REGIONAL SEGMENTATION / 1 M CROWN MAP -->
+  <div class="map-bar">
+    <span class="map-kicker" id="mapKicker">3a · Regional Six-Category Forest Segmentation across Central Virginia (164 &times; 82 km · 13,287 km&sup2;)</span>
+    <div class="map-controls">
+      <button class="btn active" id="btnSeg10" type="button">10 m Segmentation</button>
+      <button class="btn" id="btnCrown1" type="button">1 m Meta Crowns (19.49M)</button>
+      <button class="btn active" id="btnRoads" type="button">Roads &amp; Rivers</button>
+    </div>
+  </div>
+
+  <div class="map-frame">
+    <img id="mapImg" alt="Central Virginia six-category forest succession segmentation map" />
+    <svg id="mapOverlay" viewBox="0 0 2048 1024" preserveAspectRatio="none" aria-label="Roads, rivers, and city landmarks"></svg>
+  </div>
+
+  <div class="map-foot">
+    <span>78.4% of forest regimes (5,306 km&sup2;) stably mature or ascending vs. 21.6% (1,466 km&sup2;) losing or simplifying &middot; Neutral matrix (6,516 km&sup2;) shown pure white / dark</span>
+    <span>North &larr; &middot; Scale: 164 km (N–S) &times; 82 km (W–E)</span>
+  </div>
+
+  <!-- BOTTOM: COMPACT 3-PANEL REGIONAL ANALYTICAL GRAPHS (FINDINGS 5–8) -->
+  <section class="charts-row">
+    <article class="chart-card">
+      <div>
+        <div class="ch-k">3b · Regional Balance (6,772 km&sup2; Forest Regimes)</div>
+        <div class="ch-t">78.4% Stable or Ascending vs. 21.6% Losing</div>
+        <svg id="svgBalance" viewBox="0 0 360 220" role="img" aria-label="Area breakdown of the six Central Virginia forest trajectory classes"></svg>
+      </div>
+      <p class="ch-cap">Across 13,287 km&sup2;, 5,306 km&sup2; (78.4%) of forest regimes hold steady or ascend versus 1,466 km&sup2; (21.6%) losing ground; quiet thickening (+V2&perp;, 1,015 km&sup2;) is nearly 2&times; clear-cut recovery (+V1, 509 km&sup2;).</p>
+    </article>
+
+    <article class="chart-card">
+      <div>
+        <div class="ch-k">3c · Cryptic Standing Canopy (+V2&perp; vs. &minus;V2&perp;)</div>
+        <div class="ch-t">Opposite Thermal Shifts Under Flat NDVI</div>
+        <svg id="svgCryptic" viewBox="0 0 360 220" role="img" aria-label="Comparison of developing and simplifying standing forest thermal shifts and topographic settings"></svg>
+      </div>
+      <p class="ch-cap">Independent Landsat checks confirm standing thickening (+V2&perp;, 300 m mean dist to buildings) cools &minus;0.5 to &minus;4.5&nbsp;&deg;C while Blue Ridge simplification (&minus;V2&perp;, 410 m elev) warms +4.6 to +5.8&nbsp;&deg;C with flat NDVI (0.81–0.89).</p>
+    </article>
+
+    <article class="chart-card">
+      <div>
+        <div class="ch-k">3d · 1 m Meta Canopy Structure (19.49M Crowns)</div>
+        <div class="ch-t">Treetop Height Distributions by Class</div>
+        <svg id="svgHist" viewBox="0 0 360 220" role="img" aria-label="Treetop height density curves across 6 forest succession classes"></svg>
+      </div>
+      <p class="ch-cap">Simplifying forests (16.5 m) match mature canopies (17.1 m) in stature—proving &minus;V2&perp; catches tall standing canopy stress without clear-cutting; departure peaks in roughness (&sigma;<sub>H</sub> = 2.50 m).</p>
+    </article>
+  </section>
+
+  <div class="deep-row">
+    <span>Explore full interactive sub-views:</span>
+    <div class="deep-links">
+      <a href="fig04-thermal-analysis.html" target="_blank" rel="noopener">22-Site Thermal Suite &nearr;</a>
+      <a href="fig04b-three-vector-succession.html" target="_blank" rel="noopener">3-Vector Showcases (12 Sites) &nearr;</a>
+      <a href="fig04c-six-class-canopy-atlas.html" target="_blank" rel="noopener">1 m Individual Crown Plates &nearr;</a>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const SIX = window.AE_SIX_CLASS;
+  const CAN = window.AE_CANOPY_1M;
+
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const btnSeg10 = document.getElementById("btnSeg10");
+  const btnCrown1 = document.getElementById("btnCrown1");
+  const btnRoads = document.getElementById("btnRoads");
+
+  let mapMode = "seg10"; // "seg10" or "crown1"
+  let showRoads = true;
+
+  function cssVar(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
+  function isDark() { return root.dataset.theme === "dark"; }
+
+  function fmtCrowns(n) {
+    return n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : Math.round(n / 1e3) + "k";
+  }
+
+  function renderCards() {
+    const dark = isDark();
+    const strip = document.getElementById("clsStrip");
+    strip.innerHTML = SIX.classes.map((c, i) => {
+      const cc = CAN.classes[i];
+      const col = dark ? c.dark : c.light;
+      return `<div class="cls-card" style="border-top-color:${col}">
+        <div class="cc-k">${c.label}</div>
+        <div class="cc-v">${c.area_km2.toLocaleString(undefined, { maximumFractionDigits: 1 })} km&sup2;</div>
+        <div class="cc-s">${c.pct_region.toFixed(1)}% &middot; ${fmtCrowns(cc.crown_count)} crowns</div>
+      </div>`;
+    }).join("");
+  }
+
+  function utmToHoriz(ux, uy) {
+    const [ux0, uy0, ux1, uy1] = SIX.meta.map_utm_bbox;
+    // Vertical coords (0..1024 x 0..2048) rotated 90 deg CCW -> x_h = y_v, y_h = 1024 - x_v
+    const xv = ((ux - ux0) / (ux1 - ux0)) * 1024.0;
+    const yv = ((uy1 - uy) / (uy1 - uy0)) * 2048.0;
+    return [yv, 1024.0 - xv];
+  }
+
+  function renderMap() {
+    const dark = isDark();
+    const img = document.getElementById("mapImg");
+    const kicker = document.getElementById("mapKicker");
+    if (mapMode === "seg10") {
+      img.src = dark ? SIX.meta.map_dark_png : SIX.meta.map_light_png;
+      kicker.innerHTML = "3a · Regional Six-Category Forest Segmentation across Central Virginia (10 m · 164 &times; 82 km · 13,287 km&sup2;)";
+    } else {
+      img.src = dark ? CAN.meta.map_dark_png : CAN.meta.map_light_png;
+      kicker.innerHTML = "3a · Full-Region 1 m Meta/WRI Canopy Crowns Color-Coded by 6 Succession Regimes (19.49M Individual Crowns)";
+    }
+
+    const svg = document.getElementById("mapOverlay");
+    const ns = "http://www.w3.org/2000/svg";
+    svg.innerHTML = "";
+    const el = (tag, a, t) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(a || {})) n.setAttribute(k, v);
+      if (t != null) n.textContent = t;
+      return n;
+    };
+
+    if (showRoads && SIX.overlays) {
+      // Rotate vertical (1024 x 2048) overlay paths 90 deg CCW into horizontal (2048 x 1024)
+      const g = el("g", { transform: "translate(0, 1024) rotate(-90)" });
+      const rdCol = dark ? "rgba(255,255,255,0.28)" : "rgba(20,20,20,0.24)";
+      const hwCol = dark ? "rgba(255,255,255,0.44)" : "rgba(18,18,18,0.42)";
+      const rvCol = dark ? "rgba(130,192,245,0.52)" : "rgba(38,108,182,0.46)";
+      const epCol = dark ? "rgba(255,255,255,0.55)" : "rgba(25,25,25,0.50)";
+      if (SIX.overlays.rivers_d) g.appendChild(el("path", { d: SIX.overlays.rivers_d, fill: "none", stroke: rvCol, "stroke-width": 2.2 }));
+      if (SIX.overlays.primaries_d) g.appendChild(el("path", { d: SIX.overlays.primaries_d, fill: "none", stroke: rdCol, "stroke-width": 1.3 }));
+      if (SIX.overlays.highways_d) g.appendChild(el("path", { d: SIX.overlays.highways_d, fill: "none", stroke: hwCol, "stroke-width": 2.1 }));
+      if (SIX.overlays.eco45_boundary_d) g.appendChild(el("path", { d: SIX.overlays.eco45_boundary_d, fill: "none", stroke: epCol, "stroke-width": 2.2, "stroke-dasharray": "10 8" }));
+      svg.appendChild(g);
+    }
+
+    // Crisp city & regional labels with subtle halo
+    const halo = dark ? "rgba(14,14,14,0.85)" : "rgba(255,255,255,0.88)";
+    const ink = dark ? "#f2f2f2" : "#111111";
+    const sub = dark ? "#a6c9eb" : "#245c96";
+    const places = [
+      ["CHARLOTTESVILLE", 720500, 4211500, true, false],
+      ["WAYNESBORO", 684600, 4215200, true, false],
+      ["FARMVILLE", 730500, 4131500, true, false],
+      ["BLUE RIDGE", 695000, 4226000, false, true],
+      ["JAMES RIVER", 713000, 4172000, false, true],
+    ];
+    places.forEach(([lbl, ux, uy, isCity, isItalic]) => {
+      const [x, y] = utmToHoriz(ux, uy);
+      if (isCity) svg.appendChild(el("circle", { cx: x, cy: y, r: 5.5, fill: ink, stroke: halo, "stroke-width": 2.5 }));
+      svg.appendChild(el("text", {
+        x: x + (isCity ? 12 : 0), y: y + (isCity ? 6 : 0),
+        fill: isItalic ? sub : ink,
+        stroke: halo, "stroke-width": 6, "paint-order": "stroke",
+        "font-family": "Inter, sans-serif", "font-size": isCity ? 23 : 21,
+        "font-weight": isCity ? 600 : 500, "font-style": isItalic ? "italic" : "normal",
+        "letter-spacing": "0.10em", "text-anchor": isCity ? "start" : "middle"
+      }, lbl));
+    });
+
+    // Crisp 20 km scale bar + North arrow (top-left)
+    const sbBg = dark ? "rgba(14,14,14,0.82)" : "rgba(255,255,255,0.88)";
+    const sbBd = dark ? "rgba(255,255,255,0.22)" : "rgba(17,17,17,0.18)";
+    svg.appendChild(el("rect", { x: 26, y: 24, width: 356, height: 68, rx: 2, fill: sbBg, stroke: sbBd, "stroke-width": 1.5 }));
+    svg.appendChild(el("line", { x1: 46, y1: 68, x2: 296, y2: 68, stroke: ink, "stroke-width": 3.2 }));
+    svg.appendChild(el("line", { x1: 46, y1: 60, x2: 46, y2: 76, stroke: ink, "stroke-width": 3 }));
+    svg.appendChild(el("line", { x1: 296, y1: 60, x2: 296, y2: 76, stroke: ink, "stroke-width": 3 }));
+    svg.appendChild(el("text", { x: 46, y: 50, fill: ink, "font-size": 21, "font-weight": 500, "font-family": "Inter, sans-serif" }, "20 km"));
+    svg.appendChild(el("text", { x: 322, y: 66, fill: ink, "font-size": 22, "font-weight": 600, "font-family": "Inter, sans-serif" }, "← N"));
+  }
+
+  function renderBalance() {
+    const svg = document.getElementById("svgBalance");
+    const ns = "http://www.w3.org/2000/svg";
+    svg.innerHTML = "";
+    const el = (tag, a, t) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(a || {})) n.setAttribute(k, v);
+      if (t != null) n.textContent = t;
+      return n;
+    };
+    const dark = isDark(), ink = cssVar("--ink"), ink2 = cssVar("--ink-2"), ink3 = cssVar("--ink-3"), rule = cssVar("--rule");
+
+    // Top summary bar: 78.4% stable/ascending vs 21.6% losing/simplifying
+    const bx0 = 4, bx1 = 354, bw = bx1 - bx0;
+    const wUp = bw * 0.7835;
+    svg.appendChild(el("text", { x: bx0, y: 12, fill: ink, "font-size": 9.2, "font-weight": 600 }, "STABLE / ASCENDING: 5,306 km² (78.4%)"));
+    svg.appendChild(el("text", { x: bx1, y: 12, "text-anchor": "end", fill: dark ? "#eb5e5e" : "#b83232", "font-size": 9.2, "font-weight": 600 }, "LOSING: 21.6%"));
+    svg.appendChild(el("rect", { x: bx0, y: 17, width: wUp - 1.5, height: 9, fill: dark ? "#3e89ad" : "#1e526b", opacity: 0.9 }));
+    svg.appendChild(el("rect", { x: bx0 + wUp + 1.5, y: 17, width: bw - wUp - 1.5, height: 9, fill: dark ? "#eb5e5e" : "#b83232", opacity: 0.88 }));
+
+    // 6-Class area bars ordered positive (3) then negative (3)
+    const order = [4, 2, 0, 1, 5, 3]; // indices in SIX.classes: Mature, Developing, Recovering, Not recov, Departure, Simplifying
+    const xBar = 132, xMax = 304, maxArea = 3850;
+    order.forEach((idx, row) => {
+      const c = SIX.classes[idx];
+      const cy = 47 + row * 27.5 + (row >= 3 ? 6 : 0);
+      if (row === 3) {
+        svg.appendChild(el("line", { x1: 4, y1: cy - 15, x2: 354, y2: cy - 15, stroke: rule, "stroke-width": 0.9, "stroke-dasharray": "2 2" }));
+      }
+      const col = dark ? c.dark : c.light;
+      const shortLbl = c.id === 5 ? "Mature stable (+V3)" :
+                       c.id === 3 ? "Developing (+V2⊥)" :
+                       c.id === 1 ? "Clear-cut recov (+V1)" :
+                       c.id === 2 ? "Not recovering (−V1)" :
+                       c.id === 6 ? "Departure (−V3)" : "Simplifying (−V2⊥)";
+      svg.appendChild(el("text", { x: xBar - 8, y: cy + 3.5, "text-anchor": "end", fill: ink, "font-size": 9.6, "font-weight": c.id === 3 ? 600 : 400 }, shortLbl));
+      const w = Math.max(4, (c.area_km2 / maxArea) * (xMax - xBar));
+      svg.appendChild(el("rect", { x: xBar, y: cy - 5.5, width: w, height: 11, fill: col, opacity: 0.92 }));
+      svg.appendChild(el("text", { x: xBar + w + 5, y: cy + 3.5, fill: ink2, "font-size": 9.3, "font-weight": c.id === 3 ? 600 : 500 }, c.area_km2.toLocaleString(undefined, { maximumFractionDigits: 0 }) + " km²"));
+    });
+  }
+
+  function renderCryptic() {
+    const svg = document.getElementById("svgCryptic");
+    const ns = "http://www.w3.org/2000/svg";
+    svg.innerHTML = "";
+    const el = (tag, a, t) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(a || {})) n.setAttribute(k, v);
+      if (t != null) n.textContent = t;
+      return n;
+    };
+    const dark = isDark(), ink = cssVar("--ink"), ink2 = cssVar("--ink-2"), ink3 = cssVar("--ink-3"), rule = cssVar("--rule");
+    const colDev  = dark ? "#4ec97b" : "#2c8c52";
+    const colSimp = dark ? "#f5a64b" : "#d97f24";
+
+    // Top block: Independent Landsat Thermal Shift (2017->2025) under flat NDVI 0.81-0.91
+    svg.appendChild(el("text", { x: 4, y: 12, fill: ink3, "font-size": 8.8, "font-weight": 600, "letter-spacing": "0.06em" }, "LANDSAT ΔLST SHIFT (2017 → 2025 · FLAT NDVI 0.81–0.91)"));
+    const x0 = 26, x1 = 342;
+    const sx = (v) => x0 + ((v - (-6)) / 12.5) * (x1 - x0); // -6C to +6.5C
+    [-5, -2.5, 0, 2.5, 5].forEach((t) => {
+      svg.appendChild(el("line", { x1: sx(t), y1: 22, x2: sx(t), y2: 100, stroke: t === 0 ? ink3 : rule, "stroke-width": t === 0 ? 1.2 : 0.8, "stroke-dasharray": t === 0 ? "3 2" : "none" }));
+      svg.appendChild(el("text", { x: sx(t), y: 112, "text-anchor": "middle", fill: ink3, "font-size": 8.8 }, (t > 0 ? "+" : "") + t + "°C"));
+    });
+
+    const tint = cssVar("--tint");
+    // +V2⊥ range bar: -0.50 to -4.51°C
+    const yD = 42;
+    svg.appendChild(el("rect", { x: sx(-4.51), y: yD - 7, width: sx(-0.50) - sx(-4.51), height: 14, fill: colDev, opacity: 0.88 }));
+    svg.appendChild(el("text", { x: sx(-4.51) - 2, y: yD - 11, fill: colDev, stroke: tint, "stroke-width": 4, "paint-order": "stroke", "font-size": 9.3, "font-weight": 600 }, "Developing (+V2⊥): −0.5° to −4.5°C cooling"));
+
+    // −V2⊥ range bar: +4.64 to +5.75°C
+    const yS = 80;
+    svg.appendChild(el("rect", { x: sx(4.64), y: yS - 7, width: sx(5.75) - sx(4.64), height: 14, fill: colSimp, opacity: 0.92 }));
+    svg.appendChild(el("line", { x1: sx(0), y1: yS, x2: sx(4.64), y2: yS, stroke: colSimp, "stroke-width": 1.6, "stroke-dasharray": "3 2", opacity: 0.7 }));
+    svg.appendChild(el("text", { x: sx(5.75), y: yS - 11, "text-anchor": "end", fill: colSimp, stroke: tint, "stroke-width": 4, "paint-order": "stroke", "font-size": 9.3, "font-weight": 600 }, "Simplifying (−V2⊥): +4.6° to +5.8°C warming"));
+
+    // Bottom block: Landscape Setting Contrast (Elevation + Dist to Buildings)
+    svg.appendChild(el("line", { x1: 4, y1: 126, x2: 354, y2: 126, stroke: rule, "stroke-width": 0.9 }));
+    svg.appendChild(el("text", { x: 4, y: 140, fill: ink3, "font-size": 8.8, "font-weight": 600, "letter-spacing": "0.06em" }, "LANDSCAPE SETTING: EXURBAN PIEDMONT VS. BLUE RIDGE"));
+
+    const bx = 112, bMax = 286;
+    // Row 1: Mean Elevation (179 m vs 410 m)
+    svg.appendChild(el("text", { x: 4, y: 158, fill: ink2, "font-size": 9.2, "font-weight": 500 }, "Mean elevation"));
+    const wE1 = (179.2 / 460) * (bMax - bx), wE2 = (409.7 / 460) * (bMax - bx);
+    svg.appendChild(el("rect", { x: bx, y: 149, width: wE1, height: 8, fill: colDev, opacity: 0.9 }));
+    svg.appendChild(el("text", { x: bx + wE1 + 5, y: 156, fill: ink, "font-size": 9 }, "179 m (+V2⊥)"));
+    svg.appendChild(el("rect", { x: bx, y: 161, width: wE2, height: 8, fill: colSimp, opacity: 0.9 }));
+    svg.appendChild(el("text", { x: bx + wE2 + 5, y: 168, fill: ink, "font-size": 9, "font-weight": 600 }, "410 m (−V2⊥)"));
+
+    // Row 2: Mean Distance to Buildings (300 m vs 478 m)
+    svg.appendChild(el("text", { x: 4, y: 196, fill: ink2, "font-size": 9.2, "font-weight": 500 }, "Dist. to buildings"));
+    const wB1 = (300.0 / 540) * (bMax - bx), wB2 = (478.0 / 540) * (bMax - bx);
+    svg.appendChild(el("rect", { x: bx, y: 187, width: wB1, height: 8, fill: colDev, opacity: 0.9 }));
+    svg.appendChild(el("text", { x: bx + wB1 + 5, y: 194, fill: ink, "font-size": 9, "font-weight": 600 }, "300 m (closest!)"));
+    svg.appendChild(el("rect", { x: bx, y: 199, width: wB2, height: 8, fill: colSimp, opacity: 0.9 }));
+    svg.appendChild(el("text", { x: bx + wB2 + 5, y: 206, fill: ink, "font-size": 9 }, "478 m (−V2⊥)"));
+  }
+
+  function renderHist() {
+    const svg = document.getElementById("svgHist");
+    const ns = "http://www.w3.org/2000/svg";
+    svg.innerHTML = "";
+    const el = (tag, a, t) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(a || {})) n.setAttribute(k, v);
+      if (t != null) n.textContent = t;
+      return n;
+    };
+    const dark = isDark(), ink = cssVar("--ink"), ink3 = cssVar("--ink-3"), rule = cssVar("--rule");
+    const x0 = 32, x1 = 348, y0 = 14, y1 = 186;
+    const sx = (h) => x0 + ((h - 3) / 33) * (x1 - x0);
+    const sy = (pct) => y1 - (pct / 9.5) * (y1 - y0);
+
+    [0, 4, 8].forEach((p) => {
+      svg.appendChild(el("line", { x1: x0, y1: sy(p), x2: x1, y2: sy(p), stroke: rule, "stroke-width": 0.9 }));
+      svg.appendChild(el("text", { x: x0 - 4, y: sy(p) + 3, "text-anchor": "end", fill: ink3, "font-size": 9 }, p + "%"));
+    });
+    [5, 15, 25, 35].forEach((h) => {
+      svg.appendChild(el("text", { x: sx(h), y: y1 + 13, "text-anchor": "middle", fill: ink3, "font-size": 9 }, h + " m"));
+    });
+    svg.appendChild(el("text", { x: (x0 + x1) / 2, y: 214, "text-anchor": "middle", fill: ink3, "font-size": 9, "letter-spacing": "0.06em" }, "INDIVIDUAL CROWN TREETOP HEIGHT (M)"));
+
+    CAN.classes.forEach((c) => {
+      const hist = c.top_height_hist_0_44m;
+      const tot = Math.max(1, hist.reduce((a, b) => a + b, 0));
+      let d = "";
+      for (let h = 3; h <= 36; h++) {
+        const pct = (100 * hist[h]) / tot;
+        d += (h === 3 ? "M " : " L ") + `${sx(h).toFixed(1)} ${sy(Math.min(9.5, pct)).toFixed(1)}`;
+      }
+      const col = dark ? c.dark : c.light;
+      svg.appendChild(el("path", { d, fill: "none", stroke: col, "stroke-width": (c.id === 4 || c.id === 5) ? 2.4 : 1.5, opacity: (c.id === 4 || c.id === 5 || c.id === 1) ? 0.95 : 0.68 }));
+    });
+    // Key callouts
+    const kleg = [
+      ["Mature (17.1 m)", dark ? CAN.classes[4].dark : CAN.classes[4].light],
+      ["Simplifying (16.5 m)", dark ? CAN.classes[3].dark : CAN.classes[3].light],
+      ["Recovering (11.5 m)", dark ? CAN.classes[0].dark : CAN.classes[0].light],
+    ];
+    kleg.forEach(([l, col], i) => {
+      svg.appendChild(el("line", { x1: 222, y1: y0 + 10 + i * 14, x2: 237, y2: y0 + 10 + i * 14, stroke: col, "stroke-width": 2.3 }));
+      svg.appendChild(el("text", { x: 242, y: y0 + 13 + i * 14, fill: ink, "font-size": 9 }, l));
+    });
+  }
+
+  btnSeg10.addEventListener("click", () => {
+    mapMode = "seg10";
+    btnSeg10.classList.add("active");
+    btnCrown1.classList.remove("active");
+    renderMap();
+  });
+  btnCrown1.addEventListener("click", () => {
+    mapMode = "crown1";
+    btnCrown1.classList.add("active");
+    btnSeg10.classList.remove("active");
+    renderMap();
+  });
+  btnRoads.addEventListener("click", () => {
+    showRoads = !showRoads;
+    btnRoads.classList.toggle("active", showRoads);
+    renderMap();
+  });
+
+  function setTheme(t) {
+    root.dataset.theme = t;
+    themeBtn.textContent = t === "dark" ? "White page" : "Black page";
+    renderCards();
+    renderMap();
+    renderBalance();
+    renderCryptic();
+    renderHist();
+  }
+  themeBtn.addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
+
+  const qt = new URLSearchParams(window.location.search).get("theme");
+  if (qt === "dark" || qt === "light") root.dataset.theme = qt;
+  setTheme(root.dataset.theme || "light");
+})();
+</script>
+</body>
+</html>

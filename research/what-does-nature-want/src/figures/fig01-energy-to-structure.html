@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Figure 1 // Energy-to-Structure Trajectory &amp; Thermodynamic State Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --ink-2: #4c4c4c;
+    --ink-3: #767676;
+    --rule: #e6e6e6;
+    --rule-strong: #111111;
+    --tint: #f8f8f6;
+    --heat: #c76252;
+    --simp: #7b8f68;
+    --cool: #4f6ca8;
+    --mature: #1e526b;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --font-serif: "EB Garamond", Georgia, serif;
+  }
+  html[data-theme="dark"] {
+    --paper: #0e0e0e;
+    --ink: #f2f2f2;
+    --ink-2: #b8b8b8;
+    --ink-3: #888888;
+    --rule: #252525;
+    --rule-strong: #f2f2f2;
+    --tint: #151515;
+    --heat: #e58272;
+    --simp: #9bb384;
+    --cool: #7ea0e0;
+    --mature: #4e9bc2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .page { max-width: 1180px; margin: 0 auto; padding: 18px 20px 26px; }
+  .mast {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--rule);
+  }
+  .mast-t { font-family: var(--font-serif); font-size: 17px; }
+  .btn {
+    font-family: var(--font-sans); font-size: 10.5px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: transparent; color: var(--ink); border: 1px solid var(--rule);
+    padding: 5px 11px; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--rule-strong); }
+
+  .triptych {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .stage-card {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    cursor: pointer;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .stage-card:hover { border-color: var(--ink-3); }
+  .stage-card.active { border-color: var(--rule-strong); border-top: 2px solid var(--rule-strong); }
+  .plate-box {
+    background: #ffffff;
+    padding: 4px 4px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .plate-box img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    display: block;
+  }
+  .stage-meta { padding: 12px 14px 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .stage-kicker {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 4px; display: flex; justify-content: space-between;
+  }
+  .stage-name {
+    font-family: var(--font-serif); font-size: 19px; font-weight: 500; line-height: 1.2;
+    margin-bottom: 5px; color: var(--ink);
+  }
+  .stage-desc { font-size: 12px; color: var(--ink-2); line-height: 1.48; margin-bottom: 10px; }
+  .stage-metrics {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    padding-top: 8px; border-top: 1px solid var(--rule);
+  }
+  .sm-k { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .sm-v { font-family: var(--font-serif); font-size: 15.5px; color: var(--ink); }
+
+  /* ---------- Thermodynamic State-Space Panel ---------- */
+  .state-panel {
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+  }
+  .panel-kicker {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 4px;
+  }
+  .panel-title {
+    font-family: var(--font-serif); font-size: 18px; font-style: italic;
+    color: var(--ink); margin-bottom: 8px;
+  }
+  .svg-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+  .partition-box {
+    border: 1px solid var(--rule);
+    background: var(--tint);
+    padding: 14px 16px;
+  }
+  .pb-stage { font-family: var(--font-serif); font-size: 20px; margin-bottom: 4px; color: var(--ink); }
+  .pb-sub { font-size: 12px; color: var(--ink-2); line-height: 1.48; margin-bottom: 14px; }
+  .bar-row { margin-bottom: 10px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-2); margin-bottom: 4px; }
+  .bar-head strong { color: var(--ink); font-weight: 500; }
+  .bar-track { height: 7px; background: var(--rule); width: 100%; overflow: hidden; }
+  .bar-fill { height: 100%; transition: width 0.35s ease; }
+  .pb-note {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule);
+    font-size: 11px; color: var(--ink-3); line-height: 1.45;
+  }
+
+  @media (max-width: 860px) {
+    .triptych { grid-template-columns: 1fr; }
+    .state-panel { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="mast">
+    <span class="mast-t">Figure 1 &nbsp;&middot;&nbsp; Energy-to-Structure Trajectory &amp; Thermodynamic State Space</span>
+    <button class="btn" id="themeBtn" type="button">Black page</button>
+  </header>
+
+  <section class="triptych" id="triptych">
+    <article class="stage-card" data-stage="0">
+      <div class="plate-box">
+        <img src="../../web/assets/figures/fig01_stage1_bare_soil.png" alt="Isometric diagram of exposed bare soil radiating sensible heat" />
+      </div>
+      <div class="stage-meta">
+        <div>
+          <div class="stage-kicker"><span>Stage 1</span><span>High Sensible Heat</span></div>
+          <h3 class="stage-name">Bare Soil &amp; Exposed Ground</h3>
+          <p class="stage-desc">Incoming solar exergy strikes bare substrate and reradiates directly as wasted sensible heat; runoff sheds across unbuffered topography.</p>
+        </div>
+        <div class="stage-metrics">
+          <div><div class="sm-k">Piedmont &Delta;LST</div><div class="sm-v">+11.6 &deg;C</div></div>
+          <div><div class="sm-k">Spatial <span style="text-transform:none">&sigma;</span><sub>T</sub></div><div class="sm-v">1.20 &deg;C</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage-card" data-stage="1">
+      <div class="plate-box">
+        <img src="../../web/assets/figures/fig01_stage2_simplified_cover.png" alt="Isometric diagram of simplified single-layer cover or monoculture" />
+      </div>
+      <div class="stage-meta">
+        <div>
+          <div class="stage-kicker"><span>Stage 2</span><span>Shallow / Brittle Cycling</span></div>
+          <h3 class="stage-name">Simplified Cover / Monoculture</h3>
+          <p class="stage-desc">Single-stratum cover cuts raw heat relative to bare ground, yet shallow roots (turf/pasture) stay +3.8 to +4.4 &deg;C warmer, and even-aged pine flattens structural texture (&sigma;<sub>T</sub> = 0.23 &deg;C).</p>
+        </div>
+        <div class="stage-metrics">
+          <div><div class="sm-k">Turf / Pine &Delta;LST</div><div class="sm-v">+4.4 / +1.2 &deg;C</div></div>
+          <div><div class="sm-k">Drought &amp; Risk</div><div class="sm-v">High / Brittle</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage-card active" data-stage="2">
+      <div class="plate-box">
+        <img src="../../web/assets/figures/fig01_stage3_biodiverse_canopy.png" alt="Isometric diagram of biodiverse self-organizing multi-layer canopy" />
+      </div>
+      <div class="stage-meta">
+        <div>
+          <div class="stage-kicker"><span>Stage 3</span><span>Multi-Pathway Dissipation</span></div>
+          <h3 class="stage-name">Biodiverse Self-Organizing Canopy</h3>
+          <p class="stage-desc">Deep-rooted, vertically stratified species partition light, water, and thermal niches—converting solar input into steady latent heat flux and resilient microclimate cooling.</p>
+        </div>
+        <div class="stage-metrics">
+          <div><div class="sm-k">Mature Reference</div><div class="sm-v">0.00 &deg;C</div></div>
+          <div><div class="sm-k">Drought Buffer</div><div class="sm-v">2&times; steadier</div></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="state-panel">
+    <div class="svg-wrap">
+      <div class="panel-kicker">Thermodynamic State-Space Overlay · Click any stage above or node below</div>
+      <div class="panel-title">Sensible Heat Anomaly (&Delta;LST) vs. Structural &amp; Functional Complexity</div>
+      <svg id="stateSvg" viewBox="0 0 640 250" role="img" aria-label="Thermodynamic state-space trajectory from bare soil to biodiverse canopy"></svg>
+    </div>
+
+    <aside class="partition-box" id="partitionBox">
+      <div class="panel-kicker">Incoming Solar Energy Partition</div>
+      <div class="pb-stage" id="pbStage">Stage 3 · Biodiverse Self-Organizing Canopy</div>
+      <p class="pb-sub" id="pbSub">Multi-strata leaves, deep roots, and overlapping species niches channel absorbed radiation into sustained evapotranspiration (latent heat) and structural biomass.</p>
+      <div class="bar-row">
+        <div class="bar-head"><span>Wasted sensible heat (H, surface heating)</span><strong id="vSens">18%</strong></div>
+        <div class="bar-track"><div class="bar-fill" id="bSens" style="width:18%;background:var(--heat)"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Evapotranspiration work (LE, latent cooling)</span><strong id="vLat">66%</strong></div>
+        <div class="bar-track"><div class="bar-fill" id="bLat" style="width:66%;background:var(--cool)"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Structural &amp; microclimate buffering resilience</span><strong id="vBuf">88%</strong></div>
+        <div class="bar-track"><div class="bar-fill" id="bBuf" style="width:88%;background:var(--mature)"></div></div>
+      </div>
+      <p class="pb-note" id="pbNote">Empirical anchor (Virginia Piedmont, 2013–2026): Mature hardwood controls define 0.00 &deg;C baseline (NDVI 0.872, &sigma;<sub>T</sub> = 0.41 &deg;C); 2024 drought spike stays half that of grass systems (+0.52 vs. +0.90–0.98 &deg;C).</p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const svg = document.getElementById("stateSvg");
+  const cards = Array.from(document.querySelectorAll(".stage-card"));
+
+  const STAGES = [
+    {
+      idx: 0, x: 96, y: 42, r: 9,
+      short: "1 · Bare soil", dlst: "+11.6 °C",
+      title: "Stage 1 · Bare Soil & Exposed Ground",
+      sub: "Without living canopies or root hydrology, solar exergy converts directly into hot bare-ground radiation and rapid surface runoff.",
+      sens: 78, lat: 12, buf: 10, colorVar: "--heat",
+      note: "Empirical anchor (Virginia Piedmont): Fresh clear-cuts (Yr 0, n = 10) spike to +11.60 °C above paired mature hardwood controls; permanently cleared urban sites average +12.35 °C."
+    },
+    {
+      idx: 1, x: 325, y: 128, r: 9,
+      short: "2 · Simplified cover", dlst: "+1.2 to +4.4 °C",
+      title: "Stage 2 · Simplified Cover / Monoculture",
+      sub: "Living cover lowers raw temperature below bare soil, but diverges sharply by mechanism: shallow grass stays +3.8 to +4.4 °C hotter, while even-aged pine cools via dense transpiration despite darker needles—collapsing spatial heterogeneity.",
+      sens: 46, lat: 42, buf: 34, colorVar: "--simp",
+      note: "Empirical anchor: Irrigated turf (+4.38 °C) and permanent pasture (+3.83 °C) remain +2.8–3.3 °C hotter than regenerating forest; planted pine (+1.21 °C) collapses σT to 0.23 °C."
+    },
+    {
+      idx: 2, x: 556, y: 196, r: 10,
+      short: "3 · Biodiverse canopy", dlst: "0.00 °C",
+      title: "Stage 3 · Biodiverse Self-Organizing Canopy",
+      sub: "Multi-strata leaves, deep roots, and overlapping species niches channel absorbed radiation into sustained evapotranspiration (latent heat) and structural biomass.",
+      sens: 18, lat: 66, buf: 88, colorVar: "--mature",
+      note: "Empirical anchor (Virginia Piedmont, 2013–2026): Mature hardwood controls define the 0.00 °C baseline (NDVI 0.872, σT = 0.41 °C); 2024 drought warming (+0.52 °C in regen) is half that of grass systems (+0.90–0.98 °C)."
+    }
+  ];
+
+  let active = 2;
+
+  function cssVar(name) {
+    return getComputedStyle(root).getPropertyValue(name).trim();
+  }
+
+  function renderSvg() {
+    const ink = cssVar("--ink");
+    const ink2 = cssVar("--ink-2");
+    const ink3 = cssVar("--ink-3");
+    const rule = cssVar("--rule");
+    const paper = cssVar("--paper");
+    const cool = cssVar("--cool");
+    const heat = cssVar("--heat");
+
+    const ns = "http://www.w3.org/2000/svg";
+    svg.innerHTML = "";
+    const el = (tag, attrs, text) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+      if (text != null) n.textContent = text;
+      return n;
+    };
+
+    // Subtle horizontal gridlines for ΔLST (+12, +6, 0 °C)
+    [[42, "+12 °C"], [119, "+6 °C"], [196, "0 °C (mature ref)"]].forEach(([y, lbl]) => {
+      svg.appendChild(el("line", { x1: 68, y1: y, x2: 615, y2: y, stroke: rule, "stroke-width": 1, "stroke-dasharray": y === 196 ? "none" : "3 3" }));
+      svg.appendChild(el("text", { x: 60, y: y + 4, "text-anchor": "end", fill: ink3, "font-size": 10.5, "font-family": "Inter, sans-serif" }, lbl));
+    });
+
+    // Axes
+    svg.appendChild(el("line", { x1: 68, y1: 22, x2: 68, y2: 206, stroke: ink3, "stroke-width": 1 }));
+    svg.appendChild(el("line", { x1: 68, y1: 206, x2: 615, y2: 206, stroke: ink3, "stroke-width": 1 }));
+    svg.appendChild(el("text", { x: 342, y: 238, "text-anchor": "middle", fill: ink2, "font-size": 11, "font-family": "Inter, sans-serif", "letter-spacing": "0.06em" }, "STRUCTURAL & FUNCTIONAL COMPLEXITY  →"));
+    svg.appendChild(el("text", { x: 14, y: 116, transform: "rotate(-90 14 116)", "text-anchor": "middle", fill: ink2, "font-size": 10.5, "font-family": "Inter, sans-serif", "letter-spacing": "0.06em" }, "SENSIBLE HEAT (ΔLST)"));
+
+    // Smooth dissipation trajectory curve (Stage 1 -> Stage 2 -> Stage 3)
+    const grad = el("linearGradient", { id: "trajGrad", x1: "0%", y1: "0%", x2: "100%", y2: "0%" });
+    grad.appendChild(el("stop", { offset: "0%", "stop-color": heat }));
+    grad.appendChild(el("stop", { offset: "50%", "stop-color": cssVar("--simp") }));
+    grad.appendChild(el("stop", { offset: "100%", "stop-color": cool }));
+    const defs = el("defs"); defs.appendChild(grad); svg.appendChild(defs);
+
+    // Subtle secondary branch showing arrested grass vs. dark pine monoculture divergence around Stage 2
+    svg.appendChild(el("path", {
+      d: "M 96 42 C 185 88, 250 112, 325 128 C 415 148, 480 182, 556 196",
+      fill: "none", stroke: "url(#trajGrad)", "stroke-width": 2.6
+    }));
+
+    // Small annotated reference markers for Turf (+4.4°C) and Pine (+1.2°C) near Stage 2 (zero overlap with Stage 3!)
+    svg.appendChild(el("circle", { cx: 300, cy: 140, r: 3.5, fill: heat, opacity: 0.75 }));
+    svg.appendChild(el("text", { x: 292, y: 152, "text-anchor": "end", fill: ink3, "font-size": 9.8 }, "Arrested turf (+4.4 °C)"));
+    svg.appendChild(el("circle", { cx: 368, cy: 178, r: 3.5, fill: cssVar("--simp"), opacity: 0.85 }));
+    svg.appendChild(el("text", { x: 358, y: 184, "text-anchor": "end", fill: ink3, "font-size": 9.8 }, "Pine monoculture (+1.2 °C, flat σT)"));
+
+    // Interactive stage nodes
+    STAGES.forEach((s) => {
+      const isAct = s.idx === active;
+      const col = cssVar(s.colorVar);
+      const g = el("g", { style: "cursor:pointer" });
+      if (isAct) {
+        g.appendChild(el("circle", { cx: s.x, cy: s.y, r: s.r + 7, fill: col, opacity: 0.16 }));
+      }
+      g.appendChild(el("circle", { cx: s.x, cy: s.y, r: isAct ? s.r + 1.5 : s.r - 1, fill: isAct ? col : paper, stroke: col, "stroke-width": 2.4 }));
+      const dyLbl = s.idx === 0 ? -18 : (s.idx === 1 ? -14 : -18);
+      const anc = s.idx === 0 ? "start" : (s.idx === 1 ? "start" : "end");
+      const dxLbl = s.idx === 0 ? -6 : (s.idx === 1 ? 12 : 6);
+      g.appendChild(el("text", {
+        x: s.x + dxLbl, y: s.y + dyLbl, "text-anchor": anc,
+        fill: isAct ? ink : ink2, "font-size": isAct ? 12 : 11, "font-weight": isAct ? 600 : 400
+      }, `${s.short} (${s.dlst})`));
+      g.addEventListener("click", () => selectStage(s.idx));
+      svg.appendChild(g);
+    });
+  }
+
+  function selectStage(idx) {
+    active = idx;
+    const s = STAGES[idx];
+    cards.forEach((c) => c.classList.toggle("active", Number(c.dataset.stage) === idx));
+    document.getElementById("pbStage").textContent = s.title;
+    document.getElementById("pbSub").textContent = s.sub;
+    document.getElementById("vSens").textContent = s.sens + "%";
+    document.getElementById("bSens").style.width = s.sens + "%";
+    document.getElementById("vLat").textContent = s.lat + "%";
+    document.getElementById("bLat").style.width = s.lat + "%";
+    document.getElementById("vBuf").textContent = s.buf + "%";
+    document.getElementById("bBuf").style.width = s.buf + "%";
+    document.getElementById("pbNote").textContent = s.note;
+    renderSvg();
+  }
+
+  cards.forEach((c) => c.addEventListener("click", () => selectStage(Number(c.dataset.stage))));
+
+  function setTheme(t) {
+    root.dataset.theme = t;
+    themeBtn.textContent = t === "dark" ? "White page" : "Black page";
+    renderSvg();
+  }
+  themeBtn.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+  const qt = new URLSearchParams(window.location.search).get("theme");
+  if (qt === "dark" || qt === "light") root.dataset.theme = qt;
+  setTheme(root.dataset.theme || "light");
+  selectStage(2);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 4 // Piedmont Thermal Mechanics &amp; Split-Screen Scrubber (2013–2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   NIC LEE VISUAL STYLE TOKENS (v2.0 · Inter + EB Garamond · Zero Monospace)
+   Figure 4: Interactive Landsat RGB/Thermal Curtain + Cohort Proofs (Findings 1–4)
+   ========================================================= */
+:root{
+  --paper:#ffffff; --tint:#f7f7f5; --dark:#2b2b2b;
+  --rule:#e2e2df; --stroke:#949494;
+  --muted:#767676; --text:#444444; --ink:#111111;
+  --sans:"Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"EB Garamond","Adobe Garamond Pro",Garamond,Georgia,serif;
+  --fs-label:10.5px; --fs-small:12.5px; --fs-body:16.5px;
+  --track:.11em;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --paper:#0e0e0e; --tint:#161616; --dark:#1c1c1c;
+  --rule:#282828; --stroke:#6b6b6b;
+  --muted:#8e8e8e; --text:#c8c8c8; --ink:#f2f2f2;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums;transition:background .2s,color .2s}
+
+.t-small{font-family:var(--serif);font-size:var(--fs-small);line-height:1.4;color:var(--muted)}
+.t-label{font-family:var(--sans);font-weight:500;font-size:var(--fs-label);line-height:1.2;letter-spacing:var(--track);text-transform:uppercase;color:var(--muted)}
+
+.figure{max-width:1180px;margin:0 auto;padding:18px 20px 26px}
+@media (max-width:720px){.figure{padding:14px 12px 22px}}
+
+/* ---------- minimal standalone header (hidden inside whitepaper iframe) ---------- */
+.top-bar{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:14px;flex-wrap:wrap}
+.ttl-group{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fig-id{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.fig-ttl{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:17px}
+
+/* ---------- shared control bar ---------- */
+.ctrl-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:9px 0 11px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:18px}
+.ctrl-left,.ctrl-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctrl-group{display:inline-flex;align-items:center;gap:8px}
+
+.btn{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;border:1px solid var(--rule);background:none;color:var(--ink);padding:5px 10px;cursor:pointer;border-radius:1px;white-space:nowrap;line-height:1.2}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:1px;overflow:hidden}
+.seg button{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.04em;padding:4.5px 9px;border:none;background:none;color:var(--muted);cursor:pointer;border-right:1px solid var(--rule);white-space:nowrap;line-height:1.2}
+.seg button:last-child{border-right:none}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.scrubber{display:flex;align-items:center;gap:10px;min-width:220px;flex:1 1 240px;max-width:340px}
+.scrubber input[type=range]{flex:1;accent-color:var(--ink);cursor:pointer;height:4px;margin:0}
+.scrubber .yr-read{font-family:var(--serif);font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;min-width:42px;text-align:right}
+
+/* ---------- Top Row: Split-Screen Satellite Curtain + Finding 1 (Regime Hierarchy) ---------- */
+.top-stage{display:grid;grid-template-columns:390px minmax(0,1fr);gap:24px;align-items:stretch;margin-bottom:20px}
+@media (max-width:900px){.top-stage{grid-template-columns:1fr}}
+
+.stage-card{display:flex;flex-direction:column;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:7px;margin-bottom:10px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.panel-k{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.panel-ttl{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:16.5px;line-height:1.15}
+
+.split-wrap{position:relative;width:100%;aspect-ratio:1/1;background:var(--tint);border:1px solid var(--rule);overflow:hidden;cursor:ew-resize;user-select:none;touch-action:none}
+.split-wrap canvas{width:100%;height:100%;display:block}
+.split-tag{position:absolute;top:10px;font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;background:rgba(0,0,0,.64);color:#f2f2f2;pointer-events:none;border-radius:1px}
+.split-tag.left{left:10px}
+.split-tag.right{right:10px}
+
+.img-key{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0 0;font-size:11px;color:var(--muted)}
+.vik-bar{display:inline-flex;align-items:center;gap:5px}
+.vik-grad{width:80px;height:7px;border-radius:1px;border:1px solid var(--rule);display:inline-block}
+.box-leg{display:inline-flex;align-items:center;gap:10px}
+.box-leg span{display:inline-flex;align-items:center;gap:4px;color:var(--text)}
+.box-leg i{width:9px;height:9px;display:inline-block}
+.box-leg i.sol{border:1.5px solid var(--ink)}
+.box-leg i.dash{border:1.3px dashed var(--stroke)}
+.img-meta{font-family:var(--sans);font-size:11px;color:var(--ink);font-weight:500;margin-top:4px}
+
+/* Finding 1 box (top-right) */
+.f1-box{border:1px solid var(--rule);background:var(--tint);padding:12px 15px 11px;display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.f1-head{margin-bottom:8px}
+.f1-sub{font-family:var(--serif);font-size:17.5px;color:var(--ink);line-height:1.2;margin-top:2px}
+.eta-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);margin-bottom:10px}
+.eta-item .el{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:4px;letter-spacing:.03em}
+.eta-item .el b{color:var(--ink);font-weight:600}
+.eta-track{height:6px;background:var(--rule);border-radius:1px;overflow:hidden}
+.eta-fill{height:100%;border-radius:1px}
+.f1-svg-wrap{width:100%;flex:1;display:flex;align-items:center}
+.f1-svg-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.f1-foot{font-size:11px;color:var(--text);padding-top:8px;border-top:1px solid var(--rule);line-height:1.42}
+
+/* ---------- Bottom Row: 3 Focused Proof Cards (Findings 2, 3, and 4) ---------- */
+.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:18px;border-top:1px solid var(--rule)}
+@media (max-width:960px){.proof-grid{grid-template-columns:1fr}}
+
+.proof-card{border:1px solid var(--rule);background:var(--tint);padding:12px 14px 11px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.pc-k{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.pc-t{font-family:var(--serif);font-size:17px;color:var(--ink);line-height:1.2;margin-bottom:4px}
+.pc-stat{font-size:11px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.proof-card svg{width:100%;height:auto;display:block;overflow:visible}
+.pc-cap{font-size:11px;color:var(--text);margin-top:8px;padding-top:7px;border-top:1px solid var(--rule);line-height:1.44}
+
+/* ---------- Quiet footer ---------- */
+.foot-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-top:16px;padding-top:10px;border-top:1px solid var(--rule)}
+details summary{cursor:pointer;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);padding:3px 0}
+details summary:hover{color:var(--ink)}
+.tablewrap{overflow-x:auto;margin-top:8px;max-width:100%}
+details table{border-collapse:collapse;font-size:11.5px}
+details th,details td{text-align:left;padding:4px 12px 4px 0;border-top:1px solid var(--rule);white-space:nowrap}
+details th{font-weight:500;color:var(--muted)}
+details td{color:var(--text)}
+</style>
+</head>
+<body>
+
+<figure class="figure">
+  <div class="top-bar">
+    <div class="ttl-group">
+      <span class="fig-id">Figure 4</span>
+      <span class="fig-ttl">piedmont thermal mechanics &amp; split-screen scrubber (22 sites · 536 QC-clean obs · 2013–2026)</span>
+    </div>
+    <button class="btn" id="themeBtn" type="button">Black page</button>
+  </div>
+
+  <!-- Shared timeline & parcel controls -->
+  <div class="ctrl-bar">
+    <div class="ctrl-left">
+      <button class="btn" id="playBtn" type="button">Pause</button>
+      <div class="ctrl-group">
+        <span class="t-label">Clear-cut site</span>
+        <div class="seg" id="regenSeg">
+          <button type="button" data-r="cumberland_regen" aria-pressed="true">Cumberland SF (2018)</button>
+          <button type="button" data-r="appomattox_regen" aria-pressed="false">Appomattox SF (2017)</button>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl-right">
+      <div class="scrubber">
+        <span class="t-label">Summer</span>
+        <input id="yearSlider" type="range" min="0" max="13" step="1" value="5" aria-label="Observation year">
+        <span class="yr-read" id="yearRead">2018</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP ROW: Interactive RGB/Thermal Curtain (Left) + Finding 1 Cohort Heat Hierarchy (Right) -->
+  <div class="top-stage">
+    <!-- LEFT: SPLIT-SCREEN SATELLITE IMAGERY -->
+    <div class="stage-card">
+      <div class="panel-head">
+        <span class="panel-ttl" id="mapTitle">cumberland sf #5 · 2018</span>
+        <div class="seg" id="mapSiteSeg">
+          <button type="button" data-s="regen" aria-pressed="true">Regen</button>
+          <button type="button" data-s="morven_pasture" aria-pressed="false">Pasture</button>
+          <button type="button" data-s="farmington_turf" aria-pressed="false">Turf</button>
+        </div>
+      </div>
+      <div class="split-wrap" id="splitWrap">
+        <canvas id="splitCanvas" aria-label="Split-screen Landsat true-color and surface temperature anomaly"></canvas>
+        <span class="split-tag left">True Color</span>
+        <span class="split-tag right">Thermal &Delta;LST</span>
+      </div>
+      <div class="img-key">
+        <div class="vik-bar">
+          <span>&minus;3&deg;C</span>
+          <i class="vik-grad" id="vikGrad"></i>
+          <span>+14&deg;C</span>
+        </div>
+        <div class="box-leg">
+          <span><i class="sol"></i>parcel</span>
+          <span><i class="dash"></i>control forest</span>
+        </div>
+      </div>
+      <div class="img-meta" id="imgMeta"></div>
+    </div>
+
+    <!-- RIGHT: FINDING 1 — REGIME HEAT CONTROL (89.3% ANOVA vs 52.2% ALBEDO) -->
+    <div class="stage-card">
+      <div class="f1-box">
+        <div class="f1-head">
+          <div class="panel-k">4a · Finding 1 — Regime Heat Control (22 Sites + 19 Controls)</div>
+          <div class="f1-sub">Land-use structure explains 89.3% of midday surface heat</div>
+        </div>
+
+        <div class="eta-strip">
+          <div class="eta-item">
+            <div class="el"><span>Land-use regime ANOVA (F = 59.6)</span><b>&eta;&sup2; = 89.3%</b></div>
+            <div class="eta-track"><div class="eta-fill" id="etaRegimeFill" style="width:89.3%"></div></div>
+          </div>
+          <div class="eta-item">
+            <div class="el"><span>Shortwave albedo ANOVA (F = 7.8)</span><b>&eta;&sup2; = 52.2%</b></div>
+            <div class="eta-track"><div class="eta-fill" id="etaAlbedoFill" style="width:52.2%"></div></div>
+          </div>
+        </div>
+
+        <div class="f1-svg-wrap">
+          <svg id="svgF1" viewBox="0 0 640 278" role="img" aria-label="Cohort midday Delta LST by land-use regime with live satellite scene tracker"></svg>
+        </div>
+
+        <div class="f1-foot">
+          Cohort means (&plusmn;1 SD) across all 536 QC-clean observations. The diamond beacon at bottom tracks the live satellite scene on the left—watch clear-cuts plunge from bare heat (+11.6&nbsp;&deg;C) toward closed forest (0.0&nbsp;&deg;C) while pasture and turf remain pinned warm.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM ROW: 3 CLEAN SINGLE-PURPOSE COHORT PROOF PANELS (FINDINGS 2, 3, AND 4) -->
+  <section class="proof-grid">
+    <!-- FINDING 2: GREEN-PARITY ILLUSION -->
+    <article class="proof-card">
+      <div>
+        <div class="pc-k">4b · Finding 2 — Green-Parity Illusion</div>
+        <div class="pc-t">Same Greenness, +2.8–3.3 &deg;C Hotter</div>
+        <div class="pc-stat">NDVI R&sup2; drops 0.862 &rarr; 0.529 inside green band (n = 323)</div>
+        <svg id="svgF2" viewBox="0 0 360 244" role="img" aria-label="Green-parity illusion comparing NDVI, Delta LST, and 2024 drought spike across green regimes"></svg>
+      </div>
+      <p class="pc-cap">
+        Inside NDVI 0.72–0.88, turf (+4.38&nbsp;&deg;C, Welch p = 0.011) and pasture (+3.83&nbsp;&deg;C, p = 0.025) stay ~3&nbsp;&deg;C hotter than regen (+1.04&nbsp;&deg;C), are thermally identical to each other (p = 0.634), and spike <strong>2&times; harder in the 2024 drought</strong>.
+      </p>
+    </article>
+
+    <!-- FINDING 3: STAGGERED RECOVERY LAG -->
+    <article class="proof-card">
+      <div>
+        <div class="pc-k">4c · Finding 3 — Staggered Recovery Lag</div>
+        <div class="pc-t">Cooling &amp; Texture Lag Greenness</div>
+        <div class="pc-stat">&tau;<sub>NDVI</sub> = 2.4 yr &rarr; &tau;<sub>&Delta;LST</sub> = 3.0 yr &rarr; &tau;<sub>&sigma;T</sub> = 7.6 yr</div>
+        <svg id="svgF3" viewBox="0 0 360 244" role="img" aria-label="Normalized exponential recovery curves showing NDVI recovering fastest, cooling second, and spatial texture 3x slower"></svg>
+      </div>
+      <p class="pc-cap">
+        Aligned across all 5 natural hardwood clear-cuts (Yr 0 shock +9.99&nbsp;&deg;C): leaf greenness rebounds first (R&sup2; = 0.74), cooling trails behind (R&sup2; = 0.69), and 3D thermal texture &sigma;<sub>T</sub> lags <strong>3.2&times; slower</strong> (R&sup2; = 0.50).
+      </p>
+    </article>
+
+    <!-- FINDING 4: PINE PARITY & STRUCTURAL COST -->
+    <article class="proof-card">
+      <div>
+        <div class="pc-k">4d · Finding 4 — Pine Parity &amp; Cost</div>
+        <div class="pc-t">Uniform Monoculture Flattens Canopy Texture</div>
+        <div class="pc-stat">Pine +1.21 &deg;C (p = 0.76) · Albedo 0.134 · &sigma;<sub>T</sub> 0.23 &deg;C</div>
+        <svg id="svgF4" viewBox="0 0 360 244" role="img" aria-label="Comparison of natural regeneration, pine plantation, and mature hardwood across heat, albedo, and spatial thermal texture"></svg>
+      </div>
+      <p class="pc-cap">
+        By Yr 6–9+, planted loblolly pine matches natural regen cooling—after a harsher +13.2&nbsp;&deg;C clear-cut shock—via dense canopy transpiration <em>despite</em> darker needles (albedo 0.134 vs. 0.176), while cutting spatial thermal texture &sigma;<sub>T</sub> by <strong>&minus;44%</strong> (0.23 vs. 0.41&nbsp;&deg;C).
+      </p>
+    </article>
+  </section>
+
+  <!-- Quiet collapsible cohort summary table -->
+  <div class="foot-bar">
+    <details id="tbData"><summary>View cohort summary table</summary></details>
+    <span class="t-small">Landsat 8/9 C2 L2 · June–August medians · 22 focal + 19 control polygons (WRS-2 Path 15/16 Row 34)</span>
+  </div>
+</figure>
+
+<script src="../../data/piedmont_diverging_trajectories.js"></script>
+<script src="../../data/piedmont_fig3_charts.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const DATA = window.PIEDMONT_TRAJECTORIES;
+  const CH   = window.PIEDMONT_FIG3_CHARTS;
+  const YEARS = [2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+
+  const VIK = ["#222762","#1a427c","#1b6c9c","#609bba","#acc9db","#ece3dd","#e2b7a0","#cf8b65","#ba5e2a","#8f2b1b","#610c0c"];
+
+  const root = document.documentElement;
+  const isDark = () => root.dataset.theme === "dark";
+  const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, txt) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+
+  function pal() {
+    const d = isDark();
+    return {
+      ctrl:   d ? "#3e89ad" : "#1e526b",
+      regen:  d ? "#4ec97b" : "#2c8c52",
+      pine:   d ? "#b2df4a" : "#7fa424",
+      past:   d ? "#f5a64b" : "#d97f24",
+      turf:   d ? "#e07a3b" : "#b8551f",
+      hot:    d ? "#eb5e5e" : "#b83232",
+      sigma:  d ? "#de79c4" : "#9e3b85",
+      ink:    css("--ink"),
+      text:   css("--text"),
+      muted:  css("--muted"),
+      rule:   css("--rule"),
+      paper:  css("--paper"),
+      tint:   css("--tint"),
+    };
+  }
+
+  function hexToRgb(h) { return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)]; }
+  const VIK_LUT = new Uint8ClampedArray(256 * 3);
+  (function buildVikLUT() {
+    const stops = VIK.map(hexToRgb);
+    const n = stops.length - 1;
+    for (let i = 0; i < 256; i++) {
+      const x = (i / 255) * n;
+      const k = Math.min(Math.floor(x), n - 1);
+      const f = x - k;
+      VIK_LUT[i * 3]     = Math.round(stops[k][0] + (stops[k + 1][0] - stops[k][0]) * f);
+      VIK_LUT[i * 3 + 1] = Math.round(stops[k][1] + (stops[k + 1][1] - stops[k][1]) * f);
+      VIK_LUT[i * 3 + 2] = Math.round(stops[k][2] + (stops[k + 1][2] - stops[k][2]) * f);
+    }
+  })();
+  document.getElementById("vikGrad").style.background =
+    "linear-gradient(90deg, " + VIK.map((c, i) => `${c} ${(i / (VIK.length - 1) * 100).toFixed(1)}%`).join(", ") + ")";
+
+  const state = {
+    regenId: "cumberland_regen",
+    mapFocus: "regen",
+    yearIdx: 5,        // start on 2018 clearcut shock
+    splitFrac: 0.50,
+    playing: true,
+    lastTs: 0,
+    accumMs: 0,
+    draggingSplit: false,
+  };
+
+  const imgCache = new Map();
+  function activeMapSiteId() {
+    return state.mapFocus === "regen" ? state.regenId : state.mapFocus;
+  }
+  function rowFor(siteId, yr) {
+    const arr = DATA.sites[siteId].annual;
+    return arr.find((r) => r.year === yr) || arr[0];
+  }
+  function nearestImageryYear(siteId, yr) {
+    const avail = Object.keys(DATA.imagery.frames[siteId] || {}).map(Number);
+    if (!avail.length) return yr;
+    let best = avail[0], bestD = Math.abs(avail[0] - yr);
+    for (const a of avail) {
+      const d = Math.abs(a - yr);
+      if (d < bestD) { best = a; bestD = d; }
+    }
+    return best;
+  }
+  function loadImg(relPath, onReady) {
+    if (!relPath) return null;
+    const url = "../../data/imagery/" + relPath;
+    if (imgCache.has(url)) {
+      const im = imgCache.get(url);
+      return im.complete && im.naturalWidth > 0 ? im : null;
+    }
+    const im = new Image();
+    im.onload = () => { if (onReady) onReady(); };
+    im.src = url;
+    imgCache.set(url, im);
+    return null;
+  }
+  function preloadSite(siteId) {
+    const frames = DATA.imagery.frames[siteId] || {};
+    Object.values(frames).forEach((f) => { loadImg(f.rgb); loadImg(f.thm); });
+  }
+
+  /* =========================================================
+     LEFT PANEL: INTERACTIVE SPLIT-SCREEN RGB / THERMAL CURTAIN
+     ========================================================= */
+  const offThm = document.createElement("canvas");
+  const offCtx = offThm.getContext("2d", { willReadFrequently: true });
+  function colorizeThermal(img) {
+    if (offThm.width !== img.naturalWidth || offThm.height !== img.naturalHeight) {
+      offThm.width = img.naturalWidth;
+      offThm.height = img.naturalHeight;
+    }
+    offCtx.drawImage(img, 0, 0);
+    const id = offCtx.getImageData(0, 0, offThm.width, offThm.height);
+    const px = id.data;
+    for (let i = 0; i < px.length; i += 4) {
+      const o = px[i] * 3;
+      px[i]     = VIK_LUT[o];
+      px[i + 1] = VIK_LUT[o + 1];
+      px[i + 2] = VIK_LUT[o + 2];
+      px[i + 3] = 255;
+    }
+    offCtx.putImageData(id, 0, 0);
+  }
+
+  function drawParcelBox(ctx, bb, lat, lon, halfM, size, dashed, label) {
+    const [minx, miny, maxx, maxy] = bb;
+    const dlat = halfM / 111320.0;
+    const dlon = halfM / (111320.0 * Math.cos(lat * Math.PI / 180));
+    const x0 = ((lon - dlon - minx) / (maxx - minx)) * size;
+    const x1 = ((lon + dlon - minx) / (maxx - minx)) * size;
+    const y0 = ((maxy - (lat + dlat)) / (maxy - miny)) * size;
+    const y1 = ((maxy - (lat - dlat)) / (maxy - miny)) * size;
+
+    ctx.save();
+    ctx.strokeStyle = "rgba(0,0,0,0.65)";
+    ctx.lineWidth = 3.2;
+    if (dashed) ctx.setLineDash([5, 4]);
+    ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    ctx.setLineDash([]);
+
+    ctx.font = 'italic 12px "EB Garamond", Georgia, serif';
+    const tw = ctx.measureText(label).width;
+    const lx = Math.max(6, Math.min(size - tw - 12, x0));
+    const ly = dashed ? (y1 + 15 < size - 4 ? y1 + 15 : y0 - 5) : (y0 > 20 ? y0 - 5 : y1 + 15);
+    ctx.fillStyle = "rgba(0,0,0,0.64)";
+    ctx.fillRect(lx - 3, ly - 11, tw + 6, 14);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(label, lx, ly);
+    ctx.restore();
+  }
+
+  function renderSplitMap() {
+    const wrap = document.getElementById("splitWrap");
+    const canvas = document.getElementById("splitCanvas");
+    const size = Math.max(200, Math.floor(wrap.clientWidth));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(size * dpr) || canvas.height !== Math.round(size * dpr)) {
+      canvas.width = Math.round(size * dpr);
+      canvas.height = Math.round(size * dpr);
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = css("--tint");
+    ctx.fillRect(0, 0, size, size);
+
+    const sid = activeMapSiteId();
+    const site = DATA.sites[sid];
+    const yr = YEARS[state.yearIdx];
+    const imgYr = nearestImageryYear(sid, yr);
+    const pair = (DATA.imagery.frames[sid] || {})[String(imgYr)] || {};
+    const rgbImg = loadImg(pair.rgb, renderSplitMap);
+    const thmImg = loadImg(pair.thm, renderSplitMap);
+    const splitX = Math.round(state.splitFrac * size);
+
+    ctx.imageSmoothingEnabled = false;
+    if (rgbImg) {
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, splitX, size); ctx.clip();
+      ctx.drawImage(rgbImg, 0, 0, size, size); ctx.restore();
+    }
+    if (thmImg) {
+      colorizeThermal(thmImg);
+      ctx.save(); ctx.beginPath(); ctx.rect(splitX, 0, size - splitX, size); ctx.clip();
+      ctx.drawImage(offThm, 0, 0, size, size); ctx.restore();
+    }
+
+    const bb = DATA.imagery.bboxes[sid];
+    if (bb) {
+      const pLab = sid === "morven_pasture" ? "pasture" : (sid === "farmington_turf" ? "irrigated turf" : "clearcut");
+      drawParcelBox(ctx, bb, site.lat, site.lon, site.half_m, size, false, pLab);
+      drawParcelBox(ctx, bb, site.ctrl_lat, site.ctrl_lon, site.half_m, size, true, "control forest");
+    }
+
+    // Divider line + handle
+    ctx.strokeStyle = "rgba(0,0,0,0.55)";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, size); ctx.stroke();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, size); ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "rgba(0,0,0,0.65)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(splitX, size * 0.5, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#1f1f1f";
+    ctx.font = '11px "Inter", sans-serif';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("↔", splitX, size * 0.5 + 0.5);
+    ctx.restore();
+
+    const row = rowFor(sid, imgYr);
+    const titleShort = sid === "cumberland_regen" ? "cumberland sf #5" : (sid === "appomattox_regen" ? "appomattox sf #3" : (sid === "morven_pasture" ? "morven pasture" : "farmington turf"));
+    document.getElementById("mapTitle").textContent = `${titleShort} · ${imgYr}`;
+    document.getElementById("imgMeta").textContent = `Scene ${row.rep_date} · ΔLST ${row.delta_lst_c >= 0 ? "+" : ""}${row.delta_lst_c.toFixed(1)} °C · NDVI ${row.ndvi.toFixed(2)} · σT ${row.sigma_t.toFixed(2)} °C`;
+  }
+
+  /* =========================================================
+     4a · FINDING 1: REGIME HEAT HIERARCHY + LIVE SCENE BEACON
+     ========================================================= */
+  function renderFinding1() {
+    const p = pal();
+    document.getElementById("etaRegimeFill").style.background = p.ink;
+    document.getElementById("etaAlbedoFill").style.background = p.muted;
+
+    const svg = document.getElementById("svgF1");
+    svg.innerHTML = "";
+
+    const x0 = 176, x1 = 592, yTop = 10, rowH = 27.5;
+    const sx = (v) => x0 + ((v - (-1.0)) / 17.0) * (x1 - x0); // -1C to +16C
+
+    // Grid lines
+    [0, 4, 8, 12, 16].forEach((t) => {
+      const gx = sx(t);
+      svg.appendChild(el("line", {
+        x1: gx, y1: yTop, x2: gx, y2: yTop + 8.3 * rowH,
+        stroke: t === 0 ? p.ctrl : p.rule,
+        "stroke-width": t === 0 ? 1.2 : 0.9,
+        "stroke-dasharray": t === 0 ? "3 3" : "none"
+      }));
+      svg.appendChild(el("text", {
+        x: gx, y: yTop + 8.3 * rowH + 14, "text-anchor": "middle",
+        fill: p.muted, "font-size": 10
+      }, (t > 0 ? "+" : "") + t + "°C"));
+    });
+    svg.appendChild(el("text", {
+      x: (x0 + x1) / 2, y: 271, "text-anchor": "middle",
+      fill: p.muted, "font-size": 9.5, "letter-spacing": "0.08em"
+    }, "MIDDAY SURFACE TEMPERATURE ANOMALY VS. MATURE FOREST (ΔLST)"));
+
+    const rows = [
+      { key: "mature_control",      lbl: "Mature hardwood (n=19)",   mean: 0.00,  sd: 0.00, col: p.ctrl,  hollow: true },
+      { key: "natural_regen_late",  lbl: "Natural regen Yr 6–9+",    mean: 1.04,  sd: 0.74, col: p.regen },
+      { key: "pine_plantation_late",lbl: "Pine plantation Yr 6–9+",  mean: 1.21,  sd: 0.90, col: p.pine },
+      { key: "unirrigated_pasture", lbl: "Permanent pasture (n=5)",  mean: 3.83,  sd: 1.87, col: p.past },
+      { key: "irrigated_turf",      lbl: "Irrigated turf (n=4)",     mean: 4.38,  sd: 1.42, col: p.turf },
+      { key: "fresh_clearcut",      lbl: "Fresh clear-cut (Yr 0)",   mean: 11.60, sd: 3.43, col: p.hot },
+      { key: "cleared_impervious",  lbl: "Urban / impervious",       mean: 12.35, sd: 1.22, col: p.hot },
+    ];
+
+    rows.forEach((r, i) => {
+      const cy = yTop + 14 + i * rowH;
+      // Subtle guide rule
+      svg.appendChild(el("line", { x1: x0, y1: cy, x2: x1, y2: cy, stroke: p.rule, "stroke-width": 0.6, opacity: 0.6 }));
+      // Left regime label
+      svg.appendChild(el("text", {
+        x: x0 - 10, y: cy + 3.5, "text-anchor": "end",
+        fill: p.ink, "font-size": 11, "font-weight": (i === 0 || i === 1 || i === 4 || i === 5) ? 500 : 400
+      }, r.lbl));
+
+      // ±1 SD whisker
+      if (r.sd > 0) {
+        const lo = Math.max(-0.8, r.mean - r.sd);
+        const hi = Math.min(15.8, r.mean + r.sd);
+        svg.appendChild(el("line", { x1: sx(lo), y1: cy, x2: sx(hi), y2: cy, stroke: r.col, "stroke-width": 2.4, opacity: 0.42 }));
+        svg.appendChild(el("line", { x1: sx(lo), y1: cy - 3.5, x2: sx(lo), y2: cy + 3.5, stroke: r.col, "stroke-width": 1.3, opacity: 0.65 }));
+        svg.appendChild(el("line", { x1: sx(hi), y1: cy - 3.5, x2: sx(hi), y2: cy + 3.5, stroke: r.col, "stroke-width": 1.3, opacity: 0.65 }));
+      }
+      // Mean dot
+      svg.appendChild(el("circle", {
+        cx: sx(r.mean), cy, r: 5.2,
+        fill: r.hollow ? p.paper : r.col,
+        stroke: r.col, "stroke-width": r.hollow ? 2.2 : 1.5
+      }));
+      // Value label right of whisker
+      const labelX = sx(Math.min(15.6, r.mean + r.sd)) + 7;
+      svg.appendChild(el("text", {
+        x: Math.min(x1 + 38, labelX), y: cy + 3.5,
+        fill: p.ink, "font-size": 10.5, "font-weight": 500
+      }, (r.mean > 0 ? "+" : "") + r.mean.toFixed(2) + "°"));
+    });
+
+    // Dedicated bottom track: Live Satellite Scene Beacon (zero hairball!)
+    const sid = activeMapSiteId();
+    const yr = YEARS[state.yearIdx];
+    const row = rowFor(sid, yr);
+    const liveVal = Math.max(-0.9, Math.min(15.8, row.delta_lst_c));
+    const ly = yTop + 16 + 7.25 * rowH;
+
+    svg.appendChild(el("line", { x1: 4, y1: ly - 15, x2: x1 + 40, y2: ly - 15, stroke: p.rule, "stroke-width": 1, "stroke-dasharray": "2 2" }));
+    const shortMap = sid === "cumberland_regen" ? "Live: Cumberland" : (sid === "appomattox_regen" ? "Live: Appomattox" : (sid === "morven_pasture" ? "Live: Morven Past." : "Live: Farmington"));
+    svg.appendChild(el("text", {
+      x: x0 - 10, y: ly + 3.5, "text-anchor": "end",
+      fill: p.ink, "font-size": 11, "font-weight": 600
+    }, `${shortMap} (${yr})`));
+
+    // Track bar from 0 to liveVal
+    const bx = sx(liveVal);
+    svg.appendChild(el("line", { x1: sx(0), y1: ly, x2: bx, y2: ly, stroke: p.ink, "stroke-width": 2.4, opacity: 0.78 }));
+    // Diamond beacon
+    svg.appendChild(el("polygon", {
+      points: `${bx},${ly - 6.5} ${bx + 6.5},${ly} ${bx},${ly + 6.5} ${bx - 6.5},${ly}`,
+      fill: p.ink, stroke: p.paper, "stroke-width": 1.4
+    }));
+    const txtRight = bx < x1 - 48;
+    svg.appendChild(el("text", {
+      x: txtRight ? bx + 10 : bx - 10, y: ly + 3.5,
+      "text-anchor": txtRight ? "start" : "end",
+      fill: p.ink, "font-size": 10.5, "font-weight": 600
+    }, (row.delta_lst_c >= 0 ? "+" : "") + row.delta_lst_c.toFixed(1) + "°C"));
+  }
+
+  /* =========================================================
+     4b · FINDING 2: GREEN-PARITY ILLUSION (NDVI vs ΔLST + 2024 DROUGHT)
+     ========================================================= */
+  function renderFinding2() {
+    const p = pal();
+    const svg = document.getElementById("svgF2");
+    svg.innerHTML = "";
+
+    // Top half: 4 green regimes showing nearly flat NDVI vs huge ΔLST jump
+    const groups = [
+      { lbl: "Mature",   ndvi: 0.87, dlst: 0.00, dr: 0.00, col: p.ctrl },
+      { lbl: "Regen",    ndvi: 0.86, dlst: 1.04, dr: 0.52, col: p.regen },
+      { lbl: "Pasture",  ndvi: 0.79, dlst: 3.83, dr: 0.90, col: p.past },
+      { lbl: "Turf",     ndvi: 0.76, dlst: 4.38, dr: 0.98, col: p.turf },
+    ];
+
+    const x0 = 36, x1 = 348;
+    const colW = (x1 - x0) / 4;
+
+    // Band 1: NDVI strip (y = 10..56) — generous clearance between title and bar labels
+    svg.appendChild(el("text", { x: 4, y: 11, fill: p.muted, "font-size": 8.8, "font-weight": 600, "letter-spacing": "0.06em" }, "SUMMER NDVI (ALL LOOK GREEN: 0.76–0.87)"));
+    groups.forEach((g, i) => {
+      const cx = x0 + colW * (i + 0.5);
+      const bw = 42;
+      const h = (g.ndvi / 1.0) * 22;
+      svg.appendChild(el("rect", { x: cx - bw / 2, y: 54 - h, width: bw, height: h, fill: p.regen, opacity: 0.24 + 0.1 * (3 - i) }));
+      svg.appendChild(el("rect", { x: cx - bw / 2, y: 54 - h, width: bw, height: 2, fill: p.regen }));
+      svg.appendChild(el("text", { x: cx, y: 54 - h - 5, "text-anchor": "middle", fill: p.ink, "font-size": 9.3, "font-weight": 500 }, g.ndvi.toFixed(2)));
+    });
+    svg.appendChild(el("line", { x1: x0 - 4, y1: 54, x2: x1, y2: 54, stroke: p.rule, "stroke-width": 0.9 }));
+
+    // Band 2: Midday ΔLST bars (y = 70..168) — clean header on left, penalty badge on right
+    svg.appendChild(el("text", { x: 4, y: 71, fill: p.muted, "font-size": 8.8, "font-weight": 600, "letter-spacing": "0.06em" }, "MIDDAY HEAT (ΔLST °C)"));
+    svg.appendChild(el("text", { x: x1, y: 71, "text-anchor": "end", fill: p.turf, "font-size": 9, "font-weight": 600 }, "+2.8–3.3°C penalty vs. regen"));
+    const yBase = 160, yTop = 88;
+    const syH = (v) => yBase - (v / 5.2) * (yBase - yTop);
+    [0, 2, 4].forEach((v) => {
+      svg.appendChild(el("line", { x1: x0 - 4, y1: syH(v), x2: x1, y2: syH(v), stroke: p.rule, "stroke-width": 0.8 }));
+      svg.appendChild(el("text", { x: x0 - 8, y: syH(v) + 3, "text-anchor": "end", fill: p.muted, "font-size": 9 }, (v > 0 ? "+" : "") + v + "°"));
+    });
+    groups.forEach((g, i) => {
+      const cx = x0 + colW * (i + 0.5);
+      const bw = 42;
+      const yVal = syH(g.dlst);
+      const bh = Math.max(2.5, yBase - yVal);
+      svg.appendChild(el("rect", { x: cx - bw / 2, y: yBase - bh, width: bw, height: bh, fill: g.col, opacity: 0.9 }));
+      svg.appendChild(el("text", { x: cx, y: yBase - bh - 5, "text-anchor": "middle", fill: p.ink, "font-size": 9.8, "font-weight": 600 }, (g.dlst > 0 ? "+" : "") + g.dlst.toFixed(2) + "°"));
+      svg.appendChild(el("text", { x: cx, y: yBase + 13, "text-anchor": "middle", fill: p.ink, "font-size": 9.8, "font-weight": 500 }, g.lbl));
+    });
+
+    // Band 3: 2024 Drought Spike mini-bar strip (y = 186..240)
+    svg.appendChild(el("line", { x1: 4, y1: 182, x2: x1, y2: 182, stroke: p.rule, "stroke-width": 0.9 }));
+    svg.appendChild(el("text", { x: 4, y: 195, fill: p.muted, "font-size": 8.8, "font-weight": 600, "letter-spacing": "0.06em" }, "2024 SUMMER DROUGHT HEAT JUMP (2× ON GRASS)"));
+    const dItems = [
+      { lbl: "Regen +0.52°C",   v: 0.52, col: p.regen, y: 211 },
+      { lbl: "Pasture +0.90°C", v: 0.90, col: p.past,  y: 225 },
+      { lbl: "Turf +0.98°C",    v: 0.98, col: p.turf,  y: 239 },
+    ];
+    dItems.forEach((d) => {
+      const bx0 = 96, maxW = 198;
+      svg.appendChild(el("text", { x: 90, y: d.y, "text-anchor": "end", fill: p.ink, "font-size": 9.5 }, d.lbl.split(" ")[0]));
+      const w = (d.v / 1.15) * maxW;
+      svg.appendChild(el("rect", { x: bx0, y: d.y - 7.5, width: w, height: 8, fill: d.col, opacity: 0.88 }));
+      svg.appendChild(el("text", { x: bx0 + w + 5, y: d.y, fill: p.ink, "font-size": 9.5, "font-weight": 600 }, d.lbl.split(" ")[1]));
+    });
+  }
+
+  /* =========================================================
+     4c · FINDING 3: STAGGERED RECOVERY LAG (2.4 -> 3.0 -> 7.6 YR)
+     ========================================================= */
+  function renderFinding3() {
+    const p = pal();
+    const svg = document.getElementById("svgF3");
+    svg.innerHTML = "";
+
+    const x0 = 38, x1 = 348, y0 = 18, y1 = 204;
+    const sx = (t) => x0 + (t / 9.5) * (x1 - x0); // Yr 0 .. 9.5
+    const sy = (frac) => y1 - frac * (y1 - y0);   // 0 = mature baseline, 1 = Yr 0 peak shock
+
+    // Grid
+    [0, 0.5, 1.0].forEach((v) => {
+      svg.appendChild(el("line", { x1: x0, y1: sy(v), x2: x1, y2: sy(v), stroke: p.rule, "stroke-width": 0.9 }));
+      svg.appendChild(el("text", { x: x0 - 6, y: sy(v) + 3, "text-anchor": "end", fill: p.muted, "font-size": 9.5 }, Math.round(v * 100) + "%"));
+    });
+
+    // 1/e (36.8% shock remaining = 63.2% recovered) horizontal threshold line
+    const yTau = sy(Math.exp(-1));
+    svg.appendChild(el("line", { x1: x0, y1: yTau, x2: x1, y2: yTau, stroke: p.muted, "stroke-width": 1, "stroke-dasharray": "3 3" }));
+    svg.appendChild(el("text", { x: x1, y: yTau + 11, "text-anchor": "end", fill: p.muted, stroke: p.tint, "stroke-width": 3.5, "paint-order": "stroke", "font-size": 8.5, "font-style": "italic" }, "1/e threshold (63% recovered)"));
+
+    [0, 2, 4, 6, 8].forEach((yr) => {
+      svg.appendChild(el("text", { x: sx(yr), y: y1 + 14, "text-anchor": "middle", fill: p.muted, "font-size": 9.5 }, "Yr " + yr));
+    });
+    svg.appendChild(el("text", { x: (x0 + x1) / 2, y: 235, "text-anchor": "middle", fill: p.muted, "font-size": 9, "letter-spacing": "0.07em" }, "YEARS SINCE HARVEST (NORMALIZED SHOCK)"));
+
+    // Plot faint cohort mean dots from CH.year_chronosequence.natural_regen
+    const seq = (CH && CH.year_chronosequence && CH.year_chronosequence.natural_regen) || [];
+    const post = seq.filter((r) => r.t_rel >= 0 && r.t_rel <= 9);
+    const r0 = post.find((r) => r.t_rel === 0);
+    if (r0) {
+      const ndviBase = 0.884, dlstBase = 0.0, sigBase = 0.25;
+      post.forEach((r) => {
+        const fNdvi = Math.max(0, Math.min(1.06, (ndviBase - r.ndvi_mean) / (ndviBase - r0.ndvi_mean)));
+        const fDlst = Math.max(0, Math.min(1.06, (r.dlst_mean - dlstBase) / (r0.dlst_mean - dlstBase)));
+        const fSig  = Math.max(0, Math.min(1.08, (r.sigma_t_mean - sigBase) / (1.36 - sigBase)));
+        svg.appendChild(el("circle", { cx: sx(r.t_rel), cy: sy(fNdvi), r: 2.3, fill: p.regen, opacity: 0.45 }));
+        svg.appendChild(el("circle", { cx: sx(r.t_rel), cy: sy(fDlst), r: 2.3, fill: p.past,  opacity: 0.45 }));
+        svg.appendChild(el("circle", { cx: sx(r.t_rel), cy: sy(fSig),  r: 2.3, fill: p.sigma, opacity: 0.45 }));
+      });
+    }
+
+    // 3 Smooth Exponential Recovery Curves + τ intersection dots
+    const curves = [
+      { lbl: "NDVI (τ = 2.4 yr)",      tau: 2.4, col: p.regen },
+      { lbl: "ΔLST (τ = 3.0 yr)",      tau: 3.0, col: p.past },
+      { lbl: "Texture σT (τ = 7.6 yr)", tau: 7.6, col: p.sigma },
+    ];
+    curves.forEach((c) => {
+      let d = "";
+      for (let t = 0; t <= 9.25; t += 0.25) {
+        d += (t === 0 ? "M " : " L ") + `${sx(t).toFixed(1)} ${sy(Math.exp(-t / c.tau)).toFixed(1)}`;
+      }
+      svg.appendChild(el("path", { d, fill: "none", stroke: c.col, "stroke-width": 2.4 }));
+      // Tau crossing dot on 1/e line
+      svg.appendChild(el("circle", { cx: sx(c.tau), cy: yTau, r: 4, fill: c.col, stroke: p.paper, "stroke-width": 1.4 }));
+    });
+
+    // Sync vertical hairline with live satellite year if viewing a clear-cut site post-harvest
+    if (state.mapFocus === "regen") {
+      const site = DATA.sites[state.regenId];
+      const rel = YEARS[state.yearIdx] - site.cut_year;
+      if (rel >= 0 && rel <= 9) {
+        const hx = sx(rel);
+        svg.appendChild(el("line", { x1: hx, y1: y0, x2: hx, y2: y1, stroke: p.ink, "stroke-width": 1.2, opacity: 0.65 }));
+        svg.appendChild(el("text", { x: Math.min(x1 - 16, hx + 4), y: y0 + 10, fill: p.ink, "font-size": 9, "font-weight": 600 }, "Yr +" + rel));
+      }
+    }
+
+    // Crisp legend top-right
+    curves.forEach((c, i) => {
+      const ly = y0 + 8 + i * 14;
+      svg.appendChild(el("line", { x1: 205, y1: ly, x2: 220, y2: ly, stroke: c.col, "stroke-width": 2.6 }));
+      svg.appendChild(el("text", { x: 225, y: ly + 3.2, fill: p.ink, "font-size": 9.5, "font-weight": 500 }, c.lbl));
+    });
+  }
+
+  /* =========================================================
+     4d · FINDING 4: PINE PARITY & STRUCTURAL TEXTURE COST
+     ========================================================= */
+  function renderFinding4() {
+    const p = pal();
+    const svg = document.getElementById("svgF4");
+    svg.innerHTML = "";
+
+    const x0 = 96, x1 = 336;
+    const metrics = [
+      {
+        title: "MIDDAY HEAT (ΔLST, YR 6–9+)",
+        badge: "Near parity (p = 0.76)",
+        badgeCol: p.muted,
+        min: 0, max: 2.2, ctrl: 0.00, ctrlLbl: "Ctrl 0.0°",
+        regen: 1.04, pine: 1.21, fmt: (v) => "+" + v.toFixed(2) + "°C",
+        y: 26
+      },
+      {
+        title: "SURFACE ALBEDO (REFLECTIVITY)",
+        badge: "Darker needles (−0.029)",
+        badgeCol: p.pine,
+        min: 0.10, max: 0.21, ctrl: 0.160, ctrlLbl: "Ctrl 0.160",
+        regen: 0.176, pine: 0.134, fmt: (v) => v.toFixed(3),
+        y: 102
+      },
+      {
+        title: "SPATIAL THERMAL TEXTURE (σT)",
+        badge: "−44% flattened canopy",
+        badgeCol: p.sigma,
+        min: 0.0, max: 0.56, ctrl: 0.41, ctrlLbl: "Ctrl 0.41°",
+        regen: 0.41, pine: 0.23, fmt: (v) => v.toFixed(2) + "°C",
+        y: 178
+      }
+    ];
+
+    metrics.forEach((m) => {
+      const sx = (v) => x0 + ((v - m.min) / (m.max - m.min)) * (x1 - x0);
+      // Section header
+      svg.appendChild(el("text", { x: 4, y: m.y - 10, fill: p.muted, "font-size": 8.8, "font-weight": 600, "letter-spacing": "0.06em" }, m.title));
+      svg.appendChild(el("text", { x: x1 + 14, y: m.y - 10, "text-anchor": "end", fill: m.badgeCol, "font-size": 8.8, "font-weight": 600 }, m.badge));
+
+      // Mature hardwood vertical reference dashed line
+      const cx = sx(m.ctrl);
+      svg.appendChild(el("line", { x1: cx, y1: m.y - 2, x2: cx, y2: m.y + 34, stroke: p.ctrl, "stroke-width": 1.2, "stroke-dasharray": "3 2" }));
+      svg.appendChild(el("text", { x: cx + (cx > x1 - 45 ? -4 : 4), y: m.y + 42, "text-anchor": cx > x1 - 45 ? "end" : "start", fill: p.ctrl, "font-size": 8.5, "font-weight": 500 }, m.ctrlLbl));
+
+      // Natural Regen bar
+      const wR = Math.max(4, sx(m.regen) - x0);
+      svg.appendChild(el("text", { x: x0 - 7, y: m.y + 9, "text-anchor": "end", fill: p.ink, "font-size": 10 }, "Natural regen"));
+      svg.appendChild(el("rect", { x: x0, y: m.y, width: wR, height: 11, fill: p.regen, opacity: 0.9 }));
+      svg.appendChild(el("text", { x: x0 + wR + 5, y: m.y + 9, fill: p.ink, "font-size": 9.8, "font-weight": 600 }, m.fmt(m.regen)));
+
+      // Pine Plantation bar
+      const wP = Math.max(4, sx(m.pine) - x0);
+      svg.appendChild(el("text", { x: x0 - 7, y: m.y + 26, "text-anchor": "end", fill: p.ink, "font-size": 10 }, "Pine plantation"));
+      svg.appendChild(el("rect", { x: x0, y: m.y + 17, width: wP, height: 11, fill: p.pine, opacity: 0.92 }));
+      svg.appendChild(el("text", { x: x0 + wP + 5, y: m.y + 26, fill: p.ink, "font-size": 9.8, "font-weight": 600 }, m.fmt(m.pine)));
+    });
+  }
+
+  function buildTable() {
+    const det = document.getElementById("tbData");
+    const head = ["Regime", "Sites", "Obs", "Mean NDVI", "Mean Albedo", "Mean ΔLST (°C)", "SD (°C)", "Spatial σT (°C)"];
+    const rows = (CH.regime_summary || []).map((r) => [
+      r.label, r.n_sites, r.n_obs,
+      r.ndvi_mean.toFixed(3), r.albedo_mean.toFixed(4),
+      (r.dlst_mean >= 0 ? "+" : "") + r.dlst_mean.toFixed(2),
+      r.dlst_between_sd.toFixed(2), r.sigma_t_mean.toFixed(2)
+    ]);
+    det.innerHTML = `<summary>View cohort summary table</summary><div class="tablewrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+
+  function renderAll() {
+    document.getElementById("yearSlider").value = String(state.yearIdx);
+    document.getElementById("yearRead").textContent = String(YEARS[state.yearIdx]);
+    renderSplitMap();
+    renderFinding1();
+    renderFinding2();
+    renderFinding3();
+    renderFinding4();
+  }
+
+  function setYearIdx(idx, pause) {
+    state.yearIdx = Math.max(0, Math.min(YEARS.length - 1, idx));
+    if (pause && state.playing) {
+      state.playing = false;
+      document.getElementById("playBtn").textContent = "Play";
+    }
+    renderAll();
+  }
+
+  function tick(ts) {
+    if (!state.lastTs) state.lastTs = ts;
+    const dt = Math.min(80, ts - state.lastTs);
+    state.lastTs = ts;
+    if (state.playing) {
+      state.accumMs += dt;
+      const hold = state.yearIdx === YEARS.length - 1 ? 1500 : 1000;
+      if (state.accumMs >= hold) {
+        state.accumMs -= hold;
+        state.yearIdx = state.yearIdx >= YEARS.length - 1 ? 0 : state.yearIdx + 1;
+        renderAll();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- interactions ---------- */
+  const splitWrap = document.getElementById("splitWrap");
+  function updateSplit(clientX) {
+    const rect = splitWrap.getBoundingClientRect();
+    state.splitFrac = Math.min(0.95, Math.max(0.05, (clientX - rect.left) / rect.width));
+    renderSplitMap();
+  }
+  splitWrap.addEventListener("pointerdown", (e) => {
+    state.draggingSplit = true;
+    splitWrap.setPointerCapture(e.pointerId);
+    updateSplit(e.clientX);
+  });
+  splitWrap.addEventListener("pointermove", (e) => { if (state.draggingSplit) updateSplit(e.clientX); });
+  splitWrap.addEventListener("pointerup", () => { state.draggingSplit = false; });
+
+  const playBtn = document.getElementById("playBtn");
+  playBtn.addEventListener("click", () => {
+    state.playing = !state.playing;
+    playBtn.textContent = state.playing ? "Pause" : "Play";
+    state.lastTs = 0; state.accumMs = 0;
+  });
+
+  document.getElementById("yearSlider").addEventListener("input", (e) => setYearIdx(Number(e.target.value), true));
+
+  document.getElementById("regenSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    state.regenId = b.dataset.r;
+    document.querySelectorAll("#regenSeg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    preloadSite(state.regenId);
+    renderAll();
+  });
+
+  document.getElementById("mapSiteSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    state.mapFocus = b.dataset.s;
+    document.querySelectorAll("#mapSiteSeg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    preloadSite(activeMapSiteId());
+    renderAll();
+  });
+
+  const themeBtn = document.getElementById("themeBtn");
+  const qt = new URLSearchParams(window.location.search).get("theme");
+  root.dataset.theme = (qt === "dark" || qt === "light") ? qt : "light";
+  function syncTheme() { themeBtn.textContent = isDark() ? "White page" : "Black page"; }
+  themeBtn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    syncTheme();
+    renderAll();
+  });
+  syncTheme();
+
+  let rz;
+  window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderAll, 120); });
+
+  preloadSite("cumberland_regen");
+  preloadSite("morven_pasture");
+  preloadSite("farmington_turf");
+  buildTable();
+  renderAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderAll);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

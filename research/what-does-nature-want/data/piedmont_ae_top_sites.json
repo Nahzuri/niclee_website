@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "region": "Central Virginia Piedmont (EPA Level III Ecoregion 45, 2 UTM 17N AEF Tiles: 13,422 km^2 footprint)",
+    "years": "2017-2025",
+    "resolution_m": 10,
+    "tau_mag": 0.04078,
+    "min_patch_px": 100,
+    "summary_counts": {
+      "total_piedmont_px": 80026709,
+      "active_px": 38347225,
+      "collar_active_px": 5213120
+    },
+    "overview_geotiff": "01_WhatNatureWants/data/piedmont_ae_recovery_map.tif",
+    "overview_png": "01_WhatNatureWants/data/piedmont_ae_recovery_map.png",
+    "overview_utm17n_bbox": [
+      663840.0,
+      4096000.0,
+      745760.0,
+      4259840.0
+    ]
+  },
+  "top_5_positive_recovery": [
+    {
+      "tile": "south_cumb",
+      "comp_id": 3551,
+      "n_pixels_10m": 110,
+      "area_ha": 1.1,
+      "mean_score": 0.6821,
+      "mean_cos_dir": 0.7705,
+      "mean_beta_mag": 0.05826,
+      "mean_cos_ctrl25": 0.8861,
+      "utm_x": 723171.6,
+      "utm_y": 4144840.0,
+      "lat": 37.4235,
+      "lon": -78.47794,
+      "landsat": {
+        "ndvi_2017": 0.79,
+        "ndvi_2025": 0.89,
+        "ndvi_shift_17_25": 0.1,
+        "dlst_2017_c": 1.06,
+        "dlst_2025_c": 0.49,
+        "dlst_shift_17_25_c": -0.57,
+        "winter_ndvi_2025": 0.344,
+        "phenology_hint": "deciduous_hardwood"
+      }
+    },
+    {
+      "tile": "south_cumb",
+      "comp_id": 2029,
+      "n_pixels_10m": 1599,
+      "area_ha": 15.99,
+      "mean_score": 0.6655,
+      "mean_cos_dir": 0.87,
+      "mean_beta_mag": 0.0961,
+      "mean_cos_ctrl25": 0.7749,
+      "utm_x": 673377.3,
+      "utm_y": 4158616.2,
+      "lat": 37.55827,
+      "lon": -79.03707,
+      "landsat": {
+        "ndvi_2017": 0.395,
+        "ndvi_2025": 0.897,
+        "ndvi_shift_17_25": 0.502,
+        "dlst_2017_c": 10.21,
+        "dlst_2025_c": 0.64,
+        "dlst_shift_17_25_c": -9.57,
+        "winter_ndvi_2025": 0.602,
+        "phenology_hint": "deciduous_hardwood"
+      }
+    },
+    {
+      "tile": "south_cumb",
+      "comp_id": 5563,
+      "n_pixels_10m": 302,
+      "area_ha": 3.02,
+      "mean_score": 0.6614,
+      "mean_cos_dir": 0.7344,
+      "mean_beta_mag": 0.04757,
+      "mean_cos_ctrl25": 0.9018,
+      "utm_x": 666585.7,
+      "utm_y": 4127140.6,
+      "lat": 37.27596,
+      "lon": -79.12103,
+      "landsat": {
+        "ndvi_2017": 0.776,
+        "ndvi_2025": 0.866,
+        "ndvi_shift_17_25": 0.09,
+        "dlst_2017_c": -1.9,
+        "dlst_2025_c": -2.63,
+        "dlst_shift_17_25_c": -0.73,
+        "winter_ndvi_2025": 0.41,
+        "phenology_hint": "deciduous_hardwood"
+      }
+    },
+    {
+      "tile": "north_cville",
+      "comp_id": 619,
+      "n_pixels_10m": 894,
+      "area_ha": 8.94,
+      "mean_score": 0.6498,
+      "mean_cos_dir": 0.806,
+      "mean_beta_mag": 0.09235,
+      "mean_cos_ctrl25": 0.8168,
+      "utm_x": 724277.3,
+      "utm_y": 4192178.0,
+      "lat": 37.84949,
+      "lon": -78.45092,
+      "landsat": {
+        "ndvi_2017": 0.605,
+        "ndvi_2025": 0.873,
+        "ndvi_shift_17_25": 0.268,
+        "dlst_2017_c": 8.34,
+        "dlst_2025_c": -0.31,
+        "dlst_shift_17_25_c": -8.65,
+        "winter_ndvi_2025": 0.675,
+        "phenology_hint": "mixed_or_grass"
+      }
+    },
+    {
+      "tile": "south_cumb",
+      "comp_id": 7887,
+      "n_pixels_10m": 784,
+      "area_ha": 7.84,
+      "mean_score": 0.6494,
+      "mean_cos_dir": 0.7442,
+      "mean_beta_mag": 0.07574,
+      "mean_cos_ctrl25": 0.8759,
+      "utm_x": 701247.4,
+      "utm_y": 4109853.3,
+      "lat": 37.1134,
+      "lon": -78.73498,
+      "landsat": {
+        "ndvi_2017": 0.567,
+        "ndvi_2025": 0.9,
+        "ndvi_shift_17_25": 0.333,
+        "dlst_2017_c": 6.77,
+        "dlst_2025_c": -1.19,
+        "dlst_shift_17_25_c": -7.96,
+        "winter_ndvi_2025": 0.496,
+        "phenology_hint": "deciduous_hardwood"
+      }
+    }
+  ],
+  "top_5_negative_divergence": [
+    {
+      "tile": "south_cumb",
+      "comp_id": 18135,
+      "n_pixels_10m": 1769,
+      "area_ha": 17.69,
+      "mean_score": -0.7751,
+      "mean_cos_dir": -0.7751,
+      "mean_beta_mag": 0.07321,
+      "mean_cos_ctrl25": 0.5258,
+      "utm_x": 742000.5,
+      "utm_y": 4126086.1,
+      "lat": 37.24991,
+      "lon": -78.27148,
+      "landsat": {
+        "ndvi_2017": 0.877,
+        "ndvi_2025": 0.5,
+        "ndvi_shift_17_25": -0.377,
+        "dlst_2017_c": -0.56,
+        "dlst_2025_c": 11.89,
+        "dlst_shift_17_25_c": 12.45,
+        "winter_ndvi_2025": 0.845,
+        "phenology_hint": "evergreen_or_pine"
+      }
+    },
+    {
+      "tile": "south_cumb",
+      "comp_id": 23422,
+      "n_pixels_10m": 3289,
+      "area_ha": 32.89,
+      "mean_score": -0.7472,
+      "mean_cos_dir": -0.7472,
+      "mean_beta_mag": 0.07453,
+      "mean_cos_ctrl25": 0.4736,
+      "utm_x": 675862.5,
+      "utm_y": 4105556.9,
+      "lat": 37.07981,
+      "lon": -79.02152,
+      "landsat": {
+        "ndvi_2017": 0.872,
+        "ndvi_2025": 0.414,
+        "ndvi_shift_17_25": -0.458,
+        "dlst_2017_c": -2.32,
+        "dlst_2025_c": 16.3,
+        "dlst_shift_17_25_c": 18.62,
+        "winter_ndvi_2025": 0.428,
+        "phenology_hint": "deciduous_hardwood"
+      }
+    },
+    {
+      "tile": "north_cville",
+      "comp_id": 2353,
+      "n_pixels_10m": 6288,
+      "area_ha": 62.88,
+      "mean_score": -0.7387,
+      "mean_cos_dir": -0.7387,
+      "mean_beta_mag": 0.08023,
+      "mean_cos_ctrl25": 0.5142,
+      "utm_x": 723240.1,
+      "utm_y": 4198208.4,
+      "lat": 37.90404,
+      "lon": -78.46084,
+      "landsat": {
+        "ndvi_2017": 0.881,
+        "ndvi_2025": 0.86,
+        "ndvi_shift_17_25": -0.021,
+        "dlst_2017_c": 0.0,
+        "dlst_2025_c": 0.01,
+        "dlst_shift_17_25_c": 0.01,
+        "winter_ndvi_2025": 0.558,
+        "phenology_hint": "deciduous_hardwood"
+      }
+    },
+    {
+      "tile": "south_cumb",
+      "comp_id": 20068,
+      "n_pixels_10m": 3018,
+      "area_ha": 30.18,
+      "mean_score": -0.7294,
+      "mean_cos_dir": -0.7294,
+      "mean_beta_mag": 0.11265,
+      "mean_cos_ctrl25": 0.5676,
+      "utm_x": 744010.5,
+      "utm_y": 4118921.4,
+      "lat": 37.18488,
+      "lon": -78.25119,
+      "landsat": {
+        "ndvi_2017": 0.889,
+        "ndvi_2025": 0.436,
+        "ndvi_shift_17_25": -0.453,
+        "dlst_2017_c": -1.27,
+        "dlst_2025_c": 12.93,
+        "dlst_shift_17_25_c": 14.2,
+        "winter_ndvi_2025": 0.271,
+        "phenology_hint": "deciduous_hardwood"
+      }
+    },
+    {
+      "tile": "south_cumb",
+      "comp_id": 26148,
+      "n_pixels_10m": 1273,
+      "area_ha": 12.73,
+      "mean_score": -0.7293,
+      "mean_cos_dir": -0.7293,
+      "mean_beta_mag": 0.11576,
+      "mean_cos_ctrl25": 0.5964,
+      "utm_x": 744992.2,
+      "utm_y": 4096151.3,
+      "lat": 36.97961,
+      "lon": -78.24757,
+      "landsat": {
+        "ndvi_2017": 0.884,
+        "ndvi_2025": 0.632,
+        "ndvi_shift_17_25": -0.252,
+        "dlst_2017_c": 0.03,
+        "dlst_2025_c": 11.35,
+        "dlst_shift_17_25_c": 11.32,
+        "winter_ndvi_2025": 0.311,
+        "phenology_hint": "deciduous_hardwood"
+      }
+    }
+  ]
+}

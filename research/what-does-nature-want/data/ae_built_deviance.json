@@ -1,0 +1,227 @@
+{
+  "distance_bands": [
+    {
+      "band": "15\u2013100 m",
+      "total_km2": 2653.5,
+      "pos_km2": 45.7,
+      "neg_km2": 265.0,
+      "pos_pct": 1.72,
+      "neg_pct": 9.99,
+      "net_ratio": 0.17
+    },
+    {
+      "band": "100\u2013500 m",
+      "total_km2": 7140.2,
+      "pos_km2": 297.9,
+      "neg_km2": 932.6,
+      "pos_pct": 4.17,
+      "neg_pct": 13.06,
+      "net_ratio": 0.32
+    },
+    {
+      "band": "500\u20132000 m",
+      "total_km2": 2756.3,
+      "pos_km2": 176.2,
+      "neg_km2": 437.7,
+      "pos_pct": 6.39,
+      "neg_pct": 15.88,
+      "net_ratio": 0.4
+    },
+    {
+      "band": "> 2000 m",
+      "total_km2": 143.1,
+      "pos_km2": 4.0,
+      "neg_km2": 8.0,
+      "pos_pct": 2.78,
+      "neg_pct": 5.59,
+      "net_ratio": 0.5
+    }
+  ],
+  "positive_sites": [
+    {
+      "id": "ba_pos_1",
+      "rank": 1,
+      "tile": "south_cumb",
+      "comp_id": 3261,
+      "n_pixels_10m": 149,
+      "area_ha": 1.49,
+      "mean_score": 0.666,
+      "mean_cos_dir": 0.8446,
+      "mean_beta_mag": 0.08056,
+      "mean_cos_ctrl25": 0.7936,
+      "utm_x": 703515.1,
+      "utm_y": 4120991.2,
+      "lat": 37.21323,
+      "lon": -78.70644,
+      "landsat": {
+        "ndvi_2017": 0.425,
+        "ndvi_2025": 0.891,
+        "ndvi_shift_17_25": 0.466,
+        "dlst_2017_c": 6.67,
+        "dlst_2025_c": -0.22,
+        "dlst_shift_17_25_c": -6.89,
+        "winter_ndvi_2025": 0.506,
+        "phenology_hint": "deciduous_hardwood"
+      },
+      "geocode": {
+        "county": "Charlotte County",
+        "locality": "",
+        "display": "Charlotte County, Virginia, United States"
+      },
+      "img_bam": "../../data/ae_built_deviance/ba_pos_1_bam.png",
+      "img_vanimo": "../../data/ae_built_deviance/ba_pos_1_vanimo.png",
+      "img_2017_rgb": "../../data/ae_built_deviance/ba_pos_1_2017_rgb.png",
+      "img_2025_rgb": "../../data/ae_built_deviance/ba_pos_1_2025_rgb.png",
+      "rgb_source_2017": "landsat-c2-l2 (2017-06-10)",
+      "rgb_source_2025": "sentinel-2-l2a (2025-09-19)"
+    },
+    {
+      "id": "ba_pos_2",
+      "rank": 2,
+      "tile": "south_cumb",
+      "comp_id": 1645,
+      "n_pixels_10m": 344,
+      "area_ha": 3.44,
+      "mean_score": 0.6562,
+      "mean_cos_dir": 0.8326,
+      "mean_beta_mag": 0.09679,
+      "mean_cos_ctrl25": 0.7907,
+      "utm_x": 733550.0,
+      "utm_y": 4142090.0,
+      "lat": 37.39618,
+      "lon": -78.36163,
+      "landsat": {
+        "ndvi_2017": 0.667,
+        "ndvi_2025": 0.858,
+        "ndvi_shift_17_25": 0.191,
+        "dlst_2017_c": 7.6,
+        "dlst_2025_c": -3.75,
+        "dlst_shift_17_25_c": -11.35,
+        "winter_ndvi_2025": 0.528,
+        "phenology_hint": "deciduous_hardwood"
+      },
+      "geocode": {
+        "county": "Cumberland County",
+        "locality": "",
+        "display": "Cumberland County, Virginia, United States"
+      },
+      "img_bam": "../../data/ae_built_deviance/ba_pos_2_bam.png",
+      "img_vanimo": "../../data/ae_built_deviance/ba_pos_2_vanimo.png",
+      "img_2017_rgb": "../../data/ae_built_deviance/ba_pos_2_2017_rgb.png",
+      "img_2025_rgb": "../../data/ae_built_deviance/ba_pos_2_2025_rgb.png",
+      "rgb_source_2017": "sentinel-2-l2a (2017-05-29)",
+      "rgb_source_2025": "sentinel-2-l2a (2025-09-19)"
+    },
+    {
+      "id": "ba_pos_3",
+      "rank": 3,
+      "tile": "south_cumb",
+      "comp_id": 4556,
+      "n_pixels_10m": 213,
+      "area_ha": 2.13,
+      "mean_score": 0.6512,
+      "mean_cos_dir": 0.8044,
+      "mean_beta_mag": 0.08247,
+      "mean_cos_ctrl25": 0.8136,
+      "utm_x": 690420.7,
+      "utm_y": 4100970.3,
+      "lat": 37.03565,
+      "lon": -78.859,
+      "landsat": {
+        "ndvi_2017": 0.686,
+        "ndvi_2025": 0.863,
+        "ndvi_shift_17_25": 0.177,
+        "dlst_2017_c": 3.55,
+        "dlst_2025_c": -0.43,
+        "dlst_shift_17_25_c": -3.98,
+        "winter_ndvi_2025": 0.569,
+        "phenology_hint": "deciduous_hardwood"
+      },
+      "geocode": {
+        "county": "Charlotte County",
+        "locality": "",
+        "display": "Charlotte County, Virginia, United States"
+      },
+      "img_bam": "../../data/ae_built_deviance/ba_pos_3_bam.png",
+      "img_vanimo": "../../data/ae_built_deviance/ba_pos_3_vanimo.png",
+      "img_2017_rgb": "../../data/ae_built_deviance/ba_pos_3_2017_rgb.png",
+      "img_2025_rgb": "../../data/ae_built_deviance/ba_pos_3_2025_rgb.png",
+      "rgb_source_2017": "landsat-c2-l2 (2017-06-10)",
+      "rgb_source_2025": "sentinel-2-l2a (2025-09-19)"
+    },
+    {
+      "id": "ba_pos_4",
+      "rank": 4,
+      "tile": "south_cumb",
+      "comp_id": 792,
+      "n_pixels_10m": 165,
+      "area_ha": 1.65,
+      "mean_score": 0.646,
+      "mean_cos_dir": 0.7947,
+      "mean_beta_mag": 0.0725,
+      "mean_cos_ctrl25": 0.8171,
+      "utm_x": 673608.4,
+      "utm_y": 4158713.5,
+      "lat": 37.5591,
+      "lon": -79.03443,
+      "landsat": {
+        "ndvi_2017": 0.551,
+        "ndvi_2025": 0.866,
+        "ndvi_shift_17_25": 0.315,
+        "dlst_2017_c": 4.07,
+        "dlst_2025_c": 1.79,
+        "dlst_shift_17_25_c": -2.28,
+        "winter_ndvi_2025": 0.443,
+        "phenology_hint": "deciduous_hardwood"
+      },
+      "geocode": {
+        "county": "Amherst County",
+        "locality": "",
+        "display": "Amherst County, Virginia, United States"
+      },
+      "img_bam": "../../data/ae_built_deviance/ba_pos_4_bam.png",
+      "img_vanimo": "../../data/ae_built_deviance/ba_pos_4_vanimo.png",
+      "img_2017_rgb": "../../data/ae_built_deviance/ba_pos_4_2017_rgb.png",
+      "img_2025_rgb": "../../data/ae_built_deviance/ba_pos_4_2025_rgb.png",
+      "rgb_source_2017": "landsat-c2-l2 (2017-06-10)",
+      "rgb_source_2025": "sentinel-2-l2a (2025-09-19)"
+    },
+    {
+      "id": "ba_pos_5",
+      "rank": 5,
+      "tile": "south_cumb",
+      "comp_id": 943,
+      "n_pixels_10m": 170,
+      "area_ha": 1.7,
+      "mean_score": 0.6436,
+      "mean_cos_dir": 0.7629,
+      "mean_beta_mag": 0.07906,
+      "mean_cos_ctrl25": 0.8451,
+      "utm_x": 745614.3,
+      "utm_y": 4156109.9,
+      "lat": 37.51928,
+      "lon": -78.22081,
+      "landsat": {
+        "ndvi_2017": 0.808,
+        "ndvi_2025": 0.881,
+        "ndvi_shift_17_25": 0.073,
+        "dlst_2017_c": 6.09,
+        "dlst_2025_c": 1.28,
+        "dlst_shift_17_25_c": -4.81,
+        "winter_ndvi_2025": 0.533,
+        "phenology_hint": "deciduous_hardwood"
+      },
+      "geocode": {
+        "county": "Cumberland County",
+        "locality": "Cumberland",
+        "display": "Cumberland, Cumberland County, Virginia, 23040, United States"
+      },
+      "img_bam": "../../data/ae_built_deviance/ba_pos_5_bam.png",
+      "img_vanimo": "../../data/ae_built_deviance/ba_pos_5_vanimo.png",
+      "img_2017_rgb": "../../data/ae_built_deviance/ba_pos_5_2017_rgb.png",
+      "img_2025_rgb": "../../data/ae_built_deviance/ba_pos_5_2025_rgb.png",
+      "rgb_source_2017": "sentinel-2-l2a (2017-09-08)",
+      "rgb_source_2025": "sentinel-2-l2a (2025-09-19)"
+    }
+  ]
+}

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Does Nature Want? — White Paper 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@200;300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --ink-2: #4a4a4a;
+    --ink-3: #767676;
+    --rule: #e6e6e6;
+    --rule-strong: #111111;
+    --tint: #f8f8f6;
+    --cobalt: #225ba7;
+    --leaf: #2c8c52;
+    --orchid: #9e3b85;
+    --rust: #b83232;
+    --nav-bg: rgba(255, 255, 255, 0.94);
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+  }
+
+  html[data-theme="dark"] {
+    --paper: #0e0e0e;
+    --ink: #f3f3f3;
+    --ink-2: #b8b8b8;
+    --ink-3: #888888;
+    --rule: #252525;
+    --rule-strong: #f3f3f3;
+    --tint: #151515;
+    --cobalt: #5c9ce6;
+    --leaf: #4ec97b;
+    --orchid: #de79c4;
+    --rust: #eb5e5e;
+    --nav-bg: rgba(14, 14, 14, 0.94);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* ---------- Sticky Top Navigation ---------- */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0.78rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .nav-brand {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-family: var(--font-sans);
+    font-size: 0.61rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-decoration: none;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+  .nav-actions { display: flex; align-items: center; gap: 0.55rem; }
+
+  .btn {
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    padding: 0.42rem 0.74rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { border-color: var(--rule-strong); }
+
+  .progress-track { height: 1.5px; width: 100%; background: transparent; }
+  .progress-bar { height: 100%; width: 0%; background: var(--ink); transition: width 0.08s linear; }
+
+  /* ---------- Page Container & Hero ---------- */
+  .page {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+  .hero {
+    max-width: 960px;
+    margin: 0 auto 3.5rem;
+    padding-bottom: 2.2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 1.15rem;
+  }
+  h1.title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.55rem, 5.1vw, 4.05rem);
+    line-height: 1.07;
+    letter-spacing: -0.015em;
+    margin-bottom: 1rem;
+  }
+  .subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.22rem, 2.05vw, 1.48rem);
+    color: var(--ink-2);
+    line-height: 1.42;
+    max-width: 780px;
+    margin-bottom: 1.8rem;
+  }
+  .hero-note {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    max-width: 780px;
+  }
+  .hero-note p {
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    color: var(--ink-2);
+    line-height: 1.62;
+    margin-bottom: 0.75rem;
+  }
+  .hero-note a {
+    color: var(--cobalt);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+  }
+  .hero-note a:hover { opacity: 0.8; }
+  .hero-byline {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* ---------- Essay Sections & Two-Column Tufte Prose/Margin Grid ---------- */
+  .essay-section {
+    margin-bottom: 4.2rem;
+    scroll-margin-top: 84px;
+  }
+  .sec-head {
+    max-width: 960px;
+    margin: 0 auto 1.75rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .sec-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+    line-height: 1.16;
+  }
+  .sec-title .num {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-right: 0.8rem;
+    vertical-align: 0.22em;
+  }
+
+  .prose-grid {
+    max-width: 960px;
+    margin: 0 auto 2.2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+    gap: 2.2rem 3rem;
+    align-items: start;
+  }
+  .prose-col p {
+    font-size: 1.14rem;
+    line-height: 1.68;
+    margin-bottom: 1.18rem;
+    color: var(--ink);
+  }
+  .prose-col p:last-child { margin-bottom: 0; }
+  .prose-col strong, .prose-col b { font-weight: 600; }
+  .prose-col em { font-style: italic; }
+
+  /* ---------- Neel Nanda-Style Overview Box ---------- */
+  .overview-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+  .ov-block {
+    background: var(--tint);
+    border: 1px solid var(--rule);
+    border-left: 2.5px solid var(--rule-strong);
+    padding: 1.45rem 1.75rem;
+  }
+  .ov-h {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.9rem;
+  }
+  .ov-list {
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.78rem;
+  }
+  .ov-list li {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .ov-list li strong { font-weight: 600; }
+
+  /* ---------- Minimal Margin Sidenotes ---------- */
+  .margin-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    padding-top: 0.2rem;
+  }
+  .sidenote {
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    line-height: 1.56;
+    color: var(--ink-2);
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--rule);
+  }
+  .sidenote .sn-head {
+    display: block;
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.32rem;
+  }
+  .sidenote a { color: var(--cobalt); text-decoration: none; }
+  .sidenote a:hover { text-decoration: underline; }
+
+  /* ---------- Full-Bleed Clean Interactive Figure Plates ---------- */
+  .figure-plate {
+    margin: 2.6rem 0 2.8rem;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .figure-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.55rem;
+  }
+  .figure-kicker {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .figure-kicker .slash { color: var(--ink-3); margin: 0 0.35rem; font-weight: 300; }
+  .figure-lead {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    color: var(--ink-2);
+    max-width: 920px;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+  iframe.fig-iframe {
+    width: 100%;
+    border: none;
+    display: block;
+    background: transparent;
+    transition: height 0.16s ease;
+  }
+
+  /* ---------- Figure 6: 4-Panel Landscape Modification Grid ---------- */
+  .mod-quad {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0.8rem 0 1.4rem;
+  }
+  .mod-quad-card {
+    border: 1px solid var(--rule);
+    background: var(--tint);
+    display: flex;
+    flex-direction: column;
+  }
+  .mod-quad-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #ffffff;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  html[data-theme="dark"] .mod-quad-img { background: #141414; }
+  .mod-quad-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .mod-quad-meta { padding: 0.85rem 0.95rem 0.95rem; }
+  .mod-quad-meta .mq-t {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+    line-height: 1.2;
+  }
+  .mod-quad-meta .mq-d {
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    color: var(--ink-2);
+    line-height: 1.48;
+  }
+
+  /* ---------- Appendix Callout ---------- */
+  .appendix-callout {
+    max-width: 960px;
+    margin: 3rem auto 0;
+    padding: 1.5rem 1.8rem;
+    border: 1px solid var(--rule-strong);
+    background: var(--tint);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .appendix-callout h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.38rem;
+    margin-bottom: 0.28rem;
+  }
+  .appendix-callout p {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--ink-2);
+    max-width: 640px;
+    line-height: 1.5;
+  }
+  .appendix-callout .btn {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+    padding: 0.65rem 1.15rem;
+    font-size: 0.68rem;
+  }
+
+  /* ---------- References ---------- */
+  .refs-list {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-left: 1.35rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .refs-list li { margin-bottom: 0.5rem; }
+  .refs-list strong { color: var(--ink); font-weight: 500; }
+
+  .colophon {
+    max-width: 960px;
+    margin: 3.5rem auto 0;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 920px) {
+    .prose-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+    .mod-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .page { padding: 2.5rem 1.15rem 4rem; }
+    .nav-inner { padding: 0.7rem 1.15rem; }
+    .mod-quad { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">White Paper 01</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sec-overview">I. Overview</a></li>
+      <li><a href="#sec-energy">II. Energy &amp; Heat</a></li>
+      <li><a href="#sec-real">III. Real Landscapes</a></li>
+      <li><a href="#sec-stability">IV. Stability</a></li>
+      <li><a href="#sec-regional">V. Regional</a></li>
+      <li><a href="#sec-design">VI. Design Agency</a></li>
+      <li><a href="#sec-references">References</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn" href="../../../research.html">&larr; Research</a>
+      <a class="btn" href="paper-01-technical-appendix.html">Technical Appendix ↗</a>
+      <button class="btn" id="themeBtn" type="button">Black page</button>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar" style="width: 0%;"></div></div>
+</header>
+
+<main class="page" id="top">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="kicker">White Paper 01</div>
+    <h1 class="title">What does nature want?</h1>
+    <p class="subtitle">Can thermodynamic trajectories help us identify when ecosystems thrive or fail?</p>
+    <div class="hero-note">
+      <p>
+This is the first in a series of informal research projects where I explore working hypotheses related to how the built environment impacts ecosystems. The white paper is meant to be accessible to a general audience, but if you want to go deeper or replicate the methods I describe you can reference the <a href="paper-01-technical-appendix.html">technical appendix</a>. The results here represent a preliminary exploration rather than a fully validated report.
+      </p>
+      <div class="hero-byline">Nic Lee &middot; December 2026</div>
+    </div>
+  </section>
+
+  <!-- ==================== I. OVERVIEW ==================== -->
+  <section class="essay-section" id="sec-overview">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">I.</span>Overview</h2>
+    </div>
+
+    <div class="overview-wrap">
+      <div class="ov-block">
+        <div class="ov-h">Working Hypothesis</div>
+        <ul class="ov-list">
+          <li><strong>Ecosystems naturally organize to maximize energy capture:</strong> There is over a century of work in physics and ecology that shows how ecosystems tend to self-organize into arrangements that capture and use as much incoming solar energy as possible.</li>
+          <li><strong>More energy use means lower surface temperatures:</strong> Because that sunlight is being put to use by the ecosystem, less of it is radiated back as “wasted” heat. A mature ecosystem uses that energy to build biomass, cycle nutrients, and evaporate water, all of which cause surface temperatures to drop over a maturation period.</li>
+          <li><strong>Temperature deviations reveal hidden stress:</strong> If healthy development follows a predictable curve of falling surface temperature, then early signs of stress or degradation might be visible as the ecosystem running hotter than that curve would predict.</li>
+        </ul>
+      </div>
+
+      <div class="ov-block">
+        <div class="ov-h">Methods &amp; Key Takeaways</div>
+        <ul class="ov-list">
+          <li>I used 14 years of satellite data to examine surface temperatures for 22 sites near Charlottesville and measure their surface temperature relative to a mature forest baseline. This surface temperature differential was sufficient to distinguish between naturally regenerating clear-cut forest, pine plantations, pastures, and irrigated turf, with simpler and managed landscapes running hotter than natural recovery.</li>
+          <li>Surface temperature differential also captured information that was not observable using conventional metrics. Summer greenness values were nearly identical for mature forest, naturally regenerating forest, pasture, and irrigated turf, whereas surface temperature differential varied significantly.</li>
+          <li>Using a geospatial embedding layer, which compresses a massive amount of time-series satellite information, I ran a regional analysis to see what landscapes were structurally similar to (or different from) the recovering clear-cut sites.</li>
+          <li>This provided a way of classifying the broader region into six “trajectories”: clear-cut recovering, clear-cut not recovering, developing forest, simplifying forest, mature stable, and departure from mature. The classification groups align well with measured canopy structure, and generally show simplifying and non-recovering landscapes in closer proximity to cities, with much of the mature stable forests in the Shenandoah range. However, there are a few fun exceptions visible in the map!</li>
+          <li>Simplifying the map down only to regions that indicate ecosystems in recovery or loss, I restricted the area of interest to look at sites within 15–100&nbsp;m of built features. Unsurprisingly, most of the ecosystems close to human development are not thriving, but the map lets us analyze the exceptions where ecosystems are thriving in proximity to humans.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== II. ENERGY, STRUCTURE, AND HEAT ==================== -->
+  <section class="essay-section" id="sec-energy">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">II.</span>Energy, structure, and heat</h2>
+    </div>
+
+    <div class="prose-grid">
+      <div class="prose-col">
+        <p>In my experience, most people want to design and build in a way that has a positive impact, or at least minimizes negative impacts, on ecosystems. Some regulations are designed to minimize negative impacts, like limiting the clearing of mature forests for development. Others aim to create positive outcomes by providing targets for canopy cover and restoration areas. Unfortunately, it isn’t always obvious what positive and negative outcomes look like for something complex and slow-moving like an ecosystem. How do we know if that nearby forest is actually thriving or if it would benefit from thinning or management? Is that planted canopy resilient and thriving, or is it on the edge of collapse? I’m interested in finding generalizable signals that indicate whether a landscape is thriving or in decline, so that we can understand where the act of building results in robust, resilient ecosystems.</p>
+
+        <p>One of those potential signals is surface temperature. There is over a century of fascinating research on the physics of ecosystems and how it relates to the temperature of landscapes [Lotka, 1922; Odum &amp; Pinkerton, 1955; Schneider &amp; Kay, 1994]. To understand the general principles of why surface temperature can show us when ecosystems are thriving or struggling, we can run through a quick thought experiment.</p>
+
+        <p>Imagine a patch of bare soil in direct sunlight. That sunlight carries energy to the soil, the vast majority of which degrades and is radiated back as heat. In other words, not much work is being done with that energy. Now, if we introduce some plants onto that patch of soil, we have living organisms that capture and use some of that energy, and therefore less of the energy is “wasted” as heat. If we introduce even more plant species that occupy niches not filled by the original species, then even less wasted heat would escape. In simple terms, the complex ecosystem is able to organize solar energy into structure and physical processes rather than wasted heat [Schneider &amp; Kay, 1994] and therefore runs cooler compared to the patch of bare soil.</p>
+
+        <p>I’m going to refer to the difference between the plot’s land surface temperature (LST) and its temperature at maturity as its surface temperature differential (ΔLST). If we plot a curve representing ΔLST for our plot over time, we would see a consistent trend. When it starts with no ecosystem, the temperature is high, and then it drops as a complex ecosystem emerges to capture energy. Eventually, the curve will plateau at a stable surface temperature representing “maturity.” You can walk through these stages in Figure 1.</p>
+      </div>
+      <aside class="margin-col">
+        <div class="sidenote">
+          <span class="sn-head">Surface Temperature Differential (ΔLST)</span>
+Surface temperature differential, or ΔLST, is the term I’ll use here to refer to the difference between a landscape’s summertime surface temperature and the corresponding temperature of a nearby mature forest. The full derivation for this metric is in the <a href="paper-01-technical-appendix.html#app-thermodynamics">technical appendix</a>.
+        </div>
+      </aside>
+    </div>
+
+    <div class="figure-plate" id="fig-1">
+      <div class="figure-bar">
+        <span class="figure-kicker">Figure 1 <span class="slash">//</span> Surface Temperature Drops During Self-Organization</span>
+      </div>
+      <p class="figure-lead">
+        As a landscape develops and becomes more complex, we would expect more solar energy to be captured and put to use, resulting in lowering surface temperatures over time.
+      </p>
+      <iframe class="fig-iframe" src="../src/figures/fig01-v1.html" title="Figure 1: Surface Temperature Drops During Self-Organization" style="height: 740px;" loading="eager"></iframe>
+    </div>
+
+    <div class="prose-grid">
+      <div class="prose-col">
+        <p>If we knew the expected ΔLST curve for any ecosystem, then we would hypothesize that deviations from that curve could indicate perturbations to the ecosystem. When we see a clear-cut plot maintaining a high ΔLST, we would assume that it is not undergoing recovery. If ΔLST begins climbing in a mature forest, we would assume that it may be simplifying or degrading. Fortunately, there is a robust body of literature on measuring landscape surface temperatures using thermal cameras [Luvall &amp; Holbo, 1989], and there is even interesting work on predicting crop yields or pathogen presence using this method [Idso et al., 1977; Mahlein, 2016]. It’s important to remember that ΔLST is computed relative to an assumed baseline for our landscape of interest, so it’s not as simple as saying that “colder means better.” There certainly are also exceptions to this trend–a Kudzu monoculture might invade a complex landscape without noticably altering surface temperature just by capturing sunlight with high efficiency. However, I did find that ΔLST seems to be a surprisingly reliable indicator of landscape complexity, even when other conventional metrics prove unreliable.</p>
+      </div>
+      <aside class="margin-col"></aside>
+    </div>
+  </section>
+
+  <!-- ==================== III. READING REAL LANDSCAPES ==================== -->
+  <section class="essay-section" id="sec-real">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">III.</span>Reading Real Landscapes</h2>
+    </div>
+
+    <div class="prose-grid">
+      <div class="prose-col">
+        <p>To understand whether ΔLST can indicate whether ecosystems are thriving, stable, or in decline, I compiled 14 years of satellite data for 22 sites in the Piedmont region. These sites fell into seven categories including naturally regenerating forest, pine plantation, unirrigated pasture, and turfgrass, and they were each paired with a nearby mature hardwood stand to provide a baseline for ΔLST. I was looking for sites that had been clear-cut so that a clean trajectory of ΔLST could be observed for each site. Additional details on the derivation are in the <a href="paper-01-technical-appendix.html#app-piedmont" style="color:var(--cobalt);text-decoration:none;border-bottom:1px solid currentColor">technical appendix</a>, but I’ll walk through the findings here.</p>
+
+        <p>First, ΔLST strongly correlated with the type of landscape and its successional state, much more so than albedo or superficial greenness (NDVI). Landscape type and successional state captured 89.3% of ΔLST variance compared to 52.2% for albedo, meaning that active evapotranspiration impacts regional landscape surface temperature much more than surface brightness. It also means that just based on ΔLST, we can make a pretty good guess as to what kind of landscape we are looking at and what stage of growth it is currently in.</p>
+
+        <p>Second, plotting ΔLST each year after a clear-cut and comparing it to NDVI shows that surface temperature lags behind greenness during regrowth. This means that if we were just measuring how “leafed out” a forest appeared to be after a clear-cut, we may overestimate its developmental stage. The trend is even stronger if we look at how evenly distributed ΔLST is across the plot. I’ll call that metric spatial thermal heterogeneity (σ<sub>T</sub>), and it rebounds three times slower than superficial greenness.</p>
+
+        <p>Lastly, ΔLST highlights differences in landscape type and recovery that we wouldn’t be able to see at all using superficial greenness. Within the green-parity band (NDVI 0.72–0.88), NDVI was generally the same for mature forest, naturally regenerating forest, pasture, and irrigated turfgrass, while ΔLST varied by +4.38&nbsp;°C. The main takeaway here is that surface temperature differential provided a surprisingly reliable method of identifying landscape type and recovery stages.</p>
+
+        <p>Another interesting finding from this analysis is that irrigated turf and unirrigated pastures had quite similar ΔLST values. I expected irrigation to reduce ΔLST by increasing evapotranspiration, but that didn’t show up in the data. In fact, both irrigated turf and unirrigated pastures had massive spikes in ΔLST during the 2024 summer drought compared to naturally regenerating forest (about 2× the increase: +0.98 / +0.90&nbsp;°C vs. +0.52&nbsp;°C in the forest). This goes back to the working hypothesis that ΔLST spikes can indicate stress, and also that simplified ecosystems appear to deviate from their thermal baseline more rapidly under stress than more complex landscapes.</p>
+
+        <p>Figure 2 shows how this data looks over the 14-year analysis window. The standard RGB and  ΔLST visualizations are at the top for comparison. Note how the control forest stays consistent over time. One important caveat in the data is that planted loblolly pine plantations come very close to the ΔLST values of naturally recovering forests by years 6–9, which shows how relatively simple ecosystems can still rapidly reduce ΔLST. In this case, that reduction is most likely due to rapid canopy growth in a plantation coupled with conifers’ naturally vigorous evapotranspiration, but note that σ<sub>T</sub> for the measured pine plantations is still significantly lower than that of naturally regenerating forests, which just further emphasizes why it’s important to measure the signal’s heterogeneity alongside its magnitude.</p>
+      </div>
+      <aside class="margin-col">
+        <div class="sidenote">
+          <span class="sn-head">NDVI</span>
+          Normalized difference vegetation index is the difference between the amount of near-infrared light and red light reflected by a surface, normalized to the total amount of reflected infrared and red light. The underlying theory is that healthy vegetation reflects near-infrared light while absorbing red light, driving this value up. NDVI is widely used to identify vegetation presence in satellite images and approximate vegetation health and density.
+        </div>
+      </aside>
+    </div>
+
+    <div class="figure-plate" id="fig-2">
+      <div class="figure-bar">
+        <span class="figure-kicker">Figure 2 <span class="slash">//</span> Piedmont Surface Temperature Trajectories</span>
+      </div>
+      <p class="figure-lead">
+        Side-by-side 3.84 × 3.84 km true-color and surface temperature differential (ΔLST) scenes stepping across 14 summers, paired with cohort comparisons across all 22 Virginia Piedmont sites.
+      </p>
+      <iframe class="fig-iframe" src="../src/figures/fig02-v1.html" title="Figure 2: Piedmont Surface Temperature Trajectories" style="height: 1020px;" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- ==================== IV. STABILITY AND COMPLEXITY ==================== -->
+  <section class="essay-section" id="sec-stability">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">IV.</span>Stability and Complexity</h2>
+    </div>
+
+    <div class="prose-grid">
+      <div class="prose-col">
+        <p>It seems like surface temperature can help us understand where an ecosystem is in its development process, and I was curious to explore more about how perturbations in temperature might be able to act as early warning signs for disruptive events. Finding the right real-world data to test that hypothesis will require a more expansive research process than I’m applying here, but we can observe the same phenomenon in a simulated environment using a modification of Daisyworld.</p>
+
+        <p>This simulation can also help us understand what’s at play in the data from the previous section. Ecosystems don’t carry a central thermostat, so how does a self-stabilizing thermal signature emerge over time? More than a century ago, Alfred Lotka proposed evolution tends to favor biological configurations that capture and channel as much available energy flux as possible [Lotka, 1922]. Howard Odum and Richard Pinkerton refined this with the insight that open thermodynamic systems don’t maximize static mechanical efficiency, but instead optimize for maximum useful energy throughput (power) at intermediate efficiency [Odum &amp; Pinkerton, 1955]. They called this phenomenon the Maximum Power Principle, and it describes what’s happening in our patch of soil from the first section and our recovering ecosystems that we just analyzed.</p>
+
+        <p>Watson and Lovelock’s classic Daisyworld simulation was built to demonstrate that even simple systems consisting of two competing species can stabilize temperatures within a habitable window [Watson &amp; Lovelock, 1983]. In other words, interspecies competition, rather than cooperation, can create favorable outcomes for all species involved. Intuitively, we would assume that introducing more species to compete for resources is a primary mechanism through which the Maximum Power Principle proceeds. More species competing for resources in a shared system means we would expect less waste, but it also means there’s more redundancy if one species is disproportionately impacted by a disturbance. Therefore, we would expect a simulated environment with more biodiversity to more effectively capture available energy and stabilize against disturbances.</p>
+
+        <p>In Figure 3, I modified Daisyworld so that we can observe how maximum power and resilience relate to ecosystem complexity. First, I made it so that each simulated plant has an evapotranspiration process that cools its surroundings. Second, I’ve added the option to run simulations with 2, 5, or 12 species so you can see how biodiversity impacts function. If you run the simulation with 2 species and a constantly warming plot, eventually the simulated ecosystem collapses. However, with 12 species, the system reconfigures and stabilizes into a new steady state. We can see the rise to, fall from, and climb back up to this stable state by the amount of evapotranspiration on the plot, which in a real system would be observable as ΔLST.</p>
+
+        <p>You can run stage three of the simulation to see how a larger pool of species also allows for stability against simulated host-specific pathogens. Invasive opportunists, however, can quickly destabilize even a biodiverse ecosystem. It’s a simple model, but it shows us two trends that relate to the idea of maximum power and the working hypothesis that we can use temperature to understand how an ecosystem is trending:</p>
+
+        <p><strong>1. Deviations from a stable ecosystem configuration are observable in latent heat flux—set the map to “temp” and you can see changes in the surface temperature occur during departures from the steady states.</strong></p>
+
+        <p><strong>2. Biodiversity can improve an ecosystem’s resilience by allowing it to adapt to new stable states when threatened by a stressor.</strong></p>
+
+        <p>Again, it is not necessarily the magnitude of the cooling effect that matters here so much as how it changes over time. Thermodynamic signatures tell us the pace and direction of ecosystem development. Measuring where ΔLST falls along an assumed trajectory can tell us about an ecosystem’s stage of development, and measuring the magnitude of ΔLST fluctuations of ecosystems under stress can indicate their resilience.</p>
+      </div>
+      <aside class="margin-col"></aside>
+    </div>
+
+    <div class="figure-plate" id="fig-3">
+      <div class="figure-bar">
+        <span class="figure-kicker">Figure 3 <span class="slash">//</span> Multi-Species Daisyworld Sandbox</span>
+      </div>
+      <p class="figure-lead">
+        Step through all three simulation stages: (1) Classic 2-species Watson &amp; Lovelock baseline; (2) 56 × 56 m spatial evapotranspiration with Gaussian diffusion; and (3) Host-specific pathogen vs. aggressive invasive monoculture stress tests.
+      </p>
+      <iframe class="fig-iframe" src="../src/figures/fig03-v1.html" title="Figure 3: Multi-Species Daisyworld Sandbox" style="height: 1260px;" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- ==================== V. REGIONAL ANALYSIS ==================== -->
+  <section class="essay-section" id="sec-regional">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">V.</span>Regional Analysis</h2>
+    </div>
+
+    <div class="prose-grid">
+      <div class="prose-col">
+        <p>So far, we’ve examined how ΔLST can allow us to differentiate between landscape types and stages of development, and we’ve built some hypotheses from data and simulations as to what it can tell us about landscape complexity and resilience. Inspired by some recent work on characterizing forest restoration outcomes in Brazil using geospatial embeddings [Heiman et al., 2026], I wanted to see whether we could expand out the findings from the previous sections into a regional map that tells us where landscapes are developing, declining, or stable.</p>
+
+        <p>Geospatial embeddings like AlphaEarth or TESSERA are essentially compressed representations of vast amounts of time-series satellite data. They’re built by taking color, multispectral, and thermal images alongside text-based metadata that tell us what kind of features we might be looking at in satellite data across many years, and using machine learning processes to compress all of that data into an interpretable vector space. In this case, I’m using Google DeepMind’s 10 m, 64-dimensional AlphaEarth Foundations embeddings [Brown et al., 2025]. Geospatial embeddings are a powerful tool when we suspect there is an underlying signal at work, but it’s hard for us to say exactly what features cause that signal to emerge. Because the embedding layer contains so much information, we assume that landscapes that contain similar features in this “embedding space” are linked by an underlying ground truth representing similarities in landscape structure.</p>
+
+        <p>I began by subtracting out background climate and sensor drift across the 18 mature forest control sites from the previous analysis, and then used our previously identified sites in recovery to analyze in embedding space what other landscapes had similar features to our sites. From the data, I built out six mutually exclusive classes of ecosystem development: clear-cut recovering, clear-cut not recovering, developing forest, simplifying forest, mature stable, and departure from mature. You will notice that each of these is 1) an expected trajectory of ΔLST paired with 2) its anti-vector, or the opposite signal. If you want to download the data layers I built or replicate the method, full details are in the <a href="paper-01-technical-appendix.html#app-regional" style="color:var(--cobalt);text-decoration:none;border-bottom:1px solid currentColor">technical appendix</a>.</p>
+
+        <p>One important note here is that AlphaEarth contains 9 years of data and our analysis on recovering ecosystems covers 14, so I made sure that the landscapes that looked similar in embedding space to our reference ecosystems actually had consistent ΔLST trajectories over AlphaEarth’s window. Also, AlphaEarth is partially trained on thermal data, so it’s not as though the datasets are completely independent. The goal here isn’t to validate the previous findings, but rather to expand out from our 22 sites to a broader regional map.</p>
+
+        <p>From this data, we can see that searching only for clear-cut ecosystems would have missed the region’s largest active ascent—1,014.6&nbsp;km² of intact developing forest—which is nearly double the clear-cut recovery in the region (509.2&nbsp;km²). Similarly, the analysis isolates an 863&nbsp;ha area on the eastern side of the Shenandoah cooling by −5.7&nbsp;°C relative to Simmons Gap controls. Looking through time-series images of the site, you can see that this is due to the April 2016 Rocky Mount wildfire and subsequent regrowth. Using the anti-vector of our signal, higher slopes on the Blue Ridge show a warming trend from +4.64 to +5.75&nbsp;°C even while summer NDVI remained consistently high, indicating that some forest simplification may be occurring. While clear-cut recovery (V1, LOO cosine 0.84) and mature stability (V3, 0.72) are highly coherent, subtle mid-successional thickening (V2⊥) has lower cross-stand coherence (0.25), making direct Landsat thermal checks essential.</p>
+
+        <p>I also ran a 20,000-pixel regional PCA which confirmed that static terrain, canopy, river, and proximity variables each explain less than 3.3% of trajectory polarity individually (consistent with land-use legacy findings in [Foster et al., 2003]). In other words, you can’t predict where a landscape is heading from a static snapshot—you need a trajectory.</p>
+      </div>
+      <aside class="margin-col"></aside>
+    </div>
+
+    <div class="figure-plate" id="fig-4">
+      <div class="figure-bar">
+        <span class="figure-kicker">Figure 4 <span class="slash">//</span> Regional Classification of Forest Trajectories</span>
+      </div>
+      <p class="figure-lead">
+        Full-region six-category forest segmentation across Central Virginia. Click any category to isolate it on the map and in the graphs below.
+      </p>
+      <iframe class="fig-iframe" src="../src/figures/fig04-v1.html" title="Figure 4: Regional Classification of Forest Trajectories" style="height: 1060px;" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- ==================== VI. DESIGN AGENCY ==================== -->
+  <section class="essay-section" id="sec-design">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">VI.</span>Design Agency</h2>
+    </div>
+
+    <div class="prose-grid">
+      <div class="prose-col">
+        <p>If we can identify generalizable trajectories that indicate whether ecosystems are being reinforced or degraded, then we should be able to go a step further and identify what design strategies yield positive outcomes for nature. That is a much broader exploration than I can get to in one post, but I wanted to get started by constricting our previous analysis to regions where we wouldn’t typically expect to see thriving ecosystems—specifically areas that are close to the built environment. Merging 362,563 Overture Maps and OpenStreetMap building footprints across our area of interest, we can remap our previous signal based on proximity to built features and see a very clear trend. Beyond 2,000&nbsp;m from buildings, actively recovering land reaches half the footprint of actively losing land (0.50×, or roughly one-third of all changing landscapes). Within 500–2,000&nbsp;m, that ratio drops to 0.40×, and down to 0.32× within 100–500&nbsp;m. Finally, inside the 15–100&nbsp;m collar surrounding structures—the zone typically governed by site grading, lawns, and construction setbacks—the ratio falls nearly threefold to 0.17×: only 1.7% of total land (45.7&nbsp;km², or about 15% of actively changing parcels) shows a positive recovery trajectory, outnumbered nearly six-to-one by active loss (265.0&nbsp;km²). Some of that is likely due to Overture and OSM footprints capturing development that occurred between 2017 and 2025, so it’s not a strictly causal relationship.</p>
+
+        <p>It’s easy to misread that as human proximity inevitably blocking ecological self-organization. However, there is a powerful counter-signal in the data. 45.7&nbsp;km² of land within 15–100&nbsp;m of buildings shows a positive recovery trajectory. Inspecting the top five landscapes with this signal in Figure 5 shows parcels that are transitioning from exposed hot ground in 2017 to thriving canopies by 2025, shedding −2.28 to −11.35&nbsp;°C of midday surface heat. These landscape patches largely appear to be passive rural or exurban regrowth beside barns and homes—likely “abandoned” landscapes undergoing natural recovery.</p>
+
+        <p>If simply leaving land alone near buildings allows it to self-organize and start moving along its expected ΔLST trajectory, then the analysis exposes how much continuous external energy (mowing, grading, irrigation, drainage) conventional site management spends actively fighting ecological self-organization—producing landscapes (+4.38&nbsp;°C irrigated turf) that are both more energy-intensive and thermally degraded.</p>
+
+        <p>So if passive abandonment recovers “for free,” then why invest in active landscape interventions at all? My best answer to this is that if we abandon landscapes to pure neglect, they will most likely a) take decades to rebuild structure, b) risk capture by invasive monocultures, and c) fail to coexist with human circulation, drainage, and legibility. Rather than passive recovery, we should try to understand what actions designers can take to accelerate complex ecological organization.</p>
+      </div>
+      <aside class="margin-col"></aside>
+    </div>
+
+    <div class="figure-plate" id="fig-5">
+      <div class="figure-bar">
+        <span class="figure-kicker">Figure 5 <span class="slash">//</span> Built-Adjacency Regional Highlight</span>
+      </div>
+      <p class="figure-lead">
+        Areas distant from structures (&gt;100 m) are reduced to 18% opacity so the 2,653.5 km² built-adjacent collar stands out clearly across the entire 164 × 82 km region. Pink reveals dominant canopy loss near settlement corridors (265.0 km²), punctuated by vivid green pockets of active built-adjacent recovery (45.7 km²). Click any numbered marker (#1–#5) to inspect it below.
+      </p>
+      <iframe class="fig-iframe" src="../src/figures/fig05-v1.html" title="Figure 5: Built-Adjacency Regional Highlight" style="height: 1120px;" loading="lazy"></iframe>
+    </div>
+
+    <div class="prose-grid">
+      <div class="prose-col">
+        <p>How does design practice enter into this? Thermal trajectories are just one signal that may tell us whether ecosystems impacted by design are getting what they “want.” By building out additional quantitative methods, we can begin looking at historical design practices and identifying where various design strategies have yielded positive outcomes. Ideally, we would even be able to simulate outcomes prior to construction, with the ultimate goal of modifying degraded landscapes in a way that nudges them towards positive self-organization. One challenge here is bridging the scale mismatch between parcel-level construction (0.1–100&nbsp;ha) and multi-decadal ecological succession [Cumming et al., 2006]. However, we can begin by thinking about levers that have the potential to jump-start ecological self-organization during the design process.</p>
+
+        <p>Sculpting the topography of a site determines where the energy carried by water will be routed to. Depending on that topography, that energy may either assist an ecosystem in self-organization, or be diverted for other purposes. Similarly, we can input energy into a landscape directly through the planting process. Planting saplings and seedlings on a site is an act of energy subsidization, and research on dense planting strategies like Miyawaki forests [Miyawaki, 1999] and applied nucleation [Corbin &amp; Holl, 2012] indicates that the strategies we apply to planting can have a significant impact on an ecosystem’s rate of self-organization. Beyond shaping the land and plants, creating structural elements invariably alters patterns of runoff and shade on a site, and creates surface areas that can be occupied by vegetation. If we know the various levers we can pull to modify the self-organization process of an ecosystem on a building site, and we know the trajectory that would indicate the empowerment of that ecosystem, then we can consider a future where assisting in the self-organization of ecosystems is an explicit goal of the design process.</p>
+      </div>
+      <aside class="margin-col"></aside>
+    </div>
+
+    <!-- FIGURE 6: LANDSCAPE MODIFICATION STRATEGIES -->
+    <div class="figure-plate" id="fig-6">
+      <div class="figure-bar">
+        <span class="figure-kicker">Figure 6 <span class="slash">//</span> Landscape Modification Strategies</span>
+      </div>
+      <p class="figure-lead">
+        Four physical strategies for turning passive built-adjacent regrowth into deliberate design agency—starting from a flat stripped parcel, reshaping terrain and hydrology, seeding multi-strata canopy, and inserting porous shade and shelter structures.
+      </p>
+      <div class="mod-quad">
+        <article class="mod-quad-card">
+          <div class="mod-quad-img"><img src="assets/figures/fig01_b_panel1_baseline.png" alt="Flat graded bare baseline parcel"></div>
+          <div class="mod-quad-meta">
+            <h3 class="mq-t">Baseline</h3>
+            <p class="mq-d">Compacted, unbuffered substrate sheds rainfall and radiates incoming solar flux directly as sensible heat.</p>
+          </div>
+        </article>
+        <article class="mod-quad-card">
+          <div class="mod-quad-img"><img src="assets/figures/fig01_b_panel2_topography.png" alt="Sculpted topographic swales and moisture channels"></div>
+          <div class="mod-quad-meta">
+            <h3 class="mq-t">Topography</h3>
+            <p class="mq-d">Re-contoured swales and micro-basins capture runoff, banking root-zone moisture for pioneer colonization.</p>
+          </div>
+        </article>
+        <article class="mod-quad-card">
+          <div class="mod-quad-img"><img src="assets/figures/fig01_b_panel3_planting.png" alt="Multi-species planted canopy succession"></div>
+          <div class="mod-quad-meta">
+            <h3 class="mq-t">Planting</h3>
+            <p class="mq-d">Dense multi-species nucleation accelerates vertical structure, latent heat cycling, and microclimate buffering.</p>
+          </div>
+        </article>
+        <article class="mod-quad-card">
+          <div class="mod-quad-img"><img src="assets/figures/fig01_b_panel4_microclimate.png" alt="Porous windbreak and shade screen structures"></div>
+          <div class="mod-quad-meta">
+            <h3 class="mq-t">Structure</h3>
+            <p class="mq-d">Minimal slatted screens and relief walls cut solar load and wind stress, sheltering establishing crowns in their lee.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="prose-grid" style="margin-top:2rem">
+      <div class="prose-col">
+        <p>As designers gain access to increasingly powerful computational tools, we may be able to couple the design process with iterative satellite forecasting [Dietze et al., 2018] so that every site intervention can be evaluated against an explicit counterfactual trajectory: <strong>what would the ecosystems on this parcel have done without intervention, and did our design process empower or degrade those ecosystems?</strong> That can help shift post-occupancy ecological performance from a checklist of constraints into a falsifiable physical forecast that is continually verified by public data. However, the analysis here also exposes the boundary of using a single thermodynamic axis. Both Daisyworld with an invasive monoculture and the Piedmont loblolly pine parity show that surface cooling alone does not perfectly distinguish a biologically impoverished monoculture from a structurally complex native ecosystem [Jørgensen, 2006]. In subsequent posts, I will expand this analysis into more of a multi-signal diagnostic and look at additional signals that can help us identify where ecosystems are thriving and degrading. I will also dive deeper into what methods can allow designers to build towards positive outcomes for landscapes, and why we should even care about that goal in the first place.</p>
+      </div>
+      <aside class="margin-col"></aside>
+    </div>
+
+    <div class="appendix-callout">
+      <div class="ac-text">
+        <h3>Technical Appendix, Statistical Proofs &amp; Downloadable Data</h3>
+        <p>Inspect complete derivations, systems architecture diagrams, 10-seed &amp; 8-seed Daisyworld ensembles, 22-site ANOVA and Welch t-test tables, AlphaEarth Gram–Schmidt methods, QA caveats, and reproducible data packages.</p>
+      </div>
+      <a class="btn" href="paper-01-technical-appendix.html">Open Technical Appendix ↗</a>
+    </div>
+  </section>
+
+  <!-- ==================== REFERENCES ==================== -->
+  <section class="essay-section" id="sec-references">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="num">VII.</span>References</h2>
+    </div>
+    <ol class="refs-list">
+      <li><strong>Lotka, A. J. (1922).</strong> “Contribution to the Energetics of Evolution.” <em>Proceedings of the National Academy of Sciences</em>, 8(6), 147–151.</li>
+      <li><strong>Odum, H. T., &amp; Pinkerton, R. C. (1955).</strong> “Time’s Speed Regulator: The Optimum Efficiency for Maximum Power Output in Physical and Biological Systems.” <em>American Scientist</em>, 43(2), 331–343.</li>
+      <li><strong>Idso, S. B., Jackson, R. D., &amp; Reginato, R. J. (1977).</strong> “Remote-sensing of crop yields.” <em>Science</em>, 196(4285), 19–25.</li>
+      <li><strong>Watson, A. J., &amp; Lovelock, J. E. (1983).</strong> “Biological homeostasis of the global environment: the parable of Daisyworld.” <em>Tellus B</em>, 35(4), 284–289.</li>
+      <li><strong>Luvall, J. C., &amp; Holbo, H. R. (1989).</strong> “Measurements of short-term thermal responses of coniferous forest canopies using thermal scanner data.” <em>Remote Sensing of Environment</em>, 27(1), 1–10.</li>
+      <li><strong>Schneider, E. D., &amp; Kay, J. J. (1994).</strong> “Life as a Manifestation of the Second Law of Thermodynamics.” <em>Mathematical and Computer Modelling</em>, 19(6–8), 25–48.</li>
+      <li><strong>Miyawaki, A. (1999).</strong> “Creative Ecology: Restoration of Native Forests by Native Trees.” <em>Plant Biotechnology</em>, 16(1), 15–25.</li>
+      <li><strong>Foster, D., Swanson, F., Aber, J., Burke, I., Brokaw, N., Tilman, D., &amp; Knapp, A. (2003).</strong> “The Importance of Land-Use Legacies to Ecology and Conservation.” <em>BioScience</em>, 53(1), 77–88.</li>
+      <li><strong>Cumming, G. S., Cumming, D. H. M., &amp; Redman, C. L. (2006).</strong> “Scale Mismatches in Social-Ecological Systems: Causes, Consequences, and Solutions.” <em>Ecology and Society</em>, 11(1), 14.</li>
+      <li><strong>Jørgensen, S. E. (2006).</strong> <em>Eco-Exergy as Sustainability</em>. WIT Press.</li>
+      <li><strong>Corbin, J. D., &amp; Holl, K. D. (2012).</strong> “Applied nucleation as a forest restoration strategy.” <em>Forest Ecology and Management</em>, 265, 37–46.</li>
+      <li><strong>Mahlein, A.-K. (2016).</strong> “Plant Disease Detection by Imaging Sensors—Parallels and Specific Demands for Precision Agriculture and Plant Phenotyping.” <em>Plant Disease</em>, 100(2), 241–251.</li>
+      <li><strong>Dietze, M. C., Fox, A., Beck-Johnson, L. M., et al. (2018).</strong> “Iterative near-term ecological forecasting: Needs, opportunities, and challenges.” <em>PNAS</em>, 115(7), 1424–1432.</li>
+      <li><strong>Tolan, J., Yang, H.-I., Nosarzewski, B., et al. (2024).</strong> “Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on aerial lidar.” <em>Remote Sensing of Environment</em>, 300, 113888.</li>
+      <li><strong>Brown, C. F., et al. / Google DeepMind (2025).</strong> “AlphaEarth Foundations: An embedding field model for accurate and efficient global mapping from sparse label data.” <em>arXiv:2507.22291</em> (dataset: GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL).</li>
+      <li><strong>Heiman, A., et al. (2026).</strong> “Characterizing Brazilian Atlantic Forest Restoration Outcomes with Geospatial AlphaEarth Embeddings.” <em>arXiv:2605.05547</em> (ICLR 2026 Workshop).</li>
+    </ol>
+  </section>
+
+  <footer class="colophon">
+    <span>White Paper 01 · Nic Lee · December 2026</span>
+    <span>Public Data: Landsat 8/9 C2 L2 · AlphaEarth Foundations · Meta/WRI 1 m CHM · Overture/OSM</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const iframes = Array.from(document.querySelectorAll("iframe.fig-iframe"));
+
+  function syncIframeTheme(iframe, theme) {
+    try {
+      const doc = iframe.contentDocument;
+      if (!doc || !doc.documentElement) return;
+      const opp = theme === "dark" ? "light" : "dark";
+      const cb = doc.getElementById("themeBtn");
+      if (cb) {
+        doc.documentElement.dataset.theme = opp;
+        cb.click();
+      } else {
+        doc.documentElement.dataset.theme = theme;
+      }
+    } catch (_) {}
+  }
+
+  function resizeIframe(iframe) {
+    try {
+      const doc = iframe.contentDocument;
+      if (!doc || !doc.body) return;
+      const el = doc.querySelector("main") || doc.querySelector("figure.figure") || doc.body;
+      const h = Math.ceil(el.getBoundingClientRect().height + 16);
+      if (h > 220 && Math.abs(parseInt(iframe.style.height || "0", 10) - h) > 3) {
+        iframe.style.height = h + "px";
+      }
+    } catch (_) {}
+  }
+
+  function enhanceIframe(iframe) {
+    try {
+      const doc = iframe.contentDocument;
+      if (!doc || !doc.head) return;
+      if (!doc.getElementById("paper-embed-style")) {
+        const st = doc.createElement("style");
+        st.id = "paper-embed-style";
+        st.textContent = "html,body{overflow:hidden!important;background:transparent!important}.page,.figure{max-width:100%!important;padding:0 2px 8px!important;margin:0!important}.mast,.top-bar,#themeBtn{display:none!important}";
+        doc.head.appendChild(st);
+      }
+      syncIframeTheme(iframe, root.dataset.theme || "light");
+      const target = doc.querySelector("main") || doc.querySelector("figure.figure") || doc.body;
+      if (window.ResizeObserver && target) {
+        let raf = 0;
+        new ResizeObserver(() => {
+          if (raf) cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => resizeIframe(iframe));
+        }).observe(target);
+      }
+      iframe.contentWindow.dispatchEvent(new Event("resize"));
+      setTimeout(() => resizeIframe(iframe), 150);
+      setTimeout(() => resizeIframe(iframe), 700);
+      setTimeout(() => resizeIframe(iframe), 1800);
+    } catch (_) {}
+  }
+
+  iframes.forEach((f) => {
+    f.addEventListener("load", () => enhanceIframe(f));
+    if (f.contentDocument && f.contentDocument.readyState === "complete") enhanceIframe(f);
+  });
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    themeBtn.textContent = theme === "dark" ? "White page" : "Black page";
+    iframes.forEach((f) => syncIframeTheme(f, theme));
+  }
+  themeBtn.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+  const qt = new URLSearchParams(window.location.search).get("theme");
+  if (qt === "dark" || qt === "light") setTheme(qt);
+
+  const progressBar = document.getElementById("progressBar");
+  const navLinks = Array.from(document.querySelectorAll("#navLinks a"));
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  function onScroll() {
+    const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    progressBar.style.width = Math.min(100, Math.max(0, (window.scrollY / maxS) * 100)).toFixed(2) + "%";
+    let activeId = sections[0] ? sections[0].id : "";
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= 140) activeId = sec.id;
+    }
+    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + activeId));
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

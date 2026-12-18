@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Figure 2 // Multi-Species Daisyworld Sandbox (3-Stage Interactive Progression)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="../../data/daisyworld_v2_ensemble_summary.js"></script>
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --ink-2: #4c4c4c;
+    --ink-3: #767676;
+    --rule: #e6e6e6;
+    --rule-strong: #111111;
+    --tint: #f8f8f6;
+    --pos: #2c8c52;
+    --neg: #b83232;
+    --mature: #1e526b;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --font-serif: "EB Garamond", Georgia, serif;
+  }
+  html[data-theme="dark"] {
+    --paper: #0e0e0e;
+    --ink: #f2f2f2;
+    --ink-2: #b8b8b8;
+    --ink-3: #888888;
+    --rule: #252525;
+    --rule-strong: #f2f2f2;
+    --tint: #151515;
+    --pos: #4ec97b;
+    --neg: #eb5e5e;
+    --mature: #3e89ad;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .page { max-width: 1180px; margin: 0 auto; padding: 14px 16px 20px; }
+  .mast {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--rule);
+  }
+  .mast-t { font-family: var(--font-serif); font-size: 17px; }
+  .btn {
+    font-family: var(--font-sans); font-size: 10.5px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: transparent; color: var(--ink); border: 1px solid var(--rule);
+    padding: 5px 11px; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--rule-strong); }
+
+  /* 3-Stage Progression Selector */
+  .stage-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .stage-tab {
+    text-align: left;
+    border: 1px solid var(--rule);
+    background: var(--tint);
+    padding: 10px 13px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .stage-tab:hover { border-color: var(--ink-3); }
+  .stage-tab.active {
+    background: var(--paper);
+    border-color: var(--rule-strong);
+    border-top: 2px solid var(--rule-strong);
+  }
+  .st-k { font-size: 9.5px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 3px; }
+  .st-t { font-family: var(--font-serif); font-size: 17px; color: var(--ink); line-height: 1.2; margin-bottom: 3px; }
+  .st-d { font-size: 11.5px; color: var(--ink-2); line-height: 1.38; }
+
+  /* Synchronized 4-Trace Summary Strip */
+  .trace-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 9px 12px;
+    border: 1px solid var(--rule);
+    background: var(--tint);
+  }
+  .tr-cell .tr-k { font-size: 9.5px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-3); }
+  .tr-cell .tr-v { font-family: var(--font-serif); font-size: 16px; color: var(--ink); margin-top: 2px; }
+  .tr-cell .tr-s { font-size: 11px; color: var(--ink-2); }
+
+  .frame-wrap { width: 100%; }
+  iframe.sim-frame {
+    width: 100%;
+    border: none;
+    background: transparent;
+    display: block;
+    transition: height 0.15s ease;
+  }
+
+  /* Simple 3-Graph Richness Proof Row Below Sandbox */
+  .ens-section {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .ens-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 10px;
+  }
+  .ens-kicker {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .ens-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .ens-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .ens-line { display: inline-block; width: 16px; height: 2.5px; border-radius: 1px; }
+  .ens-dash { display: inline-block; width: 16px; height: 0; border-top: 1.5px dashed var(--ink-3); }
+
+  .charts-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .chart-card {
+    border: 1px solid var(--rule);
+    background: var(--tint);
+    padding: 12px 13px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ch-k { font-size: 9.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px; }
+  .ch-t { font-family: var(--font-serif); font-size: 16.5px; color: var(--ink); line-height: 1.2; margin-bottom: 8px; }
+  .chart-card svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .ch-cap { font-size: 10.8px; color: var(--ink-2); margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--rule); line-height: 1.42; }
+  .ch-cap strong { color: var(--ink); font-weight: 600; }
+
+  @media (max-width: 820px) {
+    .stage-tabs { grid-template-columns: 1fr; }
+    .trace-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .charts-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="mast">
+    <span class="mast-t">Figure 2 &nbsp;&middot;&nbsp; Multi-Species Daisyworld Sandbox (Gaussian Thermal Diffusion &amp; Perturbations)</span>
+    <button class="btn" id="themeBtn" type="button">Black page</button>
+  </header>
+
+  <div class="stage-tabs" role="tablist" aria-label="Daisyworld sandbox stages">
+    <button class="stage-tab" data-stage="0" role="tab" aria-selected="false" type="button">
+      <div class="st-k">Stage 1 · Passive Albedo Baseline</div>
+      <div class="st-t">Classic 2-Species Daisyworld</div>
+      <div class="st-d">Watson &amp; Lovelock (1983): emergent temperature stabilization (22.4 &deg;C) across L = 0.72–1.56 without central control.</div>
+    </button>
+    <button class="stage-tab active" data-stage="1" role="tab" aria-selected="true" type="button">
+      <div class="st-k">Stage 2 · Active Latent Heat &amp; Diffusion</div>
+      <div class="st-t">Multi-Species Gaussian-Kernel ET</div>
+      <div class="st-d">56 &times; 56 m landscape (N = 12): dark canopies cool via evapotranspiration (&lambda;<sub>ET</sub> 0.42–0.82) &amp; local microclimate diffusion (&sigma; = 1.5 m).</div>
+    </button>
+    <button class="stage-tab" data-stage="2" role="tab" aria-selected="false" type="button">
+      <div class="st-k">Stage 3 · Disturbance Stress Tests</div>
+      <div class="st-t">Pathogen vs. Invasive Monoculture</div>
+      <div class="st-d">Opposite thermal signatures: pathogen spikes T<sub>s</sub> (+6.4 &deg;C in N = 2); invasive monoculture masks collapse (H&prime; = 0 &rarr; 44.8 &deg;C).</div>
+    </button>
+  </div>
+
+
+
+  <div class="frame-wrap">
+    <iframe class="sim-frame" id="simFrame" title="Interactive Daisyworld Stage" style="height:860px"></iframe>
+  </div>
+
+  <section class="ens-section">
+    <div class="ens-head" style="justify-content:flex-start">
+      <div class="ens-legend" id="ensLegend"></div>
+    </div>
+    <div class="charts-row">
+      <article class="chart-card">
+        <div>
+          <div class="ch-t">Living Cover Through Warming</div>
+          <svg id="svgCov" viewBox="0 0 360 205" role="img" aria-label="Living cover over warming ramp for 2, 5, and 12 species"></svg>
+        </div>
+        <p class="ch-cap"><strong>N = 2</strong> collapses to 0% in <strong>100% of runs</strong>. Adding species eliminates collapse: <strong>N = 12</strong> stays &ge;64% throughout and finishes at <strong>82.4%</strong>.</p>
+      </article>
+
+      <article class="chart-card">
+        <div>
+          <div class="ch-t">Sustained Latent-Heat Flux</div>
+          <svg id="svgLe" viewBox="0 0 360 205" role="img" aria-label="Net evapotranspiration latent heat flux for 2, 5, and 12 species"></svg>
+        </div>
+        <p class="ch-cap">Mean net ET climbs <strong>+59%</strong> from <strong>160 W/m&sup2;</strong> (N = 2) to <strong>242 W/m&sup2;</strong> (N = 5) and <strong>255 W/m&sup2;</strong> (N = 12), holding strong through peak solar forcing.</p>
+      </article>
+
+      <article class="chart-card">
+        <div>
+          <div class="ch-t">Cooling Relative to Bare Soil</div>
+          <svg id="svgTs" viewBox="0 0 360 205" role="img" aria-label="Surface temperature regulation for 2, 5, and 12 species versus bare soil"></svg>
+        </div>
+        <p class="ch-cap">Mean cooling deepens from <strong>&minus;5.9 &deg;C</strong> (N = 2) to <strong>&minus;9.4 &deg;C</strong> (N = 12), ending <strong>9.0 &deg;C cooler</strong> at peak warming (35.5 &deg;C vs. 44.4 &deg;C).</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const frame = document.getElementById("simFrame");
+  const tabs = Array.from(document.querySelectorAll(".stage-tab"));
+
+  const STAGES = [
+    {
+      src: "fig01-classic-daisyworld.html", height: 780,
+      t: "22.36 °C regulated", ts: "across L = 0.72–1.56",
+      e: "Albedo-only reflection", es: "no latent heat flux",
+      c: "Black → White turnover", cs: "self-limiting competition",
+      h: "N = 2 binary pool", hs: "abrupt collapse above 1.56 L"
+    },
+    {
+      src: "fig02-v2-et-spatial.html", height: 860,
+      t: "Cooled despite dark albedo", ts: "albedo 0.14–0.25 vs. 0.30 soil",
+      e: "λ_ET = 0.42–0.82", es: "solar power → latent cooling",
+      c: "56 × 56 m spatial grid", cs: "Gaussian diffusion σ = 1.5 m",
+      h: "N = 12 overlapping niches", hs: "continuous baton-passing"
+    },
+    {
+      src: "fig03-perturbations.html", height: 820,
+      t: "Pathogen: 35.8 vs 29.4 °C", ts: "Invasive end: 44.8 vs 37.0 °C",
+      e: "34.7 vs 208 W/m² (N2/N12)", es: "6× latent flux resilience",
+      c: "21.6% vs 78.7% min cover", cs: "Invasive: 95.9% → 0% crash",
+      h: "H' = 0 masks fragility", hs: "native H' = 1.55 endures"
+    }
+  ];
+
+  let cur = 1;
+
+  function syncChildTheme(theme) {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.documentElement) return;
+      const opp = theme === "dark" ? "light" : "dark";
+      const cb = doc.getElementById("themeBtn");
+      if (cb) {
+        doc.documentElement.dataset.theme = opp;
+        cb.click();
+      } else {
+        doc.documentElement.dataset.theme = theme;
+      }
+    } catch (_) {}
+  }
+
+  function resizeChild() {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      const el = doc.querySelector("main") || doc.body;
+      const h = Math.ceil(el.getBoundingClientRect().height + 14);
+      if (h > 260 && Math.abs(parseInt(frame.style.height || "0", 10) - h) > 3) {
+        frame.style.height = h + "px";
+      }
+    } catch (_) {}
+  }
+
+  frame.addEventListener("load", () => {
+    try {
+      const doc = frame.contentDocument;
+      if (doc && doc.head && !doc.getElementById("v1-hide-inner-bar")) {
+        const st = doc.createElement("style");
+        st.id = "v1-hide-inner-bar";
+        st.textContent = ".fig-bar,.top-bar,.mast,#themeBtn{display:none!important}";
+        doc.head.appendChild(st);
+      }
+    } catch (_) {}
+    try {
+      const doc = frame.contentDocument;
+      if (doc && doc.head && !doc.getElementById("sandbox-embed-css")) {
+        const st = doc.createElement("style");
+        st.id = "sandbox-embed-css";
+        st.textContent = "html,body{overflow:hidden!important;background:transparent!important}.page{max-width:100%!important;padding:0 2px 8px!important;margin:0!important}.mast,#themeBtn{display:none!important}";
+        doc.head.appendChild(st);
+      }
+      syncChildTheme(root.dataset.theme || "light");
+      const target = doc && (doc.querySelector("main") || doc.body);
+      if (window.ResizeObserver && target) {
+        let raf = 0;
+        new ResizeObserver(() => {
+          if (raf) cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(resizeChild);
+        }).observe(target);
+      }
+      frame.contentWindow.dispatchEvent(new Event("resize"));
+      setTimeout(resizeChild, 120);
+      setTimeout(resizeChild, 500);
+    } catch (_) {}
+  });
+
+  function selectStage(i) {
+    cur = i;
+    const s = STAGES[i];
+    tabs.forEach((b, j) => {
+      b.classList.toggle("active", j === i);
+      b.setAttribute("aria-selected", j === i ? "true" : "false");
+    });
+    
+    
+    
+    
+    
+    
+    
+    
+    frame.style.height = s.height + "px";
+    frame.src = s.src + "?theme=" + (root.dataset.theme || "light");
+  }
+
+  tabs.forEach((b) => b.addEventListener("click", () => selectStage(Number(b.dataset.stage))));
+
+  function renderEnsembleCharts() {
+    const E = window.DAISYWORLD_V2_SUMMARY;
+    if (!E || !E.envelopes) return;
+    const dark = root.dataset.theme === "dark";
+    const cs = getComputedStyle(root);
+    const ink = cs.getPropertyValue("--ink").trim();
+    const ink3 = cs.getPropertyValue("--ink-3").trim();
+    const rule = cs.getPropertyValue("--rule").trim();
+    const c2  = dark ? "#eb5e5e" : "#b83232";
+    const c5  = dark ? "#f5a64b" : "#c77a1f";
+    const c12 = dark ? "#4ec97b" : "#217a4b";
+
+    document.getElementById("ensLegend").innerHTML =
+      `<span><i class="ens-line" style="background:${c2}"></i>N = 2 species</span>` +
+      `<span><i class="ens-line" style="background:${c5}"></i>N = 5 species</span>` +
+      `<span><i class="ens-line" style="background:${c12}"></i>N = 12 species</span>` +
+      `<span><i class="ens-dash"></i>Bare soil</span>`;
+
+    const series = [
+      { key: "n2",  col: c2,  w: 1.8 },
+      { key: "n5",  col: c5,  w: 1.9 },
+      { key: "n12", col: c12, w: 2.4 },
+    ];
+    const ns = "http://www.w3.org/2000/svg";
+    const mk = (tag, attrs, txt) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+      if (txt != null) n.textContent = txt;
+      return n;
+    };
+
+    function drawPanel(svgId, field, yMin, yMax, ticks, fmtY, scaleMult, showBare) {
+      const svg = document.getElementById(svgId);
+      svg.innerHTML = "";
+      const x0 = 40, x1 = 348, y0 = 12, y1 = 172;
+      const sx = (t) => x0 + (t / 600) * (x1 - x0);
+      const sy = (v) => y1 - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * (y1 - y0);
+
+      ticks.forEach((tv) => {
+        const y = sy(tv);
+        svg.appendChild(mk("line", { x1: x0, y1: y, x2: x1, y2: y, stroke: rule, "stroke-width": 0.9 }));
+        svg.appendChild(mk("text", { x: x0 - 6, y: y + 3, "text-anchor": "end", fill: ink3, "font-size": 9 }, fmtY(tv)));
+      });
+      [0, 200, 400, 600].forEach((t) => {
+        svg.appendChild(mk("text", { x: sx(t), y: y1 + 14, "text-anchor": "middle", fill: ink3, "font-size": 9 }, t === 0 ? "t = 0" : String(t)));
+      });
+      svg.appendChild(mk("text", { x: (x0 + x1) / 2, y: 199, "text-anchor": "middle", fill: ink3, "font-size": 8.8, "letter-spacing": "0.06em" }, "WARMING RAMP TIME (L: 0.86 → 1.14)"));
+
+      if (showBare) {
+        const rows = E.envelopes.n12;
+        const db = rows.map((r, i) => `${i ? "L" : "M"} ${sx(r.t).toFixed(1)} ${sy(r.t_bare).toFixed(1)}`).join(" ");
+        svg.appendChild(mk("path", { d: db, fill: "none", stroke: ink3, "stroke-width": 1.3, "stroke-dasharray": "4 3" }));
+      }
+
+      series.forEach((s) => {
+        const rows = E.envelopes[s.key];
+        // Shaded 10-seed min-max band
+        const top = rows.map((r, i) => `${i ? "L" : "M"} ${sx(r.t).toFixed(1)} ${sy(r[field][2] * scaleMult).toFixed(1)}`).join(" ");
+        const bot = rows.slice().reverse().map((r) => `L ${sx(r.t).toFixed(1)} ${sy(r[field][0] * scaleMult).toFixed(1)}`).join(" ");
+        svg.appendChild(mk("path", { d: `${top} ${bot} Z`, fill: s.col, opacity: dark ? 0.16 : 0.13 }));
+        // Median curve
+        const med = rows.map((r, i) => `${i ? "L" : "M"} ${sx(r.t).toFixed(1)} ${sy(r[field][1] * scaleMult).toFixed(1)}`).join(" ");
+        svg.appendChild(mk("path", { d: med, fill: "none", stroke: s.col, "stroke-width": s.w, "stroke-linejoin": "round" }));
+      });
+    }
+
+    drawPanel("svgCov", "cov", 0, 100, [0, 50, 100], (v) => v + "%", 100, false);
+    drawPanel("svgLe",  "le",  0, 320, [0, 150, 300], (v) => v + "", 1, false);
+    drawPanel("svgTs",  "t_s", 22, 46, [25, 35, 45], (v) => v + "°", 1, true);
+  }
+
+  function setTheme(t) {
+    root.dataset.theme = t;
+    themeBtn.textContent = t === "dark" ? "White page" : "Black page";
+    syncChildTheme(t);
+    renderEnsembleCharts();
+  }
+  themeBtn.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+
+  const qt = new URLSearchParams(window.location.search).get("theme");
+  if (qt === "dark" || qt === "light") root.dataset.theme = qt;
+  themeBtn.textContent = root.dataset.theme === "dark" ? "White page" : "Black page";
+  selectStage(1);
+  renderEnsembleCharts();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 4b // Three-Vector Forest Succession &amp; Anti-Vectors (Central Virginia, 2017–2025)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   NIC LEE VISUAL STYLE TOKENS (v2.0, Crameri Vanimo)
+   Three-Vector Forest Succession & Anti-Vectors (64-D AlphaEarth):
+     V1: Effective Clear-Cut Recovery (+) vs. Clear-Cut Loss (-)
+     V2: Developing Natural Forest perp (+) vs. Canopy Simplification/Stress (-)
+     V3: Mature Forest at Stability (+) vs. Departure from Stability (-)
+   ========================================================= */
+:root{
+  --paper:#ffffff; --tint:#f4f4f4; --dark:#2b2b2b;
+  --rule:#d9d9d9; --stroke:#949494;
+  --muted:#767676; --text:#4a4a4a; --ink:#1f1f1f;
+  --sans:"Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"EB Garamond","Adobe Garamond Pro",Garamond,Georgia,serif;
+  --fs-label:11px; --fs-small:13px; --fs-body:17px;
+  --track:.12em;
+  --s1:4px; --s2:8px; --s3:16px; --s4:32px; --s5:52px;
+  --pos:#4f7d2c; --pos-2:#285016; --pos-hi:#77a340; --pos-soft:rgba(119,163,64,.14);
+  --neg:#9e4286; --neg-2:#662254; --neg-hi:#c36bab; --neg-soft:rgba(195,107,171,.14);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#000000; --tint:#141414; --dark:#1c1c1c;
+    --rule:#2e2e2e; --stroke:#6b6b6b;
+    --muted:#8c8c8c; --text:#c8c8c8; --ink:#f2f2f2;
+    --pos:#96c961; --pos-2:#5f9436; --pos-hi:#a4cd74; --pos-soft:rgba(142,194,87,.18);
+    --neg:#d98ec4; --neg-2:#9e4e89; --neg-hi:#dba3c8; --neg-soft:rgba(219,163,200,.18);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#000000; --tint:#141414; --dark:#1c1c1c;
+  --rule:#2e2e2e; --stroke:#6b6b6b;
+  --muted:#8c8c8c; --text:#c8c8c8; --ink:#f2f2f2;
+  --pos:#96c961; --pos-2:#5f9436; --pos-hi:#a4cd74; --pos-soft:rgba(142,194,87,.18);
+  --neg:#d98ec4; --neg-2:#9e4e89; --neg-hi:#dba3c8; --neg-soft:rgba(219,163,200,.18);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--serif);font-size:var(--fs-body);line-height:1.48;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+
+.t-small{font-family:var(--serif);font-size:var(--fs-small);line-height:1.45;color:var(--muted)}
+.t-label{font-family:var(--sans);font-weight:400;font-size:var(--fs-label);line-height:1.3;letter-spacing:var(--track);text-transform:uppercase;color:var(--ink)}
+.nums{font-variant-numeric:lining-nums tabular-nums}
+
+.wrap{max-width:1200px;margin:0 auto;padding:var(--s4) 28px var(--s5)}
+@media (max-width:700px){.wrap{padding:16px 14px 36px}}
+
+.top-bar{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);border-top:1px solid var(--rule);padding-top:var(--s2);padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:22px;flex-wrap:wrap}
+.ttl-group{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.fig-id{color:var(--ink)}
+.fig-ttl{font-style:italic;color:var(--ink);font-size:var(--fs-body)}
+
+.btn{font-family:var(--sans);font-size:var(--fs-label);letter-spacing:var(--track);text-transform:uppercase;border:1px solid var(--rule);background:none;color:var(--ink);padding:5px 10px;cursor:pointer;border-radius:2px;white-space:nowrap;line-height:1.2}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-sm{padding:3px 8px;font-size:10px;letter-spacing:.09em}
+
+/* ---------- 3-Vector Selector Strip ---------- */
+.vec-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+@media (max-width:860px){.vec-strip{grid-template-columns:1fr}}
+.vec-card{text-align:left;background:none;border:1px solid var(--rule);border-radius:2px;padding:12px 14px;cursor:pointer;font-family:var(--serif);color:var(--text);transition:border-color .16s,background .16s}
+.vec-card:hover{border-color:var(--stroke)}
+.vec-card[aria-pressed="true"]{border-color:var(--ink);background:var(--tint)}
+.vec-card .vc-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.vec-card .vc-tag{font-family:var(--sans);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.vec-card[aria-pressed="true"] .vc-tag{color:var(--ink);font-weight:500}
+.vec-card .vc-ratio{font-family:var(--sans);font-size:11px;font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+.vec-card .vc-ttl{font-style:italic;font-size:16.5px;color:var(--ink);margin:0 0 6px;line-height:1.25}
+.vec-card .vc-nums{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-variant-numeric:lining-nums tabular-nums;margin-bottom:5px}
+.vec-card .vc-bar{display:flex;height:6px;border-radius:1px;overflow:hidden;background:var(--rule);gap:1px}
+.vec-card .vc-sub{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35}
+
+/* ---------- Sections ---------- */
+.band{margin-bottom:38px}
+.fig-head{border-top:1px solid var(--rule);padding-top:8px;color:var(--ink);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ttl{font-style:italic;color:var(--ink);font-size:var(--fs-body);margin:0}
+.cap{margin:2px 0 12px;max-width:88ch}
+
+/* ---------- Row 1: Horizontal 2:1 Map ---------- */
+.map-frame{position:relative;width:100%;aspect-ratio:2/1;border:1px solid var(--rule);background:var(--paper);overflow:hidden}
+.map-frame img{display:block;width:100%;height:100%;object-fit:fill}
+.map-frame svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map-pin{cursor:pointer}
+.map-label-geo{font-family:var(--sans);font-size:20px;letter-spacing:.09em;text-transform:uppercase;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:6.5px;stroke-linejoin:round;pointer-events:none}
+.map-label-pin{font-family:var(--sans);font-weight:500;font-size:25px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:7px;stroke-linejoin:round;pointer-events:none}
+.map-label-sub{font-family:var(--sans);font-size:19px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:6px;stroke-linejoin:round;pointer-events:none}
+
+.map-legend-row{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;margin-top:10px;flex-wrap:wrap}
+.vanimo-bar{flex:1 1 320px;max-width:480px}
+.vanimo-grad{height:9px;border-radius:1px;border:1px solid var(--rule);background:linear-gradient(90deg,#65134A 0%,#87256B 10%,#AF4B93 20%,#D381B8 30%,#E9B8D9 40%,#FFFFFF 50%,#CDE3B0 60%,#88AE5D 70%,#55883B 80%,#306632 90%,#1C451F 100%)}
+:root[data-theme="dark"] .vanimo-grad{background:linear-gradient(90deg,#F2CCE2 0%,#DBA3C8 10%,#C36BAB 20%,#913B7C 30%,#4F1E41 40%,#0E0E0E 50%,#303F1A 60%,#597439 70%,#77A340 80%,#A4CD74 90%,#C4DF9D 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vanimo-grad{background:linear-gradient(90deg,#F2CCE2 0%,#DBA3C8 10%,#C36BAB 20%,#913B7C 30%,#4F1E41 40%,#0E0E0E 50%,#303F1A 60%,#597439 70%,#77A340 80%,#A4CD74 90%,#C4DF9D 100%)}}
+.vanimo-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:3px;font-variant-numeric:lining-nums tabular-nums}
+.map-key{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12px;color:var(--muted)}
+.map-key span{display:inline-flex;align-items:center;gap:6px}
+.map-key i{display:inline-block;width:14px;height:0}
+
+/* ---------- Row 2: Paired Zoom-In Areas ---------- */
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 34px;align-items:start}
+@media (max-width:920px){.pair-grid{grid-template-columns:1fr}}
+.pair-grid>*{min-width:0}
+
+.col-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:7px;margin-bottom:14px;border-bottom:1.5px solid var(--rule)}
+.col-head.pos{border-bottom-color:var(--pos)}
+.col-head.neg{border-bottom-color:var(--neg)}
+.col-head .ch-tag{font-family:var(--sans);font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:500}
+.col-head.pos .ch-tag{color:var(--pos)}
+.col-head.neg .ch-tag{color:var(--neg)}
+
+.zoom-block{padding:11px 12px 12px;border:1px solid var(--rule);border-radius:2px;margin-bottom:14px;cursor:pointer;transition:border-color .16s,background .16s}
+.zoom-block:last-child{margin-bottom:0}
+.zoom-block:hover{border-color:var(--stroke)}
+.zoom-block.active{border-color:var(--ink);background:var(--tint)}
+.zb-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:3px}
+.zb-title{font-style:italic;font-size:17px;color:var(--ink);margin:0}
+.zb-rank{font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:1.5px 6px;border-radius:2px;margin-right:7px;vertical-align:1px}
+.zb-rank.pos{background:var(--pos-soft);color:var(--pos);border:1px solid var(--pos)}
+.zb-rank.neg{background:var(--neg-soft);color:var(--neg);border:1px solid var(--neg)}
+.zb-metrics{font-size:12.5px;color:var(--muted);font-variant-numeric:lining-nums tabular-nums;display:flex;gap:10px;flex-wrap:wrap}
+.zb-metrics strong{font-weight:400;color:var(--ink)}
+.zb-story{font-size:12.5px;color:var(--muted);margin:0 0 9px;line-height:1.38}
+
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.trip-cell figure{margin:0}
+.trip-img-wrap{position:relative;aspect-ratio:1/1;border:1px solid var(--rule);background:var(--paper);overflow:hidden}
+.trip-img-wrap img{display:block;width:100%;height:100%;object-fit:cover}
+.trip-img-wrap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.trip-cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;font-size:11px;color:var(--muted);gap:4px}
+.trip-cap .t-label{font-size:9.5px;letter-spacing:.08em;color:var(--text)}
+
+/* ---------- Row 3: Charts & Geometry ---------- */
+.legend-inline{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;color:var(--text);margin:0 0 8px}
+.legend-inline span{display:inline-flex;align-items:center;gap:6px}
+.legend-inline i.sol{width:14px;height:2.2px;display:block}
+.legend-inline i.dash{width:14px;height:0;border-top:2px dashed var(--stroke);display:block}
+.legend-inline i.swatch{width:11px;height:9px;display:block;border-radius:1px}
+
+.plot{width:100%;position:relative}
+.plot svg{display:block;overflow:visible}
+.plot svg text{font-family:var(--serif);font-size:12.5px;fill:var(--muted);font-variant-numeric:lining-nums tabular-nums}
+.plot svg text.sans{font-family:var(--sans);font-size:10.5px;letter-spacing:.04em}
+.plot svg text.lab{fill:var(--text)}
+.plot svg text.ink{fill:var(--ink)}
+.plot svg .ax{stroke:var(--stroke);stroke-width:1;fill:none}
+.plot svg .grid{stroke:var(--rule);stroke-width:1}
+
+.geo-table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:lining-nums tabular-nums;margin-top:6px}
+.geo-table th,.geo-table td{text-align:left;padding:6px 10px 6px 0;border-top:1px solid var(--rule)}
+.geo-table th{font-weight:400;color:var(--muted);font-style:italic}
+.geo-table td{color:var(--text)}
+.geo-table td.ink{color:var(--ink)}
+
+details{margin-top:10px}
+summary{cursor:pointer;font-family:var(--sans);font-size:var(--fs-label);letter-spacing:var(--track);text-transform:uppercase;color:var(--muted);padding:4px 0}
+summary:hover{color:var(--ink)}
+.tablewrap{overflow-x:auto;margin-top:8px}
+details table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:lining-nums tabular-nums}
+details th,details td{text-align:left;padding:4px 10px 4px 0;border-top:1px solid var(--rule);white-space:nowrap}
+details th{font-weight:400;color:var(--muted);font-style:italic}
+details td{color:var(--text)}
+
+.method-note{margin-top:34px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);line-height:1.5;max-width:96ch}
+
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--paper);border:1px solid var(--rule);box-shadow:0 6px 20px -8px rgba(0,0,0,.24);padding:7px 10px;border-radius:2px;font-size:13px;color:var(--text);opacity:0;transition:opacity .1s;font-variant-numeric:lining-nums tabular-nums;max-width:300px}
+.tip.on{opacity:1}
+.tip b{font-weight:400;color:var(--ink);display:block;font-style:italic;margin-bottom:2px}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="top-bar">
+    <div class="ttl-group">
+      <span class="t-small fig-id">Figure 4b</span>
+      <span class="fig-ttl">Three-vector forest succession &amp; anti-vectors in 64-D AlphaEarth space (Central Virginia, 13,287 km&sup2;)</span>
+    </div>
+    <button class="btn" id="themeBtn" type="button">Black page</button>
+  </div>
+
+  <!-- 3-VECTOR SELECTOR CARDS (Always visible comparison of V1, V2, V3!) -->
+  <div class="vec-strip" id="vecStrip"></div>
+
+  <!-- ROW 1: FULL HORIZONTAL 2:1 VANIMO MAP FOR ACTIVE VECTOR -->
+  <section class="band">
+    <div class="t-small fig-head">
+      <span id="mapHeadTag">a · regional 10 m vector projection</span>
+      <button class="btn btn-sm" id="roadsToggleBtn" type="button" aria-pressed="true">Roads &amp; rivers</button>
+    </div>
+    <p class="ttl" id="mapTtl"></p>
+    <p class="t-small cap" id="mapCap"></p>
+
+    <div class="map-frame">
+      <img id="mapImg" alt="Horizontal Central Virginia three-vector Vanimo map">
+      <svg id="mapOverlay" viewBox="0 0 2048 1024" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="map-legend-row">
+      <div class="vanimo-bar">
+        <div class="vanimo-grad"></div>
+        <div class="vanimo-ticks" id="vanimoTicks"></div>
+      </div>
+      <div class="map-key" id="mapKey">
+        <span><i style="border-top:2px solid var(--stroke)"></i>Highways &amp; roads</span>
+        <span><i style="border-top:2px solid #7ec6e8"></i>Rivers</span>
+        <span><i style="border-top:1.8px dashed #d4a64a"></i>Piedmont / Blue Ridge line</span>
+        <span>Oriented &larr; North (90&deg; CCW)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROW 2: ZOOM-IN AREAS — VECTOR (+) ON LEFT vs ANTI-VECTOR (-) ON RIGHT -->
+  <section class="band">
+    <div class="t-small fig-head">
+      <span>b · top discovered patches (2.4 &times; 2.4 km · 2017 &rarr; 2025 RGB &amp; 10 m vector velocity)</span>
+      <span class="t-small">Click any patch to spotlight on map &amp; trajectories</span>
+    </div>
+    <p class="ttl" id="zoomTtl"></p>
+
+    <div class="pair-grid" style="margin-top:12px">
+      <div>
+        <div class="col-head pos">
+          <span class="ch-tag" id="posColTag"></span>
+          <span class="t-small nums" id="posColStat"></span>
+        </div>
+        <div id="posZoomCol"></div>
+      </div>
+      <div>
+        <div class="col-head neg">
+          <span class="ch-tag" id="negColTag"></span>
+          <span class="t-small nums" id="negColStat"></span>
+        </div>
+        <div id="negZoomCol"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROW 3A: PAIRED 2013–2026 DECADAL RECOVERY / DIVERGENCE GRAPHS -->
+  <section class="band">
+    <div class="t-small fig-head">
+      <span>c · independent 2013–2026 Landsat thermal &amp; spectral trajectories</span>
+      <span class="t-small">Identical Y-axes (&Delta;LST &minus;4&deg; to +16&deg;C · NDVI 0.3 to 1.0) · AlphaEarth window shaded</span>
+    </div>
+    <p class="ttl" id="trajTtl"></p>
+
+    <div class="pair-grid" style="margin-top:10px">
+      <div>
+        <div class="legend-inline" id="legPosTraj"></div>
+        <div class="plot" id="chPosTraj"></div>
+      </div>
+      <div>
+        <div class="legend-inline" id="legNegTraj"></div>
+        <div class="plot" id="chNegTraj"></div>
+      </div>
+    </div>
+    <details id="tbSites"><summary>View data — all 12 validated patches across V1, V2, and V3</summary></details>
+  </section>
+
+  <!-- ROW 3B: THREE-VECTOR FOOTPRINT & 64-D ORTHOGONAL GEOMETRY -->
+  <div class="pair-grid">
+    <section>
+      <div class="t-small fig-head"><span>d · regional footprint across all three vectors (13,287 km&sup2;)</span></div>
+      <p class="ttl">developing natural forest (+1,049 km&sup2;, 3.9&times;) nearly doubles clear-cut recovery (+564 km&sup2;, 0.6&times;)</p>
+      <p class="t-small cap">Area exceeding each vector's drift-corrected positive (green) and anti-vector (pink) thresholds. While abrupt clear-cutting outpaces early post-cut recovery on V1, standing mid-successional forest maturation strongly outweighs standing canopy decline on V2, and 30.7% of Central Virginia remains locked inside mature hardwood equilibrium on V3.</p>
+      <div class="plot" id="chCompare"></div>
+    </section>
+
+    <section>
+      <div class="t-small fig-head"><span>e · 64-D embedding geometry &amp; cross-validation</span></div>
+      <p class="ttl">subtracting mature control drift reveals a 71.1&deg; orthogonal maturation axis</p>
+      <p class="t-small cap">Undisturbed mature hardwoods share a background climate/sensor drift (LOO +0.72, ||&beta;|| = 0.024/yr). Subtracting that baseline drift and Gram-Schmidt orthogonalizing V2 against V1 isolates true mid-successional canopy development cleanly from both bare-soil clear-cuts and static mature cores.</p>
+      <div id="geoMatrix"></div>
+    </section>
+  </div>
+
+  <p class="method-note">
+    <strong>Methodological note.</strong> All three regimes were trained on verified interior-eroded Central Virginia stands (2017–2025 AlphaEarth 64-D embeddings): <em>R1 Clear-Cut Recovery</em> (n = 6 natural hardwood harvests, 2015–2017; LOO cosine +0.842), <em>R2 Developing Natural Forest</em> (n = 7 Hansen 2005–2013 deciduous stands already at summer NDVI 0.86–0.91 in 2017 with winter NDVI 0.44–0.61), and <em>R3 Mature Hardwood Stability</em> (n = 18 undisturbed Piedmont &amp; Blue Ridge controls; centroid stability cos(e<sub>2017</sub>, e<sub>2025</sub>) = 0.981). Every pixel's 9-year OLS slope was baseline-drift-corrected (&beta;<sub>net</sub> = &beta; &minus; &beta;<sub>ctrl_drift</sub>) before projecting onto V1 (&beta;<sub>1,hat</sub>, &tau; = 0.036), V2 (&beta;<sub>2&perp;</sub> strictly orthogonal to V1 on standing forest where m<sub>17</sub>, m<sub>25</sub> &ge; 0.65 and |V1| &lt; 0.35, &tau; = 0.022), and V3 (mature stability min(m<sub>17</sub>, m<sub>25</sub>) &ge; 0.85 with ||&beta;<sub>net</sub>|| &lt; 0.028 vs. anti-vector departure m<sub>17</sub> &ge; 0.80 and m<sub>25</sub> &minus; m<sub>17</sub> &le; &minus;0.06).
+  </p>
+</main>
+
+<div class="tip" id="tip"></div>
+
+<script src="../../data/ae_three_vectors_validated.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const D = window.AE_THREE_VECTORS;
+  const root = document.documentElement;
+  const isDark = () => {
+    const t = root.dataset.theme;
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  };
+  const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
+  const pos1Col = () => (isDark() ? "#A4CD74" : "#4F7D2C");
+  const pos2Col = () => (isDark() ? "#6FA344" : "#285016");
+  const neg1Col = () => (isDark() ? "#E3A3D0" : "#A6448C");
+  const neg2Col = () => (isDark() ? "#B0659B" : "#692256");
+
+  const VEC_COPY = {
+    v1_clearcut: {
+      shortTag: "Vector 1 · Early Succession",
+      cardTitle: "Clear-Cut Recovery vs. Loss",
+      cardSub: "Bare-soil & wildfire colonization (+V1) vs. abrupt forest clearing (−V1); ||β|| ≈ 0.119/yr.",
+      mapTtl: "Clear-cut & wildfire recovery (+V1, green) vs. abrupt forest clearing (−V1, pink)",
+      mapCap: "Captures full canopy replacement (e.g., 2016 Rocky Mount wildfire & post-2015 Piedmont harvests) versus acute clear-cutting. The undisturbed Blue Ridge remains black.",
+      ticks: ["−0.70 clear-cut loss (pink)", "0 static (black)", "+0.70 clear-cut recovery (green)"],
+      zoomTtl: "abrupt canopy recovery from clearing (left) vs. large-scale 2017–2025 clear-cutting (right)",
+      trajTtl: "recovered cuts cool back toward forest baseline; newly cleared tracts spike +12°C above mature forest",
+      posHead: "Effective Clear-Cut Recovery (+V1)",
+      negHead: "Clear-Cut Loss Anti-Vector (−V1)",
+    },
+    v2_developing: {
+      shortTag: "Vector 2 · Mid-Succession (⊥ to V1)",
+      cardTitle: "Developing Forest vs. Simplification",
+      cardSub: "Already-green standing forest maturing (+V2) vs. canopy thinning/stress (−V2); 71.1° from V1.",
+      mapTtl: "Developing natural forest (+V2, green) vs. standing canopy simplification & stress (−V2, pink)",
+      mapCap: "Drift-corrected velocity orthogonal to clear-cutting, restricted strictly to standing forest (m17, m25 ≥ 0.65). Green marks mid-successional 17–19 m Piedmont stands thickening without clear-cuts; pink flags standing-canopy stress & thinning along the western Blue Ridge slope.",
+      ticks: ["−0.55 canopy thinning / stress (pink)", "0 equilibrium (black)", "+0.55 developing forest (green)"],
+      zoomTtl: "already-green stands deepening into mature canopy (left) vs. standing forests warming +4.6° to +5.8°C without clear-cutting (right)",
+      trajTtl: "NDVI stays 0.81–0.90 on both sides, yet developing stands stay cool while anti-vector forests warm +4.6° to +5.8°C",
+      posHead: "Developing Natural Forest (+V2)",
+      negHead: "Canopy Simplification Anti-Vector (−V2)",
+    },
+    v3_mature_stability: {
+      shortTag: "Vector 3 · Mature Attractor",
+      cardTitle: "Mature Stability vs. Departure",
+      cardSub: "Intact 21–23 m hardwood cores pinned at equilibrium (+V3) vs. mature stands ejected (−V3).",
+      mapTtl: "Mature forest at stability (+V3, green) vs. departure from mature equilibrium (−V3, pink)",
+      mapCap: "Maps the 64-D mature hardwood attractor directly: 30.7% of Central Virginia (Blue Ridge ridges, Southwest Mountains, James/Appomattox coves) stays locked inside stable equilibrium, punctured by sharp pink wounds where mature forest was broken after 2017.",
+      ticks: ["−0.65 mature departure (pink)", "0 non-mature matrix (black)", "+0.65 mature stability (green)"],
+      zoomTtl: "multi-thousand-hectare stable mature forest cores (left) vs. mature forests abruptly ejected from equilibrium (right)",
+      trajTtl: "stable mature cores hold flat thermal–spectral parity across 14 years; ejected mature tracts lose canopy and jump +11°C",
+      posHead: "Mature Forest at Stability (+V3)",
+      negHead: "Mature Departure Anti-Vector (−V3)",
+    },
+  };
+
+  // Human-readable site labels & concise stories
+  const SITE_COPY = {
+    v1_pos_1: { name: "Southern Albemarle (Blenheim)", story: "514.5 ha multi-stand regrowth complex (m17 0.60 → m25 0.72, CHM 13.0 m) closing gaps across southern Albemarle." },
+    v1_pos_2: { name: "Thelma, Louisa County", story: "166.4 ha clear-cut recovery (min NDVI 0.55 → 0.86); cooled −4.16 °C from +4.37 °C back to +0.21 °C parity." },
+    v1_neg_1: { name: "Charlotte County Timber Tract", story: "402.6 ha forest clearing; NDVI dropped 0.85 → 0.53 and summer anomaly jumped +12.79 °C to +11.50 °C." },
+    v1_neg_2: { name: "Buckingham County Clearing", story: "1,221.7 ha industrial timber clearing; NDVI fell 0.85 → 0.66 with a +11.92 °C thermal warming spike." },
+    v2_pos_1: { name: "Campbell Corner, Buckingham Co.", story: "197.4 ha already-green forest (NDVI 0.89 throughout, zero clear-cut); mature alignment rose 0.79 → 0.87 while cooling to −2.67 °C." },
+    v2_pos_2: { name: "Cumberland County Maturing Stand", story: "144.2 ha developing stand (CHM 17.5 m, m17 0.81 → m25 0.86); NDVI rose 0.82 → 0.88 and ΔLST cooled −4.51 °C to −2.29 °C." },
+    v2_neg_1: { name: "Stuarts Draft, Augusta Co. (GWNF)", story: "112.2 ha road-bounded standing forest — never clear-cut (NDVI 0.86 → 0.81), yet canopy thinning/stress drove +5.75 °C warming." },
+    v2_neg_2: { name: "Old Myndus, Nelson Co. (Blue Ridge)", story: "71.4 ha standing mountain forest — NDVI barely changed (0.89 → 0.87, −0.02), yet ΔLST warmed +4.64 °C (−2.90° → +1.74 °C)." },
+    v3_pos_1: { name: "Fore Store / Appomattox SF Core", story: "4,246 ha contiguous mature hardwood core (CHM 21.4 m, m17 0.941 → m25 0.938); flat NDVI 0.88–0.90 & ΔLST ~0 °C for 14 years." },
+    v3_pos_2: { name: "Enonville / Buckingham Core", story: "3,056 ha intact mature Piedmont forest (CHM 22.0 m, m17 0.943 → m25 0.941); locked in multi-decade thermodynamic equilibrium." },
+    v3_neg_1: { name: "Buckingham Mature Ejection", story: "447.0 ha former mature forest (m17 0.919 → m25 0.576, CHM dropped to 8.0 m); jumped +11.25 °C (−2.79° → +8.46 °C)." },
+    v3_neg_2: { name: "Lunenburg Mature Fragmentation", story: "100.9 ha mature hardwood edge broken after 2017 (m17 0.936 → m25 0.495, CHM 8.2 m)." },
+  };
+
+  let activeVec = "v2_developing"; // Default straight to Vector 2 (Developing Natural Forest) since that's Nic's core question!
+  let selectedSiteId = null;
+  let showRoadsRivers = true;
+
+  const [UX0, UY0, UX1, UY1] = D.meta.map_utm_bbox;
+  function utmToHorizPx(ux, uy) {
+    const ox = ((ux - UX0) / (UX1 - UX0)) * 1024;
+    const oy = ((UY1 - uy) / (UY1 - UY0)) * 2048;
+    return [oy, 1024 - ox];
+  }
+  function latLonToUtm17N(latDeg, lonDeg) {
+    const a = 6378137.0, e2 = 0.00669437999014, ePrime2 = e2 / (1 - e2), k0 = 0.9996;
+    const lat = latDeg * Math.PI / 180, lon = lonDeg * Math.PI / 180, lon0 = -81 * Math.PI / 180;
+    const sinL = Math.sin(lat), cosL = Math.cos(lat), tanL = Math.tan(lat);
+    const N = a / Math.sqrt(1 - e2 * sinL * sinL), T = tanL * tanL, C = ePrime2 * cosL * cosL, A = cosL * (lon - lon0);
+    const M = a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 * e2 * e2 / 256) * lat - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 * e2 * e2 / 1024) * Math.sin(2 * lat) + (15 * e2 * e2 / 256 + 45 * e2 * e2 * e2 / 1024) * Math.sin(4 * lat) - (35 * e2 * e2 * e2 / 3072) * Math.sin(6 * lat));
+    return [
+      500000 + k0 * N * (A + (1 - T + C) * Math.pow(A, 3) / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ePrime2) * Math.pow(A, 5) / 120),
+      k0 * (M + N * tanL * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * Math.pow(A, 4) / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ePrime2) * Math.pow(A, 6) / 720))
+    ];
+  }
+
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, parent = null) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const tip = document.getElementById("tip");
+  function showTip(ev, html) {
+    tip.innerHTML = html;
+    tip.classList.add("on");
+    const pad = 14;
+    tip.style.left = Math.max(pad, Math.min(window.innerWidth - tip.offsetWidth - pad, ev.clientX + 14)) + "px";
+    tip.style.top = Math.max(pad, Math.min(window.innerHeight - tip.offsetHeight - pad, ev.clientY + 14)) + "px";
+  }
+  const hideTip = () => tip.classList.remove("on");
+  const fmtSign = (v, d = 1) => (v >= 0 ? "+" : "\u2212") + Math.abs(v).toFixed(d);
+
+  function getActiveSites() {
+    const grp = D.showcase_by_vector[activeVec];
+    return { pos: grp.positive, neg: grp.negative, all: [...grp.positive, ...grp.negative] };
+  }
+
+  function toggleSite(id) {
+    selectedSiteId = (selectedSiteId === id) ? null : id;
+    renderMap();
+    renderZoomCols();
+    renderTrajectories();
+  }
+
+  // =========================================================
+  // 1. TOP 3-VECTOR SELECTOR CARDS
+  // =========================================================
+  function renderVecStrip() {
+    const order = ["v1_clearcut", "v2_developing", "v3_mature_stability"];
+    document.getElementById("vecStrip").innerHTML = order.map((vk) => {
+      const vd = D.vectors[vk];
+      const cp = VEC_COPY[vk];
+      const tot = vd.pos_km2 + vd.neg_km2;
+      const pW = (vd.pos_km2 / Math.max(1, tot)) * 100;
+      const nW = 100 - pW;
+      return `
+        <button type="button" class="vec-card" data-vec="${vk}" aria-pressed="${vk === activeVec}">
+          <div class="vc-top">
+            <span class="vc-tag">${cp.shortTag}</span>
+            <span class="vc-ratio">+/&minus; ${vd.ratio.toFixed(2)}&times;</span>
+          </div>
+          <div class="vc-ttl">${cp.cardTitle}</div>
+          <div class="vc-nums">
+            <span style="color:${pos1Col()}">+${Math.round(vd.pos_km2).toLocaleString()} km&sup2; (${vd.pos_pct.toFixed(1)}%)</span>
+            <span style="color:${neg1Col()}">&minus;${Math.round(vd.neg_km2).toLocaleString()} km&sup2; (${vd.neg_pct.toFixed(1)}%)</span>
+          </div>
+          <div class="vc-bar">
+            <div style="width:${pW.toFixed(1)}%;background:${pos1Col()}"></div>
+            <div style="width:${nW.toFixed(1)}%;background:${neg1Col()}"></div>
+          </div>
+          <div class="vc-sub">${cp.cardSub}</div>
+        </button>
+      `;
+    }).join("");
+
+    document.querySelectorAll("#vecStrip .vec-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeVec = btn.dataset.vec;
+        selectedSiteId = null;
+        renderAll();
+      });
+    });
+  }
+
+  // =========================================================
+  // 2. ROW 1 — FULL HORIZONTAL MAP FOR ACTIVE VECTOR
+  // =========================================================
+  const LANDMARKS = [
+    { name: "Charlottesville", lat: 38.0293, lon: -78.4767, dx: -14, dy: -14, anchor: "end" },
+    { name: "Waynesboro",      lat: 38.0685, lon: -78.8895, dx: -14, dy: 24,  anchor: "end" },
+    { name: "Farmville",       lat: 37.3021, lon: -78.3919, dx: -14, dy: 26,  anchor: "end" },
+    { name: "Blue Ridge",      lat: 38.195,  lon: -78.735,  dx: 0,   dy: 0,   anchor: "middle", italic: true },
+    { name: "James River",     lat: 37.685,  lon: -78.640,  dx: 0,   dy: 0,   anchor: "middle", italic: true },
+  ];
+
+  function renderMap() {
+    const dark = isDark();
+    const vd = D.vectors[activeVec];
+    const cp = VEC_COPY[activeVec];
+    document.getElementById("mapHeadTag").textContent = `a · ${cp.shortTag.toLowerCase()} — full horizontal spread (164 × 82 km · 13,287 km²)`;
+    document.getElementById("mapTtl").textContent = cp.mapTtl;
+    document.getElementById("mapCap").textContent = cp.mapCap;
+    document.getElementById("mapImg").src = dark ? vd.map_png : vd.map_png.replace("_vanimo_", "_bam_");
+    document.getElementById("vanimoTicks").innerHTML = cp.ticks.map((t) => `<span>${dark ? t : t.replace("(black)", "(white)")}</span>`).join("");
+
+    const svg = document.getElementById("mapOverlay");
+    svg.innerHTML = "";
+
+    const ov = D.overlays || {};
+    if (showRoadsRivers) {
+      const gOv = el("g", { transform: "translate(0,1024) rotate(-90)", style: "pointer-events:none" }, svg);
+      if (ov.rivers_d) el("path", { d: ov.rivers_d, fill: "none", stroke: dark ? "rgba(126, 202, 236, 0.45)" : "rgba(34, 106, 162, 0.52)", "stroke-width": 2.3, "stroke-linecap": "round" }, gOv);
+      if (ov.primaries_d) el("path", { d: ov.primaries_d, fill: "none", stroke: dark ? "rgba(255, 255, 255, 0.18)" : "rgba(24, 28, 34, 0.18)", "stroke-width": 1.4 }, gOv);
+      if (ov.highways_d) el("path", { d: ov.highways_d, fill: "none", stroke: dark ? "rgba(255, 255, 255, 0.40)" : "rgba(24, 28, 34, 0.38)", "stroke-width": 2.2 }, gOv);
+      if (ov.eco45_boundary_d) el("path", { d: ov.eco45_boundary_d, fill: "none", stroke: dark ? "rgba(232, 194, 108, 0.56)" : "rgba(164, 114, 22, 0.68)", "stroke-width": 2.5, "stroke-dasharray": "12 9" }, gOv);
+    }
+
+    LANDMARKS.forEach((lm) => {
+      const [ux, uy] = latLonToUtm17N(lm.lat, lm.lon);
+      const [hx, hy] = utmToHorizPx(ux, uy);
+      if (!lm.italic) el("circle", { cx: hx, cy: hy, r: 6.5, fill: dark ? "#ffffff" : "#1f1f1f", stroke: dark ? "#09090b" : "#ffffff", "stroke-width": 3 }, svg);
+      el("text", {
+        x: hx + lm.dx, y: hy + lm.dy, class: "map-label-geo", "text-anchor": lm.anchor,
+        style: lm.italic ? (dark ? "font-style:italic;opacity:0.80;fill:rgba(195,228,244,0.9)" : "font-style:italic;opacity:0.82;fill:#2b5c82") : ""
+      }, svg).textContent = lm.name;
+    });
+
+    // Plot the 4 showcase sites for the active vector
+    const { all } = getActiveSites();
+    all.forEach((s) => {
+      const [hx, hy] = utmToHorizPx(s.utm_x, s.utm_y);
+      const isAct = selectedSiteId === s.id;
+      const isDim = selectedSiteId && !isAct;
+      const g = el("g", { class: "map-pin", opacity: isDim ? 0.50 : 1 }, svg);
+      const fill = s.kind === "positive" ? (dark ? "#8EC257" : "#4F7D2C") : (dark ? "#DBA3C8" : "#9E4286");
+
+      if (isAct) el("circle", { cx: hx, cy: hy, r: 36, fill: "none", stroke: dark ? "#ffffff" : "#1f1f1f", "stroke-width": 5 }, g);
+      el("circle", { cx: hx, cy: hy, r: isAct ? 21 : 17, fill, stroke: "#ffffff", "stroke-width": 4.5 }, g);
+
+      const anchorRight = hx > 1650;
+      const pushDown = hy < 110;
+      const lx = anchorRight ? hx - 28 : hx + 28;
+      const ly = s.id === "v2_pos_2" ? hy - 22 : (pushDown ? hy + 30 : hy - 6);
+      const anchor = anchorRight ? "end" : "start";
+      const sc = SITE_COPY[s.id] || { name: s.geocode.county };
+      const shortName = sc.name.split(",")[0].split("(")[0].trim();
+
+      el("text", { x: lx, y: ly, class: "map-label-pin", "text-anchor": anchor }, g).textContent = s.rank.replace("-", "\u2212");
+      el("text", { x: lx, y: ly + 24, class: "map-label-sub", "text-anchor": anchor }, g).textContent = shortName;
+
+      g.addEventListener("click", () => toggleSite(s.id));
+      g.addEventListener("mousemove", (ev) => {
+        const dg = s.diagnostics;
+        showTip(ev, `<b>${s.rank.replace("-", "\u2212")} ${sc.name}</b>`
+          + `${s.area_ha.toFixed(0)} ha · CHM ${s.chm_m} m · Score ${fmtSign(s.mean_score, 3)}<br>`
+          + `NDVI ${dg.ndvi_17_18} &rarr; ${dg.ndvi_24_25} · &Delta;LST ${fmtSign(dg.dlst_shift, 1)}&deg;C`);
+      });
+      g.addEventListener("mouseleave", hideTip);
+    });
+
+    // Top-left scale bar + <- N arrow
+    const sx = 44, sy = 88, sw = 250;
+    const fg = dark ? "#ffffff" : "#1f1f1f";
+    el("rect", { x: sx - 16, y: sy - 54, width: sw + 132, height: 74, rx: 4, fill: dark ? "rgba(10,10,12,0.72)" : "rgba(255,255,255,0.84)", stroke: dark ? "none" : "rgba(0,0,0,0.12)", "stroke-width": 2 }, svg);
+    el("line", { x1: sx, y1: sy, x2: sx + sw, y2: sy, stroke: fg, "stroke-width": 4.5 }, svg);
+    el("line", { x1: sx, y1: sy - 8, x2: sx, y2: sy + 8, stroke: fg, "stroke-width": 3.5 }, svg);
+    el("line", { x1: sx + sw, y1: sy - 8, x2: sx + sw, y2: sy + 8, stroke: fg, "stroke-width": 3.5 }, svg);
+    el("text", { x: sx, y: sy - 18, style: `font-family:Inter,sans-serif;font-size:21px;letter-spacing:0.06em;fill:${fg}` }, svg).textContent = "20 km";
+
+    const nx = sx + sw + 44, ny = sy - 14;
+    el("line", { x1: nx + 42, y1: ny, x2: nx, y2: ny, stroke: fg, "stroke-width": 3.5 }, svg);
+    el("polygon", { points: `${nx - 4},${ny} ${nx + 12},${ny - 8} ${nx + 12},${ny + 8}`, fill: fg }, svg);
+    el("text", { x: nx + 52, y: ny + 7, style: `font-family:Inter,sans-serif;font-size:22px;font-weight:500;letter-spacing:0.06em;fill:${fg}` }, svg).textContent = "N";
+  }
+
+  // =========================================================
+  // 3. ROW 2 — PAIRED POSITIVE (LEFT) & ANTI-VECTOR (RIGHT) ZOOMS
+  // =========================================================
+  function renderZoomCard(s) {
+    const dark = isDark();
+    const isPos = s.kind === "positive";
+    const isAct = selectedSiteId === s.id;
+    const dg = s.diagnostics;
+    const sc = SITE_COPY[s.id] || { name: s.geocode.county, story: "" };
+    const cells = [
+      { label: "2017 RGB", sub: `NDVI ${dg.ndvi_17_18.toFixed(2)}`, src: `../../data/ae_three_vectors/crops/${s.id}_2017_rgb.png` },
+      { label: "2025 RGB", sub: `NDVI ${dg.ndvi_24_25.toFixed(2)}`, src: `../../data/ae_three_vectors/crops/${s.id}_2025_rgb.png` },
+      { label: dark ? "10 m Vanimo" : "10 m Velocity", sub: `m ${s.m17.toFixed(2)}→${s.m25.toFixed(2)}`, src: `../../data/ae_three_vectors/crops/${s.id}_${dark ? "vanimo" : "bam"}.png` },
+    ];
+    return `
+      <article class="zoom-block ${isAct ? "active" : ""}" data-site="${s.id}">
+        <div class="zb-top">
+          <h3 class="zb-title"><span class="zb-rank ${isPos ? "pos" : "neg"}">${s.rank.replace("-", "\u2212")}</span>${sc.name}</h3>
+          <div class="zb-metrics">
+            <span><strong>${s.area_ha >= 1000 ? Math.round(s.area_ha).toLocaleString() : s.area_ha.toFixed(1)} ha</strong></span>
+            <span>CHM <strong>${s.chm_m} m</strong></span>
+            <span>&Delta;LST <strong style="color:${dg.dlst_shift <= 0 ? pos1Col() : neg1Col()}">${fmtSign(dg.dlst_shift, 1)}&deg;C</strong></span>
+          </div>
+        </div>
+        <p class="zb-story">${sc.story}</p>
+        <div class="triptych">
+          ${cells.map((c, idx) => `
+            <div class="trip-cell">
+              <figure>
+                <div class="trip-img-wrap">
+                  <img src="${c.src}" alt="${sc.name} — ${c.label}">
+                  <svg viewBox="0 0 240 240">
+                    <circle cx="120" cy="120" r="17" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+                    ${idx === 2 ? `
+                      <line x1="16" y1="222" x2="116" y2="222" stroke="#ffffff" stroke-width="2.6"/>
+                      <text x="16" y="214" fill="#ffffff" style="font-family:Inter,sans-serif;font-size:11px;paint-order:stroke;stroke:rgba(0,0,0,.84);stroke-width:3px">1 km</text>
+                    ` : ""}
+                  </svg>
+                </div>
+                <figcaption class="trip-cap">
+                  <span class="t-label">${c.label}</span>
+                  <span class="nums">${c.sub}</span>
+                </figcaption>
+              </figure>
+            </div>
+          `).join("")}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderZoomCols() {
+    const vd = D.vectors[activeVec];
+    const cp = VEC_COPY[activeVec];
+    const { pos, neg } = getActiveSites();
+    document.getElementById("zoomTtl").textContent = cp.zoomTtl;
+    document.getElementById("posColTag").textContent = cp.posHead;
+    document.getElementById("posColStat").textContent = `${Math.round(vd.pos_km2).toLocaleString()} km\u00b2 (${vd.pos_pct.toFixed(1)}%)`;
+    document.getElementById("negColTag").textContent = cp.negHead;
+    document.getElementById("negColStat").textContent = `${Math.round(vd.neg_km2).toLocaleString()} km\u00b2 (${vd.neg_pct.toFixed(1)}%)`;
+    document.getElementById("posZoomCol").innerHTML = pos.map(renderZoomCard).join("");
+    document.getElementById("negZoomCol").innerHTML = neg.map(renderZoomCard).join("");
+    document.querySelectorAll(".zoom-block").forEach((card) => {
+      card.addEventListener("click", () => toggleSite(card.dataset.site));
+    });
+  }
+
+  // =========================================================
+  // 4. ROW 3A — PAIRED DECADAL LANDSAT TRAJECTORIES
+  // =========================================================
+  function renderPairedTraj(containerId, legendId, sites, colors, kind) {
+    const box = document.getElementById(containerId);
+    box.innerHTML = "";
+    const w = Math.max(320, box.clientWidth || 540);
+    const h = 286;
+    const m = { t: 22, r: 16, b: 28, l: 44 };
+    const pw = w - m.l - m.r;
+    const topY0 = m.t, topH = 114;
+    const botY0 = m.t + topH + 32, botH = 88;
+
+    const svg = el("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h }, box);
+    const xMin = 2013, xMax = 2026;
+    const sx = (yr) => m.l + ((yr - xMin) / (xMax - xMin)) * pw;
+
+    const aefX0 = sx(2017), aefX1 = sx(2025);
+    const shade = kind === "positive" ? "var(--pos-soft)" : "var(--neg-soft)";
+    el("rect", { x: aefX0, y: topY0, width: aefX1 - aefX0, height: topH, fill: shade, opacity: 0.72 }, svg);
+    el("rect", { x: aefX0, y: botY0, width: aefX1 - aefX0, height: botH, fill: shade, opacity: 0.72 }, svg);
+    el("text", { x: (aefX0 + aefX1) / 2, y: topY0 - 6, class: "sans", "text-anchor": "middle", fill: css("--muted") }, svg).textContent = "AlphaEarth 2017–2025";
+
+    const dMin = -5, dMax = 16;
+    const syT = (v) => topY0 + topH - ((Math.max(dMin, Math.min(dMax, v)) - dMin) / (dMax - dMin)) * topH;
+    [-4, 0, 5, 10, 15].forEach((v) => {
+      const y = syT(v);
+      el("line", { x1: m.l, y1: y, x2: w - m.r, y2: y, class: v === 0 ? "ax" : "grid", "stroke-dasharray": v === 0 ? "3 3" : "" }, svg);
+      el("text", { x: m.l - 7, y: y + 4, "text-anchor": "end" }, svg).textContent = v === 0 ? "0\u00b0" : (v > 0 ? `+${v}\u00b0` : `\u2212${Math.abs(v)}\u00b0`);
+    });
+    el("text", { x: m.l, y: topY0 - 6, class: "sans lab" }, svg).textContent = "\u0394LST vs. mature forest (\u00b0C)";
+
+    const vMin = 0.3, vMax = 1.0;
+    const syB = (v) => botY0 + botH - ((Math.max(vMin, Math.min(vMax, v)) - vMin) / (vMax - vMin)) * botH;
+    [0.3, 0.65, 1.0].forEach((v) => {
+      const y = syB(v);
+      el("line", { x1: m.l, y1: y, x2: w - m.r, y2: y, class: v === 0.3 ? "ax" : "grid" }, svg);
+      el("text", { x: m.l - 7, y: y + 4, "text-anchor": "end" }, svg).textContent = v.toFixed(1);
+    });
+    el("text", { x: m.l, y: botY0 - 7, class: "sans lab" }, svg).textContent = "Summer NDVI (greenness)";
+
+    sites.forEach((s, idx) => {
+      const col = colors[idx];
+      const dashed = idx === 1 ? "5 3" : "";
+      const isDim = selectedSiteId && selectedSiteId !== s.id;
+      const op = isDim ? 0.25 : 1;
+      const sw = selectedSiteId === s.id ? 2.8 : 2.1;
+
+      const pT = s.annual.map((r, i) => `${i === 0 ? "M" : "L"}${sx(r.year).toFixed(1)},${syT(r.dlst_c).toFixed(1)}`).join(" ");
+      el("path", { d: pT, fill: "none", stroke: col, "stroke-width": sw, "stroke-dasharray": dashed, opacity: op }, svg);
+      s.annual.forEach((r) => {
+        el("circle", {
+          cx: sx(r.year), cy: syT(r.dlst_c),
+          r: (r.year === 2017 || r.year === 2025) ? 3.8 : 2.3,
+          fill: (r.year === 2017 || r.year === 2025) ? col : css("--paper"),
+          stroke: col, "stroke-width": 1.5, opacity: op
+        }, svg);
+      });
+
+      const pB = s.annual.map((r, i) => `${i === 0 ? "M" : "L"}${sx(r.year).toFixed(1)},${syB(r.ndvi).toFixed(1)}`).join(" ");
+      el("path", { d: pB, fill: "none", stroke: col, "stroke-width": sw * 0.92, "stroke-dasharray": dashed, opacity: op }, svg);
+    });
+
+    [2013, 2015, 2017, 2019, 2021, 2023, 2025].forEach((yr) => {
+      const x = sx(yr);
+      el("line", { x1: x, y1: botY0 + botH, x2: x, y2: botY0 + botH + 4, class: "ax" }, svg);
+      el("text", { x, y: botY0 + botH + 17, "text-anchor": "middle" }, svg).textContent = yr;
+    });
+
+    const hoverLine = el("line", { x1: 0, y1: topY0, x2: 0, y2: botY0 + botH, stroke: css("--ink"), "stroke-width": 1, "stroke-dasharray": "2 2", opacity: 0 }, svg);
+    const allYrs = Array.from({ length: 14 }, (_, i) => 2013 + i);
+    const stepW = pw / 13;
+    allYrs.forEach((yr) => {
+      const cx = sx(yr);
+      const hit = el("rect", { x: Math.max(m.l, cx - stepW / 2), y: topY0, width: stepW, height: (botY0 + botH) - topY0, fill: "transparent", style: "cursor:crosshair" }, svg);
+      hit.addEventListener("mousemove", (ev) => {
+        hoverLine.setAttribute("x1", cx); hoverLine.setAttribute("x2", cx); hoverLine.setAttribute("opacity", "0.55");
+        const lines = sites.map((s) => {
+          const r = s.annual.find((a) => a.year === yr);
+          const nm = (SITE_COPY[s.id]?.name || s.id).split(",")[0];
+          return r ? `${s.rank.replace("-", "\u2212")} ${nm}: \u0394LST ${fmtSign(r.dlst_c, 1)}\u00b0C · NDVI ${r.ndvi.toFixed(2)}` : `${s.rank} ${nm}: n/a`;
+        }).join("<br>");
+        showTip(ev, `<b>${yr}</b>${lines}`);
+      });
+      hit.addEventListener("mouseleave", () => { hoverLine.setAttribute("opacity", "0"); hideTip(); });
+    });
+
+    document.getElementById(legendId).innerHTML = sites.map((s, idx) => {
+      const nm = (SITE_COPY[s.id]?.name || s.id).split(",")[0];
+      return `<span><i class="${idx === 0 ? "sol" : "dash"}" style="${idx === 0 ? `background:${colors[idx]}` : `border-top-color:${colors[idx]}`}"></i>${s.rank.replace("-", "\u2212")} ${nm} (${fmtSign(s.diagnostics.dlst_shift, 1)}&deg;C)</span>`;
+    }).join("");
+  }
+
+  function renderTrajectories() {
+    document.getElementById("trajTtl").textContent = VEC_COPY[activeVec].trajTtl;
+    const { pos, neg } = getActiveSites();
+    renderPairedTraj("chPosTraj", "legPosTraj", pos, [pos1Col(), pos2Col()], "positive");
+    renderPairedTraj("chNegTraj", "legNegTraj", neg, [neg1Col(), neg2Col()], "negative");
+
+    // Full 12-site table
+    const rows = [];
+    for (const vk of ["v1_clearcut", "v2_developing", "v3_mature_stability"]) {
+      for (const side of ["positive", "negative"]) {
+        for (const s of D.showcase_by_vector[vk][side]) {
+          const dg = s.diagnostics;
+          rows.push(`<tr>
+            <td>${vk.slice(0, 2).toUpperCase()} ${s.rank.replace("-", "\u2212")}</td>
+            <td>${SITE_COPY[s.id]?.name || s.geocode.county}</td>
+            <td>${s.area_ha.toFixed(1)} ha</td>
+            <td>${s.chm_m} m</td>
+            <td>${fmtSign(s.mean_score, 3)}</td>
+            <td>${s.m17.toFixed(2)} &rarr; ${s.m25.toFixed(2)}</td>
+            <td>${dg.ndvi_17_18.toFixed(2)} &rarr; ${dg.ndvi_24_25.toFixed(2)}</td>
+            <td>${fmtSign(dg.dlst_shift, 2)}&deg;C</td>
+          </tr>`);
+        }
+      }
+    }
+    document.getElementById("tbSites").innerHTML = `<summary>View data — all 12 validated patches across V1, V2, and V3</summary>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Pole</th><th>Location</th><th>Area</th><th>CHM</th><th>Score</th><th>Mature Align</th><th>NDVI 17&rarr;25</th><th>&Delta;LST Shift</th></tr></thead>
+        <tbody>${rows.join("")}</tbody>
+      </table></div>`;
+  }
+
+  // =========================================================
+  // 5. ROW 3B — THREE-VECTOR COMPARISON & 64-D GEOMETRY TABLE
+  // =========================================================
+  function renderCompareAndGeometry() {
+    const box = document.getElementById("chCompare");
+    box.innerHTML = "";
+    const w = Math.max(320, box.clientWidth || 540);
+    const h = 228;
+    const m = { t: 24, r: 58, b: 22, l: 150 };
+    const pw = w - m.l - m.r, ph = h - m.t - m.b;
+    const svg = el("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h }, box);
+
+    const rows = [
+      { key: "v1_clearcut", label: "V1 Clear-Cut", sub: "Recovery vs. loss", ...D.vectors.v1_clearcut },
+      { key: "v2_developing", label: "V2 Developing (⊥)", sub: "Growth vs. thinning", ...D.vectors.v2_developing },
+      { key: "v3_mature_stability", label: "V3 Mature Core", sub: "Stability vs. ejection", ...D.vectors.v3_mature_stability },
+    ];
+    const midX = m.l + pw * 0.34;
+    const leftSpan = midX - m.l - 38;
+    const rightSpan = (w - m.r) - midX - 42;
+    const scaleNeg = (v) => (v / 1100) * leftSpan;
+    const scalePos = (v) => (v / 4400) * rightSpan;
+
+    el("line", { x1: midX, y1: m.t, x2: midX, y2: m.t + ph, class: "ax" }, svg);
+    el("text", { x: midX - 8, y: m.t - 7, class: "sans", "text-anchor": "end", fill: neg1Col() }, svg).textContent = "\u2190 Anti-vector (km\u00b2)";
+    el("text", { x: midX + 8, y: m.t - 7, class: "sans", "text-anchor": "start", fill: pos1Col() }, svg).textContent = "Positive vector (km\u00b2) \u2192";
+    el("text", { x: w - 4, y: m.t - 7, class: "sans", "text-anchor": "end" }, svg).textContent = "+/\u2212";
+
+    const rowH = ph / rows.length;
+    const barH = 24;
+    rows.forEach((r, i) => {
+      const cy = m.t + (i + 0.5) * rowH;
+      const isAct = r.key === activeVec;
+      if (isAct) el("rect", { x: 0, y: cy - rowH * 0.44, width: w, height: rowH * 0.88, fill: "var(--tint)", rx: 2 }, svg);
+      el("text", { x: m.l - 10, y: cy - 1, class: isAct ? "ink" : "lab", "text-anchor": "end" }, svg).textContent = r.label;
+      el("text", { x: m.l - 10, y: cy + 13, "text-anchor": "end", style: "font-size:11px" }, svg).textContent = r.sub;
+
+      const wn = Math.max(3, scaleNeg(r.neg_km2));
+      const wp = Math.max(3, scalePos(r.pos_km2));
+      el("rect", { x: midX - wn, y: cy - barH / 2, width: wn, height: barH, fill: neg1Col(), rx: 1 }, svg);
+      el("rect", { x: midX, y: cy - barH / 2, width: wp, height: barH, fill: pos1Col(), rx: 1 }, svg);
+
+      el("text", { x: midX - wn - 5, y: cy + 4, "text-anchor": "end", style: "font-size:11.5px" }, svg).textContent = Math.round(r.neg_km2);
+      el("text", { x: midX + wp + 5, y: cy + 4, "text-anchor": "start", style: "font-size:11.5px" }, svg).textContent = Math.round(r.pos_km2).toLocaleString();
+      el("text", { x: w - 4, y: cy + 4, class: "ink", "text-anchor": "end", style: "font-size:12px" }, svg).textContent = `${r.ratio.toFixed(2)}\u00d7`;
+    });
+
+    const g = D.meta.geometry;
+    document.getElementById("geoMatrix").innerHTML = `
+      <table class="geo-table">
+        <thead><tr><th>Training Cohort</th><th>Mean ||&beta;||</th><th>Proj. V1</th><th>Proj. V2&perp;</th><th>LOO cos</th></tr></thead>
+        <tbody>
+          <tr><td class="ink">R1 Clear-Cut Recovery (n=6)</td><td>${g.mean_mag_r1.toFixed(4)}</td><td style="color:${pos1Col()}">+0.891</td><td>+0.011</td><td>+${g.loo_r1_mean.toFixed(3)}</td></tr>
+          <tr><td class="ink">R2 Developing Forest (n=7)</td><td>${g.mean_mag_r2.toFixed(4)}</td><td>&minus;0.109</td><td style="color:${pos1Col()}">+0.459</td><td>+${g.loo_r2_raw_mean.toFixed(3)} raw</td></tr>
+          <tr><td class="ink">R3 Mature Controls (n=18)</td><td>${g.mean_mag_r3.toFixed(4)}</td><td>&minus;0.230</td><td>+0.005</td><td>+${g.loo_r3_drift_mean.toFixed(3)} drift</td></tr>
+        </tbody>
+      </table>
+      <p class="t-small" style="margin-top:10px">
+        Angle between drift-corrected V1 and V2: <strong style="font-weight:400;color:var(--ink)">${g.angle_v1_v2net_deg}&deg;</strong> (cos = +${g.cos_v1_v2net.toFixed(3)}) &middot; Mature centroid stability (2017&rarr;2025): <strong style="font-weight:400;color:var(--ink)">${g.mature_centroid_cos_17_25.toFixed(4)}</strong>.
+      </p>
+    `;
+  }
+
+  // Controls
+  document.getElementById("roadsToggleBtn").addEventListener("click", (e) => {
+    showRoadsRivers = !showRoadsRivers;
+    e.currentTarget.setAttribute("aria-pressed", String(showRoadsRivers));
+    document.getElementById("mapKey").style.opacity = showRoadsRivers ? "1" : "0.35";
+    renderMap();
+  });
+
+  const themeBtn = document.getElementById("themeBtn");
+  function renderAll() {
+    renderVecStrip();
+    renderMap();
+    renderZoomCols();
+    renderTrajectories();
+    renderCompareAndGeometry();
+    themeBtn.textContent = isDark() ? "White page" : "Black page";
+  }
+  themeBtn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    renderAll();
+  });
+  const qp = new URLSearchParams(window.location.search);
+  if (qp.get("theme") === "dark" || qp.get("theme") === "light") root.dataset.theme = qp.get("theme");
+  if (qp.get("vec") && VEC_COPY[qp.get("vec")]) activeVec = qp.get("vec");
+
+  let rTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(rTimer);
+    rTimer = setTimeout(() => { renderTrajectories(); renderCompareAndGeometry(); }, 120);
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

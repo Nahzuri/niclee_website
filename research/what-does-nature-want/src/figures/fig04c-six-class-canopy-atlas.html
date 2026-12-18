@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 4c // 6-Category Forest Segmentation &amp; 1 m Meta Canopy Crown Atlas (Central Virginia)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   NIC LEE VISUAL STYLE TOKENS (v2.0, White/Black Page Adaptive)
+   Figure 4c: 6-Class Forest Succession Segmentation + Full-Region
+   1 m Meta/WRI Canopy Height Individual Tree Crown Watershed Atlas
+   ========================================================= */
+:root{
+  --paper:#ffffff; --tint:#f4f4f4; --dark:#2b2b2b;
+  --rule:#d9d9d9; --stroke:#949494;
+  --muted:#767676; --text:#4a4a4a; --ink:#1f1f1f;
+  --sans:"Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"EB Garamond","Adobe Garamond Pro",Garamond,Georgia,serif;
+  --fs-label:11px; --fs-small:13px; --fs-body:17px;
+  --track:.12em;
+  --s1:4px; --s2:8px; --s3:16px; --s4:32px; --s5:52px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#000000; --tint:#141414; --dark:#1c1c1c;
+    --rule:#2e2e2e; --stroke:#6b6b6b;
+    --muted:#8c8c8c; --text:#c8c8c8; --ink:#f2f2f2;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#000000; --tint:#141414; --dark:#1c1c1c;
+  --rule:#2e2e2e; --stroke:#6b6b6b;
+  --muted:#8c8c8c; --text:#c8c8c8; --ink:#f2f2f2;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--serif);font-size:var(--fs-body);line-height:1.48;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+
+.t-small{font-family:var(--serif);font-size:var(--fs-small);line-height:1.45;color:var(--muted)}
+.t-label{font-family:var(--sans);font-weight:400;font-size:var(--fs-label);line-height:1.3;letter-spacing:var(--track);text-transform:uppercase;color:var(--ink)}
+.nums{font-variant-numeric:lining-nums tabular-nums}
+
+.wrap{max-width:1200px;margin:0 auto;padding:var(--s4) 28px var(--s5)}
+@media (max-width:700px){.wrap{padding:16px 14px 36px}}
+
+.top-bar{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);border-top:1px solid var(--rule);padding-top:var(--s2);padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:22px;flex-wrap:wrap}
+.ttl-group{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.fig-id{color:var(--ink)}
+.fig-ttl{font-style:italic;color:var(--ink);font-size:var(--fs-body)}
+
+.btn{font-family:var(--sans);font-size:var(--fs-label);letter-spacing:var(--track);text-transform:uppercase;border:1px solid var(--rule);background:none;color:var(--ink);padding:5px 10px;cursor:pointer;border-radius:2px;white-space:nowrap;line-height:1.2}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-sm{padding:3px 8px;font-size:10px;letter-spacing:.09em}
+
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--sans);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border:none;background:none;color:var(--muted);cursor:pointer;border-right:1px solid var(--rule);white-space:nowrap;line-height:1.25}
+.seg button:last-child{border-right:none}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* ---------- 6-Category Legend Cards ---------- */
+.cls-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:28px}
+@media (max-width:1020px){.cls-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.cls-grid{grid-template-columns:repeat(2,1fr)}}
+.cls-card{border:1px solid var(--rule);border-top-width:3px;border-radius:2px;padding:9px 10px;background:none}
+.cls-card .cc-name{font-family:var(--sans);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);font-weight:500;line-height:1.3;margin-bottom:4px}
+.cls-card .cc-val{font-family:var(--serif);font-size:21px;line-height:1.15;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.cls-card .cc-sub{font-size:12px;color:var(--muted);line-height:1.35;margin-top:3px;font-variant-numeric:lining-nums tabular-nums}
+
+.band{margin-bottom:38px}
+.fig-head{border-top:1px solid var(--rule);padding-top:8px;color:var(--ink);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.head-ctrls{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ttl{font-style:italic;color:var(--ink);font-size:var(--fs-body);margin:0}
+.cap{margin:2px 0 12px;max-width:90ch}
+
+/* ---------- Row 1: Horizontal 2:1 Map ---------- */
+.map-frame{position:relative;width:100%;aspect-ratio:2/1;border:1px solid var(--rule);background:var(--paper);overflow:hidden}
+.map-frame img{display:block;width:100%;height:100%;object-fit:fill}
+.map-frame svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map-pin{cursor:pointer}
+.map-label-geo{font-family:var(--sans);font-size:20px;letter-spacing:.09em;text-transform:uppercase;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:6.5px;stroke-linejoin:round;pointer-events:none}
+.map-label-pin{font-family:var(--sans);font-weight:500;font-size:22px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:6.5px;stroke-linejoin:round;pointer-events:none}
+
+.map-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:9px;font-size:12px;color:var(--muted)}
+.map-key{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.map-key span{display:inline-flex;align-items:center;gap:6px}
+.map-key i{display:inline-block;width:14px;height:0}
+
+/* ---------- Row 2: 6 Native 1 m Canopy Crown Plates (3x2 Gallery) ---------- */
+.crown-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:940px){.crown-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.crown-grid{grid-template-columns:1fr}}
+.crown-card{border:1px solid var(--rule);border-radius:2px;padding:10px;background:none;transition:border-color .15s}
+.crown-card.active{border-color:var(--ink);background:var(--tint)}
+.crown-card .cr-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
+.crown-card .cr-ttl{font-style:italic;font-size:16px;color:var(--ink);margin:0}
+.crown-card .cr-num{font-family:var(--sans);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.crown-card .cr-sub{font-size:12px;color:var(--muted);margin:0 0 8px;line-height:1.35}
+.crown-img-wrap{position:relative;aspect-ratio:1/1;border:1px solid var(--rule);background:var(--paper);overflow:hidden}
+.crown-img-wrap img{display:block;width:100%;height:100%;object-fit:cover}
+.crown-img-wrap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.crown-stats{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--muted);font-variant-numeric:lining-nums tabular-nums;flex-wrap:wrap}
+.crown-stats strong{font-weight:400;color:var(--ink)}
+
+/* ---------- Row 3: Morphometrics ---------- */
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 34px;align-items:start}
+@media (max-width:920px){.pair-grid{grid-template-columns:1fr}}
+.pair-grid>*{min-width:0}
+
+.legend-inline{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;font-size:12px;color:var(--text);margin:0 0 8px}
+.legend-inline span{display:inline-flex;align-items:center;gap:5px}
+.legend-inline i.sol{width:13px;height:2.4px;display:block}
+.legend-inline i.sw{width:10px;height:10px;display:block;border-radius:1px}
+
+.plot{width:100%;position:relative}
+.plot svg{display:block;overflow:visible}
+.plot svg text{font-family:var(--serif);font-size:12.5px;fill:var(--muted);font-variant-numeric:lining-nums tabular-nums}
+.plot svg text.sans{font-family:var(--sans);font-size:10.5px;letter-spacing:.04em}
+.plot svg text.lab{fill:var(--text)}
+.plot svg text.ink{fill:var(--ink)}
+.plot svg .ax{stroke:var(--stroke);stroke-width:1;fill:none}
+.plot svg .grid{stroke:var(--rule);stroke-width:1}
+
+.stat-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:lining-nums tabular-nums;margin-top:6px}
+.stat-table th,.stat-table td{text-align:left;padding:5px 8px 5px 0;border-top:1px solid var(--rule);white-space:nowrap}
+.stat-table th{font-weight:400;color:var(--muted);font-style:italic}
+.stat-table td{color:var(--text)}
+.stat-table td.ink{color:var(--ink)}
+.sw-dot{display:inline-block;width:9px;height:9px;border-radius:1px;margin-right:6px;vertical-align:0px}
+
+.method-note{margin-top:34px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);line-height:1.5;max-width:96ch}
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--paper);border:1px solid var(--rule);box-shadow:0 6px 20px -8px rgba(0,0,0,.24);padding:7px 10px;border-radius:2px;font-size:13px;color:var(--text);opacity:0;transition:opacity .1s;font-variant-numeric:lining-nums tabular-nums;max-width:290px}
+.tip.on{opacity:1}
+.tip b{font-weight:400;color:var(--ink);display:block;font-style:italic;margin-bottom:2px}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="top-bar">
+    <div class="ttl-group">
+      <span class="t-small fig-id">Figure 4c</span>
+      <span class="fig-ttl">Six-category forest segmentation &amp; 1 m Meta canopy crown atlas (Central Virginia, 13,422 km&sup2;)</span>
+    </div>
+    <button class="btn" id="themeBtn" type="button">Black page</button>
+  </div>
+
+  <!-- 6-Category Summary Strip -->
+  <div class="cls-grid" id="clsGrid"></div>
+
+  <!-- ROW 1: FULL HORIZONTAL 2:1 MAP (Toggle 1 m Canopy Crowns vs 10 m Succession Segmentation) -->
+  <section class="band">
+    <div class="t-small fig-head">
+      <span id="mapTag">a · regional 6-category canopy crown map (13.42 billion 1 m pixels segmented)</span>
+      <div class="head-ctrls">
+        <div class="seg" id="layerSeg">
+          <button type="button" data-layer="crowns" aria-pressed="true">1 m Meta crowns</button>
+          <button type="button" data-layer="seg10m" aria-pressed="false">10 m segmentation</button>
+        </div>
+        <button class="btn btn-sm" id="roadsToggleBtn" type="button" aria-pressed="true">Roads &amp; rivers</button>
+      </div>
+    </div>
+    <p class="ttl" id="mapTtl">Every individual tree crown across Central Virginia segmented at 1 m and color-coded into six ecological trajectories</p>
+    <p class="t-small cap" id="mapCap"></p>
+
+    <div class="map-frame">
+      <img id="mapImg" alt="Regional 6-category segmented canopy map of Central Virginia">
+      <svg id="mapOverlay" viewBox="0 0 2048 1024" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="map-foot">
+      <div class="map-key" id="mapKey">
+        <span><i style="border-top:2px solid var(--stroke)"></i>Highways &amp; roads</span>
+        <span><i style="border-top:2px solid #4e9bc7"></i>Rivers</span>
+        <span><i style="border-top:1.8px dashed #c49234"></i>Piedmont / Blue Ridge line</span>
+        <span>Oriented &larr; North (90&deg; CCW)</span>
+      </div>
+      <span id="crownTotalsNote"></span>
+    </div>
+  </section>
+
+  <!-- ROW 2: 6 NATIVE 1-METER INDIVIDUAL CROWN SHOWCASE PLATES (1024 x 1024 m each!) -->
+  <section class="band">
+    <div class="t-small fig-head">
+      <span>b · native 1-meter individual tree crown plates (1.0 &times; 1.0 km windows · watershed boundaries drawn at 1 m)</span>
+      <span class="t-small">Each crown colored by majority 6-class trajectory &amp; shaded by Meta 1 m canopy height</span>
+    </div>
+    <p class="ttl">individual tree crowns across all six forest trajectories — from young regenerating gaps to 25–30 m mature hardwood domes</p>
+    <div class="crown-grid" id="crownGrid" style="margin-top:12px"></div>
+  </section>
+
+  <!-- ROW 3: REGIONAL CROWN MORPHOMETRICS -->
+  <div class="pair-grid">
+    <section>
+      <div class="t-small fig-head"><span>c · treetop height distribution by trajectory class (all segmented crowns)</span></div>
+      <p class="ttl">mature stable and simplifying canopies peak at 20–24 m; developing forests bridge 14–20 m; clear-cuts sit below 12 m</p>
+      <div class="legend-inline" id="legHist"></div>
+      <div class="plot" id="chHeightDist"></div>
+    </section>
+
+    <section>
+      <div class="t-small fig-head"><span>d · full-region 1 m crown census &amp; structural complexity (&sigma;<sub>H</sub>)</span></div>
+      <p class="ttl">crown diameter, canopy height, and internal structural heterogeneity across six succession regimes</p>
+      <div id="censusTable"></div>
+    </section>
+  </div>
+
+  <p class="method-note" id="methodNote"></p>
+</main>
+
+<div class="tip" id="tip"></div>
+
+<script src="../../data/ae_six_class_segmentation.js"></script>
+<script src="../../data/ae_canopy_1m_summary.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const S6 = window.AE_SIX_CLASS;
+  const C1 = window.AE_CANOPY_1M;
+  const root = document.documentElement;
+  const isDark = () => {
+    const t = root.dataset.theme;
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  };
+  const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
+  const colOf = (c) => (isDark() ? c.dark : c.light);
+
+  let activeLayer = "crowns"; // 'crowns' | 'seg10m'
+  let showRoadsRivers = true;
+  let activeShowcase = null;
+
+  const [UX0, UY0, UX1, UY1] = S6.meta.map_utm_bbox;
+  function utmToHorizPx(ux, uy) {
+    const ox = ((ux - UX0) / (UX1 - UX0)) * 1024;
+    const oy = ((UY1 - uy) / (UY1 - UY0)) * 2048;
+    return [oy, 1024 - ox];
+  }
+  function latLonToUtm17N(latDeg, lonDeg) {
+    const a = 6378137.0, e2 = 0.00669437999014, ePrime2 = e2 / (1 - e2), k0 = 0.9996;
+    const lat = latDeg * Math.PI / 180, lon = lonDeg * Math.PI / 180, lon0 = -81 * Math.PI / 180;
+    const sinL = Math.sin(lat), cosL = Math.cos(lat), tanL = Math.tan(lat);
+    const N = a / Math.sqrt(1 - e2 * sinL * sinL), T = tanL * tanL, C = ePrime2 * cosL * cosL, A = cosL * (lon - lon0);
+    const M = a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 * e2 * e2 / 256) * lat - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 * e2 * e2 / 1024) * Math.sin(2 * lat) + (15 * e2 * e2 / 256 + 45 * e2 * e2 * e2 / 1024) * Math.sin(4 * lat) - (35 * e2 * e2 * e2 / 3072) * Math.sin(6 * lat));
+    return [
+      500000 + k0 * N * (A + (1 - T + C) * Math.pow(A, 3) / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ePrime2) * Math.pow(A, 5) / 120),
+      k0 * (M + N * tanL * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * Math.pow(A, 4) / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ePrime2) * Math.pow(A, 6) / 720))
+    ];
+  }
+
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, parent = null) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const tip = document.getElementById("tip");
+  function showTip(ev, html) {
+    tip.innerHTML = html;
+    tip.classList.add("on");
+    const pad = 14;
+    tip.style.left = Math.max(pad, Math.min(window.innerWidth - tip.offsetWidth - pad, ev.clientX + 14)) + "px";
+    tip.style.top = Math.max(pad, Math.min(window.innerHeight - tip.offsetHeight - pad, ev.clientY + 14)) + "px";
+  }
+  const hideTip = () => tip.classList.remove("on");
+  const fmtM = (n) => n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : (n / 1e3).toFixed(0) + "k";
+
+  // =========================================================
+  // 1. 6-CATEGORY SUMMARY CARDS
+  // =========================================================
+  function renderClsCards() {
+    document.getElementById("clsGrid").innerHTML = S6.classes.map((c) => {
+      const c1 = C1.classes.find((x) => x.id === c.id);
+      const col = colOf(c);
+      return `
+        <div class="cls-card" style="border-top-color:${col}">
+          <div class="cc-name">${c.label}</div>
+          <div class="cc-val">${c.area_km2.toLocaleString()} km&sup2;</div>
+          <div class="cc-sub">
+            ${fmtM(c1.crown_count)} crowns (${c.pct_region}%)<br>
+            Top H ${c1.mean_top_height_m.toFixed(1)} m · &Oslash; ${c1.mean_crown_diam_m.toFixed(1)} m
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // =========================================================
+  // 2. ROW 1 — FULL HORIZONTAL MAP
+  // =========================================================
+  const LANDMARKS = [
+    { name: "Charlottesville", lat: 38.0293, lon: -78.4767, dx: -14, dy: -14, anchor: "end" },
+    { name: "Waynesboro",      lat: 38.0685, lon: -78.8895, dx: -14, dy: 24,  anchor: "end" },
+    { name: "Farmville",       lat: 37.3021, lon: -78.3919, dx: -14, dy: 24,  anchor: "end" },
+    { name: "Blue Ridge",      lat: 38.195,  lon: -78.735,  dx: 0,   dy: 0,   anchor: "middle", italic: true },
+    { name: "James River",     lat: 37.685,  lon: -78.640,  dx: 0,   dy: 0,   anchor: "middle", italic: true },
+  ];
+
+  function renderMap() {
+    const dark = isDark();
+    const isCrowns = activeLayer === "crowns";
+    document.getElementById("mapImg").src = isCrowns
+      ? (dark ? C1.meta.map_dark_png : C1.meta.map_light_png)
+      : (dark ? S6.meta.map_dark_png : S6.meta.map_light_png);
+
+    document.getElementById("mapTag").textContent = isCrowns
+      ? `a · 1 m Meta canopy crowns color-coded by 6 succession classes (${(C1.meta.total_segmented_crowns / 1e6).toFixed(2)}M individual crowns)`
+      : `a · 10 m AlphaEarth 6-category forest segmentation (${S6.meta.classified_forest_km2.toLocaleString()} km² classified forest)`;
+    document.getElementById("mapCap").textContent = isCrowns
+      ? `Individual tree crowns segmented via halo-padded 1 m watershed across all 13.42 billion Meta/WRI Canopy Height pixels, with every crown painted by its majority 6-class AlphaEarth trajectory and modulated by 1 m canopy height & cover. Background non-canopy renders ${dark ? "black" : "pure white"}.`
+      : `Mutually exclusive 10 m pixel classification unifying Vector 1 (clear-cut recovery vs. loss), Vector 2 (developing vs. simplifying standing forest), and Vector 3 (mature stable cores vs. mature departure). Neutral/non-forest matrix renders ${dark ? "black" : "pure white"}.`;
+    document.getElementById("crownTotalsNote").textContent = `${C1.meta.total_segmented_crowns.toLocaleString()} total crowns · ${C1.meta.classified_crowns_1_to_6.toLocaleString()} in 6 forest classes · ${C1.meta.runtime_sec}s across 24 cores`;
+
+    const svg = document.getElementById("mapOverlay");
+    svg.innerHTML = "";
+    const ov = S6.overlays || {};
+    if (showRoadsRivers) {
+      const gOv = el("g", { transform: "translate(0,1024) rotate(-90)", style: "pointer-events:none" }, svg);
+      if (ov.rivers_d) el("path", { d: ov.rivers_d, fill: "none", stroke: dark ? "rgba(126, 202, 236, 0.48)" : "rgba(32, 102, 158, 0.50)", "stroke-width": 2.3 }, gOv);
+      if (ov.primaries_d) el("path", { d: ov.primaries_d, fill: "none", stroke: dark ? "rgba(255, 255, 255, 0.18)" : "rgba(20, 24, 30, 0.18)", "stroke-width": 1.3 }, gOv);
+      if (ov.highways_d) el("path", { d: ov.highways_d, fill: "none", stroke: dark ? "rgba(255, 255, 255, 0.42)" : "rgba(20, 24, 30, 0.38)", "stroke-width": 2.2 }, gOv);
+      if (ov.eco45_boundary_d) el("path", { d: ov.eco45_boundary_d, fill: "none", stroke: dark ? "rgba(232, 194, 108, 0.58)" : "rgba(164, 114, 22, 0.72)", "stroke-width": 2.6, "stroke-dasharray": "12 9" }, gOv);
+    }
+
+    LANDMARKS.forEach((lm) => {
+      const [ux, uy] = latLonToUtm17N(lm.lat, lm.lon);
+      const [hx, hy] = utmToHorizPx(ux, uy);
+      if (!lm.italic) el("circle", { cx: hx, cy: hy, r: 6.5, fill: dark ? "#ffffff" : "#1f1f1f", stroke: dark ? "#09090b" : "#ffffff", "stroke-width": 3 }, svg);
+      el("text", {
+        x: hx + lm.dx, y: hy + lm.dy, class: "map-label-geo", "text-anchor": lm.anchor,
+        style: lm.italic ? (dark ? "font-style:italic;opacity:0.82;fill:rgba(195,228,244,0.9)" : "font-style:italic;opacity:0.84;fill:#245478") : ""
+      }, svg).textContent = lm.name;
+    });
+
+    // Plot the 6 native 1 m showcase boxes on the regional map
+    C1.showcases_1m.forEach((sc, idx) => {
+      const [hx, hy] = utmToHorizPx(sc.utm_x, sc.utm_y);
+      const isAct = activeShowcase === sc.id;
+      const g = el("g", { class: "map-pin" }, svg);
+      const clsObj = S6.classes.find((c) => c.id === sc.dominant_class_id) || S6.classes[4];
+      const fill = colOf(clsObj);
+      el("rect", {
+        x: hx - 16, y: hy - 16, width: 32, height: 32, rx: 3,
+        fill, stroke: isAct ? (dark ? "#ffffff" : "#000000") : "#ffffff",
+        "stroke-width": isAct ? 6 : 4
+      }, g);
+      el("text", {
+        x: hx, y: hy + 8, "text-anchor": "middle",
+        style: "font-family:Inter,sans-serif;font-size:21px;font-weight:500;fill:#ffffff;pointer-events:none"
+      }, g).textContent = String(idx + 1);
+      g.addEventListener("click", () => {
+        activeShowcase = activeShowcase === sc.id ? null : sc.id;
+        renderMap();
+        renderCrownPlates();
+      });
+      g.addEventListener("mousemove", (ev) => {
+        showTip(ev, `<b>#${idx + 1} ${sc.title} (1 &times; 1 km @ 1 m)</b>${sc.focus}<br>${sc.n_crowns_1km2.toLocaleString()} segmented crowns · Top H ${sc.mean_top_height_m} m · Cover ${sc.canopy_cover_pct}%`);
+      });
+      g.addEventListener("mouseleave", hideTip);
+    });
+
+    // Scale bar + <- N arrow
+    const sx = 44, sy = 88, sw = 250;
+    const fg = dark ? "#ffffff" : "#1f1f1f";
+    el("rect", { x: sx - 16, y: sy - 54, width: sw + 132, height: 74, rx: 4, fill: dark ? "rgba(10,10,12,0.74)" : "rgba(255,255,255,0.86)", stroke: dark ? "none" : "rgba(0,0,0,0.14)", "stroke-width": 2 }, svg);
+    el("line", { x1: sx, y1: sy, x2: sx + sw, y2: sy, stroke: fg, "stroke-width": 4.5 }, svg);
+    el("line", { x1: sx, y1: sy - 8, x2: sx, y2: sy + 8, stroke: fg, "stroke-width": 3.5 }, svg);
+    el("line", { x1: sx + sw, y1: sy - 8, x2: sx + sw, y2: sy + 8, stroke: fg, "stroke-width": 3.5 }, svg);
+    el("text", { x: sx, y: sy - 18, style: `font-family:Inter,sans-serif;font-size:21px;letter-spacing:0.06em;fill:${fg}` }, svg).textContent = "20 km";
+    const nx = sx + sw + 44, ny = sy - 14;
+    el("line", { x1: nx + 42, y1: ny, x2: nx, y2: ny, stroke: fg, "stroke-width": 3.5 }, svg);
+    el("polygon", { points: `${nx - 4},${ny} ${nx + 12},${ny - 8} ${nx + 12},${ny + 8}`, fill: fg }, svg);
+    el("text", { x: nx + 52, y: ny + 7, style: `font-family:Inter,sans-serif;font-size:22px;font-weight:500;letter-spacing:0.06em;fill:${fg}` }, svg).textContent = "N";
+  }
+
+  // =========================================================
+  // 3. ROW 2 — 6 NATIVE 1 m CROWN PLATES
+  // =========================================================
+  function renderCrownPlates() {
+    const dark = isDark();
+    document.getElementById("crownGrid").innerHTML = C1.showcases_1m.map((sc, idx) => `
+      <article class="crown-card ${activeShowcase === sc.id ? "active" : ""}" data-sc="${sc.id}">
+        <div class="cr-head">
+          <h3 class="cr-ttl">${idx + 1}. ${sc.title}</h3>
+          <span class="cr-num">${sc.n_crowns_1km2.toLocaleString()} crowns</span>
+        </div>
+        <p class="cr-sub">${sc.focus}</p>
+        <div class="crown-img-wrap">
+          <img src="${dark ? sc.img_dark : sc.img_light}" alt="${sc.title} native 1 m segmented tree crowns">
+          <svg viewBox="0 0 1024 1024">
+            <rect x="28" y="934" width="246" height="58" rx="4" fill="${dark ? "rgba(10,10,12,0.72)" : "rgba(255,255,255,0.84)"}"/>
+            <line x1="46" y1="974" x2="246" y2="974" stroke="${dark ? "#ffffff" : "#1f1f1f"}" stroke-width="6"/>
+            <text x="46" y="960" style="font-family:Inter,sans-serif;font-size:26px;fill:${dark ? "#ffffff" : "#1f1f1f"}">200 m (1 m/px)</text>
+          </svg>
+        </div>
+        <div class="crown-stats">
+          <span>Canopy cover <strong>${sc.canopy_cover_pct}%</strong></span>
+          <span>Top H <strong>${sc.mean_top_height_m} m</strong></span>
+          <span>Crown &Oslash; <strong>${sc.mean_crown_diam_m} m</strong></span>
+        </div>
+      </article>
+    `).join("");
+
+    document.querySelectorAll(".crown-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        activeShowcase = activeShowcase === card.dataset.sc ? null : card.dataset.sc;
+        renderMap();
+        renderCrownPlates();
+      });
+    });
+  }
+
+  // =========================================================
+  // 4. ROW 3 — CROWN HEIGHT DISTRIBUTIONS & FULL CENSUS TABLE
+  // =========================================================
+  function renderMorphometrics() {
+    const box = document.getElementById("chHeightDist");
+    box.innerHTML = "";
+    const w = Math.max(320, box.clientWidth || 540);
+    const h = 284;
+    const m = { t: 18, r: 16, b: 34, l: 44 };
+    const pw = w - m.l - m.r, ph = h - m.t - m.b;
+    const svg = el("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h }, box);
+
+    // Normalized density (% of crowns per 1 m height bin from 3..38 m)
+    const curves = C1.classes.map((c) => {
+      const tot = Math.max(1, c.top_height_hist_0_44m.reduce((a, b) => a + b, 0));
+      const pts = [];
+      for (let hm = 3; hm <= 36; hm++) {
+        pts.push({ hm, pct: (c.top_height_hist_0_44m[hm] / tot) * 100 });
+      }
+      return { c, pts };
+    });
+    const yMax = Math.ceil(Math.max(...curves.flatMap((x) => x.pts.map((p) => p.pct))) + 1);
+    const sx = (v) => m.l + ((v - 3) / (36 - 3)) * pw;
+    const sy = (v) => m.t + ph - (v / yMax) * ph;
+
+    for (let yv = 0; yv <= yMax; yv += 3) {
+      const y = sy(yv);
+      el("line", { x1: m.l, y1: y, x2: w - m.r, y2: y, class: yv === 0 ? "ax" : "grid" }, svg);
+      el("text", { x: m.l - 7, y: y + 4, "text-anchor": "end" }, svg).textContent = `${yv}%`;
+    }
+    [5, 10, 15, 20, 25, 30, 35].forEach((xv) => {
+      const x = sx(xv);
+      el("line", { x1: x, y1: m.t + ph, x2: x, y2: m.t + ph + 4, class: "ax" }, svg);
+      el("text", { x, y: m.t + ph + 17, "text-anchor": "middle" }, svg).textContent = `${xv} m`;
+    });
+    el("text", { x: m.l + pw / 2, y: h - 2, class: "sans lab", "text-anchor": "middle" }, svg).textContent = "Meta 1 m segmented crown treetop height (m)";
+
+    curves.forEach(({ c, pts }) => {
+      const col = colOf(c);
+      const d = pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.hm).toFixed(1)},${sy(p.pct).toFixed(1)}`).join(" ");
+      el("path", { d, fill: "none", stroke: col, "stroke-width": c.id === 5 || c.id === 3 ? 2.4 : 1.9 }, svg);
+    });
+
+    document.getElementById("legHist").innerHTML = C1.classes.map((c) => `
+      <span><i class="sol" style="background:${colOf(c)}"></i>${c.label}</span>
+    `).join("");
+
+    // Census table
+    const n0 = C1.neutral_trees;
+    document.getElementById("censusTable").innerHTML = `
+      <table class="stat-table">
+        <thead><tr><th>Forest Trajectory</th><th>Crowns</th><th>Canopy km&sup2;</th><th>Top H</th><th>Crown &Oslash;</th><th>&sigma;<sub>H</sub></th></tr></thead>
+        <tbody>
+          ${C1.classes.map((c) => `
+            <tr>
+              <td class="ink"><i class="sw-dot" style="background:${colOf(c)}"></i>${c.label}</td>
+              <td>${c.crown_count.toLocaleString()}</td>
+              <td>${c.canopy_area_km2.toLocaleString()}</td>
+              <td>${c.mean_top_height_m.toFixed(1)} m</td>
+              <td>${c.mean_crown_diam_m.toFixed(1)} m</td>
+              <td>${c.mean_internal_sigma_h_m.toFixed(2)} m</td>
+            </tr>
+          `).join("")}
+          <tr>
+            <td>Neutral / unclassified trees</td>
+            <td>${n0.crown_count.toLocaleString()}</td>
+            <td>${n0.canopy_area_km2.toLocaleString()}</td>
+            <td>${n0.mean_top_height_m.toFixed(1)} m</td>
+            <td>${n0.mean_crown_diam_m.toFixed(1)} m</td>
+            <td>${n0.mean_internal_sigma_h_m.toFixed(2)} m</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="t-small" style="margin-top:9px">
+        Total segmented across 13.42 billion 1 m pixels: <strong style="font-weight:400;color:var(--ink)">${C1.meta.total_segmented_crowns.toLocaleString()} individual crowns</strong> covering <strong style="font-weight:400;color:var(--ink)">${C1.meta.total_canopy_area_km2.toLocaleString()} km&sup2;</strong> of contiguous canopy. &sigma;<sub>H</sub> measures within-crown height standard deviation (structural dome complexity).
+      </p>
+    `;
+
+    document.getElementById("methodNote").innerHTML = `
+      <strong>Methodological note.</strong> Canopy height derives from Meta / WRI's 1 m Global Canopy Height Model (<em>alsgedi_global_v6_float</em>, 8 zoom-9 COG tiles reprojected via <em>rasterio</em> from EPSG:3857 to EPSG:32617 across 81,920 &times; 163,840 1 m pixels = 13,421.8 km&sup2;). Individual tree crowns were delineated across 3,200 halo-padded (24 m overlap) 2048 &times; 2048 m chunks in ${C1.meta.runtime_sec} s across 24 CPU cores using Gaussian smoothing (&sigma; = 1.2 m), 5 &times; 5 m treetop local-maxima detection (&ge; 3 m), and <em>scikit-image</em> marker-controlled watershed (&ge; 2 m canopy mask). Each segmented crown (&ge; 4 m&sup2;) was assigned its majority 6-category AlphaEarth succession class from the aligned 10 m three-vector segmentation layer.
+    `;
+  }
+
+  // Controls
+  document.querySelectorAll("#layerSeg button").forEach((b) => {
+    b.addEventListener("click", () => {
+      activeLayer = b.dataset.layer;
+      document.querySelectorAll("#layerSeg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      renderMap();
+    });
+  });
+  document.getElementById("roadsToggleBtn").addEventListener("click", (e) => {
+    showRoadsRivers = !showRoadsRivers;
+    e.currentTarget.setAttribute("aria-pressed", String(showRoadsRivers));
+    document.getElementById("mapKey").style.opacity = showRoadsRivers ? "1" : "0.35";
+    renderMap();
+  });
+
+  const themeBtn = document.getElementById("themeBtn");
+  function renderAll() {
+    renderClsCards();
+    renderMap();
+    renderCrownPlates();
+    renderMorphometrics();
+    themeBtn.textContent = isDark() ? "White page" : "Black page";
+  }
+  themeBtn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    renderAll();
+  });
+  const qp = new URLSearchParams(window.location.search);
+  if (qp.get("theme") === "dark" || qp.get("theme") === "light") root.dataset.theme = qp.get("theme");
+
+  let rTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(rTimer);
+    rTimer = setTimeout(renderMorphometrics, 120);
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

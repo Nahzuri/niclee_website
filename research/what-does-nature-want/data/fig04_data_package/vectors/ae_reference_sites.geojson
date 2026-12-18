@@ -1,0 +1,985 @@
+{
+  "type": "FeatureCollection",
+  "name": "ae_reference_sites",
+  "metadata": {
+    "erosion_buffer_m": -15.0,
+    "n_natural_regen_ref": 4,
+    "n_mature_hardwood_ctrl": 18,
+    "min_expected_10m_pixels": 256,
+    "note": "All polygons interior-eroded by -15 m to eliminate boundary pixel mixing; all retain >= 256 pixels at 10 m."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cumb_nat_5",
+        "role": "natural_regen_ref",
+        "name": "Cumberland SF #5 (Deciduous)",
+        "county": "Cumberland",
+        "cut_year": 2018,
+        "aef_fit_start_year": 2018,
+        "aef_fit_end_year": 2025,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.52063,
+        "center_lon": -78.22763
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.228593,
+              37.519866
+            ],
+            [
+              -78.226667,
+              37.519866
+            ],
+            [
+              -78.226667,
+              37.521394
+            ],
+            [
+              -78.228593,
+              37.521394
+            ],
+            [
+              -78.228593,
+              37.519866
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cumb_nat_2",
+        "role": "natural_regen_ref",
+        "name": "Cumberland SF #2 (Mixed Hardwood)",
+        "county": "Cumberland",
+        "cut_year": 2018,
+        "aef_fit_start_year": 2018,
+        "aef_fit_end_year": 2025,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.46663,
+        "center_lon": -78.28812
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.289082,
+              37.465866
+            ],
+            [
+              -78.287158,
+              37.465866
+            ],
+            [
+              -78.287158,
+              37.467394
+            ],
+            [
+              -78.289082,
+              37.467394
+            ],
+            [
+              -78.289082,
+              37.465866
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "appo_nat_3",
+        "role": "natural_regen_ref",
+        "name": "Appomattox SF #3 (Mixed Hardwood)",
+        "county": "Buckingham",
+        "cut_year": 2017,
+        "aef_fit_start_year": 2017,
+        "aef_fit_end_year": 2025,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.33212,
+        "center_lon": -78.70113
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.70209,
+              37.331356
+            ],
+            [
+              -78.70017,
+              37.331356
+            ],
+            [
+              -78.70017,
+              37.332884
+            ],
+            [
+              -78.70209,
+              37.332884
+            ],
+            [
+              -78.70209,
+              37.331356
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "wood_nat_4",
+        "role": "natural_regen_ref",
+        "name": "Woodridge #4 (Mixed Hardwood)",
+        "county": "Albemarle",
+        "cut_year": 2015,
+        "aef_fit_start_year": 2017,
+        "aef_fit_end_year": 2025,
+        "raw_half_m": 95.0,
+        "eroded_half_m": 80.0,
+        "area_m2": 25600.0,
+        "expected_10m_pixels": 256,
+        "center_lat": 37.92912,
+        "center_lon": -78.38587
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.386781,
+              37.928401
+            ],
+            [
+              -78.384959,
+              37.928401
+            ],
+            [
+              -78.384959,
+              37.929839
+            ],
+            [
+              -78.386781,
+              37.929839
+            ],
+            [
+              -78.386781,
+              37.928401
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_cumb_nat_5",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "cumb_nat_5",
+        "name": "Mature Hardwood Control (Cumberland SF #5 (Deciduous))",
+        "county": "Cumberland",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.51537,
+        "center_lon": -78.22837
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.229333,
+              37.514606
+            ],
+            [
+              -78.227407,
+              37.514606
+            ],
+            [
+              -78.227407,
+              37.516134
+            ],
+            [
+              -78.229333,
+              37.516134
+            ],
+            [
+              -78.229333,
+              37.514606
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_cumb_nat_2",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "cumb_nat_2",
+        "name": "Mature Hardwood Control (Cumberland SF #2 (Mixed Hardwood))",
+        "county": "Cumberland",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.47037,
+        "center_lon": -78.28437
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.285332,
+              37.469606
+            ],
+            [
+              -78.283408,
+              37.469606
+            ],
+            [
+              -78.283408,
+              37.471134
+            ],
+            [
+              -78.285332,
+              37.471134
+            ],
+            [
+              -78.285332,
+              37.469606
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_appo_nat_3",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "appo_nat_3",
+        "name": "Mature Hardwood Control (Appomattox SF #3 (Mixed Hardwood))",
+        "county": "Buckingham",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.33637,
+        "center_lon": -78.70538
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.70634,
+              37.335606
+            ],
+            [
+              -78.70442,
+              37.335606
+            ],
+            [
+              -78.70442,
+              37.337134
+            ],
+            [
+              -78.70634,
+              37.337134
+            ],
+            [
+              -78.70634,
+              37.335606
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_nshen_nat_1",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "nshen_nat_1",
+        "name": "Mature Hardwood Control (GWNF N. Shenandoah (Deciduous))",
+        "county": "Rockingham",
+        "in_piedmont_ecoregion_45": false,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 38.54738,
+        "center_lon": -79.15538
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.156356,
+              38.546616
+            ],
+            [
+              -79.154404,
+              38.546616
+            ],
+            [
+              -79.154404,
+              38.548144
+            ],
+            [
+              -79.156356,
+              38.548144
+            ],
+            [
+              -79.156356,
+              38.546616
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_wood_nat_4",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "wood_nat_4",
+        "name": "Mature Hardwood Control (Woodridge #4 (Mixed Hardwood))",
+        "county": "Albemarle",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.92437,
+        "center_lon": -78.38837
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.389338,
+              37.923606
+            ],
+            [
+              -78.387402,
+              37.923606
+            ],
+            [
+              -78.387402,
+              37.925134
+            ],
+            [
+              -78.389338,
+              37.925134
+            ],
+            [
+              -78.389338,
+              37.923606
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_wood_pine_1",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "wood_pine_1",
+        "name": "Mature Hardwood Control (Woodridge #1 (Loblolly Pine))",
+        "county": "Albemarle",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.89337,
+        "center_lon": -78.40637
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.407338,
+              37.892606
+            ],
+            [
+              -78.405402,
+              37.892606
+            ],
+            [
+              -78.405402,
+              37.894134
+            ],
+            [
+              -78.407338,
+              37.894134
+            ],
+            [
+              -78.407338,
+              37.892606
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_appo_pine_2",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "appo_pine_2",
+        "name": "Mature Hardwood Control (Appomattox SF #2 (Loblolly Pine))",
+        "county": "Buckingham",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.39937,
+        "center_lon": -78.77638
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.777341,
+              37.398606
+            ],
+            [
+              -78.775419,
+              37.398606
+            ],
+            [
+              -78.775419,
+              37.400134
+            ],
+            [
+              -78.777341,
+              37.400134
+            ],
+            [
+              -78.777341,
+              37.398606
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_appo_pine_1",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "appo_pine_1",
+        "name": "Mature Hardwood Control (Appomattox SF #1 (Loblolly Pine))",
+        "county": "Buckingham",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.39737,
+        "center_lon": -78.66338
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.664341,
+              37.396606
+            ],
+            [
+              -78.662419,
+              37.396606
+            ],
+            [
+              -78.662419,
+              37.398134
+            ],
+            [
+              -78.664341,
+              37.398134
+            ],
+            [
+              -78.664341,
+              37.396606
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_hard_pine_1",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "hard_pine_1",
+        "name": "Mature Hardwood Control (Hardware / Fluvanna #1 (Pine))",
+        "county": "Fluvanna",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.71737,
+        "center_lon": -78.47338
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.474345,
+              37.716606
+            ],
+            [
+              -78.472415,
+              37.716606
+            ],
+            [
+              -78.472415,
+              37.718134
+            ],
+            [
+              -78.474345,
+              37.718134
+            ],
+            [
+              -78.474345,
+              37.716606
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_pedl_pine_1",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "pedl_pine_1",
+        "name": "Mature Hardwood Control (GWNF Pedlar #1 (Evergreen))",
+        "county": "Amherst",
+        "in_piedmont_ecoregion_45": false,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.64737,
+        "center_lon": -79.23337
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.234334,
+              37.646606
+            ],
+            [
+              -79.232406,
+              37.646606
+            ],
+            [
+              -79.232406,
+              37.648134
+            ],
+            [
+              -79.234334,
+              37.648134
+            ],
+            [
+              -79.234334,
+              37.646606
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_morven_past_S",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "morven_past_S",
+        "name": "Mature Hardwood Control (Morven Farm Pasture South)",
+        "county": "Albemarle",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 37.9689,
+        "center_lon": -78.487
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.487969,
+              37.968136
+            ],
+            [
+              -78.486031,
+              37.968136
+            ],
+            [
+              -78.486031,
+              37.969664
+            ],
+            [
+              -78.487969,
+              37.969664
+            ],
+            [
+              -78.487969,
+              37.968136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_keswick_past",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "keswick_past",
+        "name": "Mature Hardwood Control (Keswick Open Cattle Pasture)",
+        "county": "Albemarle",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 38.04,
+        "center_lon": -78.3924
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.39337,
+              38.039236
+            ],
+            [
+              -78.39143,
+              38.039236
+            ],
+            [
+              -78.39143,
+              38.040764
+            ],
+            [
+              -78.39337,
+              38.040764
+            ],
+            [
+              -78.39337,
+              38.039236
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_farmington_turf",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "farmington_turf",
+        "name": "Mature Hardwood Control (Farmington CC Fairways)",
+        "county": "Albemarle",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 38.0672,
+        "center_lon": -78.5472
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.54817,
+              38.066436
+            ],
+            [
+              -78.54623,
+              38.066436
+            ],
+            [
+              -78.54623,
+              38.067964
+            ],
+            [
+              -78.54817,
+              38.067964
+            ],
+            [
+              -78.54817,
+              38.066436
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_glenmore_turf",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "glenmore_turf",
+        "name": "Mature Hardwood Control (Glenmore CC Fairways)",
+        "county": "Albemarle",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 38.009,
+        "center_lon": -78.3888
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.389769,
+              38.008236
+            ],
+            [
+              -78.387831,
+              38.008236
+            ],
+            [
+              -78.387831,
+              38.009764
+            ],
+            [
+              -78.389769,
+              38.009764
+            ],
+            [
+              -78.389769,
+              38.008236
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_penpark_turf",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "penpark_turf",
+        "name": "Mature Hardwood Control (Meadowcreek / Pen Park Golf)",
+        "county": "Charlottesville",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 38.0644,
+        "center_lon": -78.4565
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.45747,
+              38.063636
+            ],
+            [
+              -78.45553,
+              38.063636
+            ],
+            [
+              -78.45553,
+              38.065164
+            ],
+            [
+              -78.45747,
+              38.065164
+            ],
+            [
+              -78.45747,
+              38.063636
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_birdwood_turf",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "birdwood_turf",
+        "name": "Mature Hardwood Control (UVA Birdwood Fairways (post-20))",
+        "county": "Albemarle",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 38.034,
+        "center_lon": -78.562
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.562969,
+              38.033236
+            ],
+            [
+              -78.561031,
+              38.033236
+            ],
+            [
+              -78.561031,
+              38.034764
+            ],
+            [
+              -78.562969,
+              38.034764
+            ],
+            [
+              -78.562969,
+              38.033236
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_morven_cleared",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "morven_cleared",
+        "name": "Mature Hardwood Control (Morven East #5 (Cleared Bare))",
+        "county": "Albemarle",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 38.01038,
+        "center_lon": -78.49338
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.494349,
+              38.009616
+            ],
+            [
+              -78.492411,
+              38.009616
+            ],
+            [
+              -78.492411,
+              38.011144
+            ],
+            [
+              -78.494349,
+              38.011144
+            ],
+            [
+              -78.494349,
+              38.009616
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ctrl_cville_urban",
+        "role": "mature_hardwood_ctrl",
+        "paired_site_id": "cville_urban",
+        "name": "Mature Hardwood Control (Charlottesville Commercial)",
+        "county": "Charlottesville",
+        "in_piedmont_ecoregion_45": true,
+        "raw_half_m": 100.0,
+        "eroded_half_m": 85.0,
+        "area_m2": 28900.0,
+        "expected_10m_pixels": 289,
+        "center_lat": 38.0445,
+        "center_lon": -78.4405
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.44147,
+              38.043736
+            ],
+            [
+              -78.43953,
+              38.043736
+            ],
+            [
+              -78.43953,
+              38.045264
+            ],
+            [
+              -78.44147,
+              38.045264
+            ],
+            [
+              -78.44147,
+              38.043736
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

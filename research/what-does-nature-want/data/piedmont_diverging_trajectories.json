@@ -1,0 +1,1349 @@
+{
+  "meta": {
+    "sensor": "Landsat 8/9 Collection 2 Level-2 (30m optical / 100m TIRS)",
+    "season": "June 1 - August 31 (peak summer)",
+    "years": [
+      2013,
+      2026
+    ]
+  },
+  "sites": {
+    "appomattox_regen": {
+      "id": "appomattox_regen",
+      "regime": "natural_regen",
+      "name": "Natural Secondary Regeneration (Appomattox-Buckingham SF)",
+      "short": "Natural regeneration (Appomattox SF)",
+      "county": "Buckingham County (VDOF)",
+      "cut_year": 2017,
+      "regen_type": "Natural mixed hardwood/pine (winter NDVI 0.56)",
+      "lat": 37.33212,
+      "lon": -78.70113,
+      "half_m": 100,
+      "ctrl_lat": 37.33637,
+      "ctrl_lon": -78.70538,
+      "ctrl_name": "Adjacent intact hardwood (Appomattox SF)",
+      "annual": [
+        {
+          "year": 2013,
+          "n_scenes": 1,
+          "rep_date": "2013-06-15",
+          "rep_item": "LC08_L2SP_016034_20130615_02_T1",
+          "ndvi": 0.9009,
+          "ctrl_ndvi": 0.9047,
+          "delta_ndvi": -0.0038,
+          "lst_c": 27.7,
+          "ctrl_lst_c": 28.74,
+          "delta_lst_c": -1.04,
+          "sigma_t": 0.108,
+          "ctrl_sigma_t": 0.764,
+          "n_px": 63
+        },
+        {
+          "year": 2014,
+          "n_scenes": 3,
+          "rep_date": "2014-07-04",
+          "rep_item": "LC08_L2SP_016034_20140704_02_T1",
+          "ndvi": 0.8972,
+          "ctrl_ndvi": 0.8996,
+          "delta_ndvi": -0.0026,
+          "lst_c": 26.36,
+          "ctrl_lst_c": 27.0,
+          "delta_lst_c": -1.04,
+          "sigma_t": 0.116,
+          "ctrl_sigma_t": 0.744,
+          "n_px": 56
+        },
+        {
+          "year": 2015,
+          "n_scenes": 4,
+          "rep_date": "2015-07-07",
+          "rep_item": "LC08_L2SP_016034_20150707_02_T1",
+          "ndvi": 0.8881,
+          "ctrl_ndvi": 0.8903,
+          "delta_ndvi": -0.0043,
+          "lst_c": 30.66,
+          "ctrl_lst_c": 31.16,
+          "delta_lst_c": -0.65,
+          "sigma_t": 0.173,
+          "ctrl_sigma_t": 0.51,
+          "n_px": 56
+        },
+        {
+          "year": 2016,
+          "n_scenes": 3,
+          "rep_date": "2016-08-26",
+          "rep_item": "LC08_L2SP_016034_20160826_02_T1",
+          "ndvi": 0.8626,
+          "ctrl_ndvi": 0.8672,
+          "delta_ndvi": -0.0068,
+          "lst_c": 29.11,
+          "ctrl_lst_c": 30.14,
+          "delta_lst_c": -0.81,
+          "sigma_t": 0.324,
+          "ctrl_sigma_t": 0.388,
+          "n_px": 56
+        },
+        {
+          "year": 2017,
+          "n_scenes": 3,
+          "rep_date": "2017-07-12",
+          "rep_item": "LC08_L2SP_016034_20170712_02_T1",
+          "ndvi": 0.4043,
+          "ctrl_ndvi": 0.9103,
+          "delta_ndvi": -0.5133,
+          "lst_c": 41.84,
+          "ctrl_lst_c": 28.98,
+          "delta_lst_c": 12.86,
+          "sigma_t": 1.617,
+          "ctrl_sigma_t": 0.742,
+          "n_px": 56
+        },
+        {
+          "year": 2018,
+          "n_scenes": 2,
+          "rep_date": "2018-05-12",
+          "rep_item": "LC08_L2SP_016034_20180512_02_T1",
+          "ndvi": 0.6235,
+          "ctrl_ndvi": 0.8436,
+          "delta_ndvi": -0.2201,
+          "lst_c": 35.05,
+          "ctrl_lst_c": 30.17,
+          "delta_lst_c": 4.88,
+          "sigma_t": 0.992,
+          "ctrl_sigma_t": 0.399,
+          "n_px": 63
+        },
+        {
+          "year": 2019,
+          "n_scenes": 3,
+          "rep_date": "2019-07-02",
+          "rep_item": "LC08_L2SP_016034_20190702_02_T1",
+          "ndvi": 0.7792,
+          "ctrl_ndvi": 0.897,
+          "delta_ndvi": -0.1178,
+          "lst_c": 39.49,
+          "ctrl_lst_c": 35.13,
+          "delta_lst_c": 4.09,
+          "sigma_t": 1.595,
+          "ctrl_sigma_t": 0.541,
+          "n_px": 56
+        },
+        {
+          "year": 2020,
+          "n_scenes": 4,
+          "rep_date": "2020-07-04",
+          "rep_item": "LC08_L2SP_016034_20200704_02_T1",
+          "ndvi": 0.8111,
+          "ctrl_ndvi": 0.8899,
+          "delta_ndvi": -0.0819,
+          "lst_c": 33.84,
+          "ctrl_lst_c": 31.75,
+          "delta_lst_c": 3.17,
+          "sigma_t": 1.19,
+          "ctrl_sigma_t": 0.36,
+          "n_px": 56
+        },
+        {
+          "year": 2021,
+          "n_scenes": 4,
+          "rep_date": "2021-07-07",
+          "rep_item": "LC08_L2SP_016034_20210707_02_T1",
+          "ndvi": 0.8446,
+          "ctrl_ndvi": 0.8921,
+          "delta_ndvi": -0.0533,
+          "lst_c": 32.31,
+          "ctrl_lst_c": 30.27,
+          "delta_lst_c": 1.53,
+          "sigma_t": 0.647,
+          "ctrl_sigma_t": 0.361,
+          "n_px": 56
+        },
+        {
+          "year": 2022,
+          "n_scenes": 4,
+          "rep_date": "2022-07-18",
+          "rep_item": "LC09_L2SP_016034_20220718_02_T1",
+          "ndvi": 0.856,
+          "ctrl_ndvi": 0.8947,
+          "delta_ndvi": -0.0369,
+          "lst_c": 31.59,
+          "ctrl_lst_c": 30.47,
+          "delta_lst_c": 0.95,
+          "sigma_t": 0.5,
+          "ctrl_sigma_t": 0.301,
+          "n_px": 56
+        },
+        {
+          "year": 2023,
+          "n_scenes": 4,
+          "rep_date": "2023-07-29",
+          "rep_item": "LC08_L2SP_016034_20230729_02_T1",
+          "ndvi": 0.8538,
+          "ctrl_ndvi": 0.8922,
+          "delta_ndvi": -0.0368,
+          "lst_c": 30.25,
+          "ctrl_lst_c": 29.66,
+          "delta_lst_c": 0.72,
+          "sigma_t": 0.529,
+          "ctrl_sigma_t": 0.38,
+          "n_px": 63
+        },
+        {
+          "year": 2024,
+          "n_scenes": 4,
+          "rep_date": "2024-07-15",
+          "rep_item": "LC08_L2SP_016034_20240715_02_T1",
+          "ndvi": 0.8383,
+          "ctrl_ndvi": 0.8861,
+          "delta_ndvi": -0.0484,
+          "lst_c": 33.74,
+          "ctrl_lst_c": 32.93,
+          "delta_lst_c": 0.81,
+          "sigma_t": 0.79,
+          "ctrl_sigma_t": 0.696,
+          "n_px": 63
+        },
+        {
+          "year": 2025,
+          "n_scenes": 2,
+          "rep_date": "2025-07-26",
+          "rep_item": "LC09_L2SP_016034_20250726_02_T1",
+          "ndvi": 0.8741,
+          "ctrl_ndvi": 0.8884,
+          "delta_ndvi": -0.0143,
+          "lst_c": 33.08,
+          "ctrl_lst_c": 33.11,
+          "delta_lst_c": -0.02,
+          "sigma_t": 0.437,
+          "ctrl_sigma_t": 0.507,
+          "n_px": 63
+        },
+        {
+          "year": 2026,
+          "n_scenes": 3,
+          "rep_date": "2026-07-05",
+          "rep_item": "LC08_L2SP_016034_20260705_02_T1",
+          "ndvi": 0.8388,
+          "ctrl_ndvi": 0.894,
+          "delta_ndvi": -0.055,
+          "lst_c": 31.91,
+          "ctrl_lst_c": 31.34,
+          "delta_lst_c": 0.57,
+          "sigma_t": 0.828,
+          "ctrl_sigma_t": 0.437,
+          "n_px": 56
+        }
+      ]
+    },
+    "cumberland_regen": {
+      "id": "cumberland_regen",
+      "regime": "natural_regen",
+      "name": "Natural Secondary Regeneration (Cumberland SF)",
+      "short": "Natural regeneration (Cumberland SF)",
+      "county": "Cumberland County (VDOF)",
+      "cut_year": 2018,
+      "regen_type": "Pure deciduous hardwood (winter NDVI 0.46)",
+      "lat": 37.52063,
+      "lon": -78.22763,
+      "half_m": 100,
+      "ctrl_lat": 37.51537,
+      "ctrl_lon": -78.22837,
+      "ctrl_name": "Adjacent intact hardwood (Cumberland SF)",
+      "annual": [
+        {
+          "year": 2013,
+          "n_scenes": 1,
+          "rep_date": "2013-06-15",
+          "rep_item": "LC08_L2SP_016034_20130615_02_T1",
+          "ndvi": 0.8946,
+          "ctrl_ndvi": 0.8914,
+          "delta_ndvi": 0.0032,
+          "lst_c": 27.98,
+          "ctrl_lst_c": 27.57,
+          "delta_lst_c": 0.41,
+          "sigma_t": 0.324,
+          "ctrl_sigma_t": 0.275,
+          "n_px": 56
+        },
+        {
+          "year": 2014,
+          "n_scenes": 4,
+          "rep_date": "2014-07-29",
+          "rep_item": "LC08_L2SP_015034_20140729_02_T1",
+          "ndvi": 0.8925,
+          "ctrl_ndvi": 0.8877,
+          "delta_ndvi": 0.0046,
+          "lst_c": 26.89,
+          "ctrl_lst_c": 27.23,
+          "delta_lst_c": -0.28,
+          "sigma_t": 0.382,
+          "ctrl_sigma_t": 0.299,
+          "n_px": 63
+        },
+        {
+          "year": 2015,
+          "n_scenes": 4,
+          "rep_date": "2015-07-07",
+          "rep_item": "LC08_L2SP_016034_20150707_02_T1",
+          "ndvi": 0.8859,
+          "ctrl_ndvi": 0.8782,
+          "delta_ndvi": 0.007,
+          "lst_c": 31.29,
+          "ctrl_lst_c": 31.46,
+          "delta_lst_c": -0.21,
+          "sigma_t": 0.219,
+          "ctrl_sigma_t": 0.322,
+          "n_px": 48
+        },
+        {
+          "year": 2016,
+          "n_scenes": 4,
+          "rep_date": "2016-07-18",
+          "rep_item": "LC08_L2SP_015034_20160718_02_T1",
+          "ndvi": 0.8813,
+          "ctrl_ndvi": 0.8838,
+          "delta_ndvi": -0.0025,
+          "lst_c": 29.16,
+          "ctrl_lst_c": 29.33,
+          "delta_lst_c": -0.34,
+          "sigma_t": 0.359,
+          "ctrl_sigma_t": 0.248,
+          "n_px": 56
+        },
+        {
+          "year": 2017,
+          "n_scenes": 3,
+          "rep_date": "2017-08-22",
+          "rep_item": "LC08_L2SP_015034_20170822_02_T1",
+          "ndvi": 0.8929,
+          "ctrl_ndvi": 0.8876,
+          "delta_ndvi": 0.0059,
+          "lst_c": 32.01,
+          "ctrl_lst_c": 30.84,
+          "delta_lst_c": 1.17,
+          "sigma_t": 1.08,
+          "ctrl_sigma_t": 0.282,
+          "n_px": 56
+        },
+        {
+          "year": 2018,
+          "n_scenes": 3,
+          "rep_date": "2018-07-08",
+          "rep_item": "LC08_L2SP_015034_20180708_02_T1",
+          "ndvi": 0.4325,
+          "ctrl_ndvi": 0.8504,
+          "delta_ndvi": -0.4179,
+          "lst_c": 30.69,
+          "ctrl_lst_c": 21.57,
+          "delta_lst_c": 9.12,
+          "sigma_t": 1.446,
+          "ctrl_sigma_t": 0.215,
+          "n_px": 56
+        },
+        {
+          "year": 2019,
+          "n_scenes": 3,
+          "rep_date": "2019-07-27",
+          "rep_item": "LC08_L2SP_015034_20190727_02_T1",
+          "ndvi": 0.6937,
+          "ctrl_ndvi": 0.8829,
+          "delta_ndvi": -0.1752,
+          "lst_c": 38.26,
+          "ctrl_lst_c": 31.49,
+          "delta_lst_c": 6.77,
+          "sigma_t": 1.398,
+          "ctrl_sigma_t": 0.305,
+          "n_px": 56
+        },
+        {
+          "year": 2020,
+          "n_scenes": 3,
+          "rep_date": "2020-07-04",
+          "rep_item": "LC08_L2SP_016034_20200704_02_T1",
+          "ndvi": 0.7494,
+          "ctrl_ndvi": 0.8714,
+          "delta_ndvi": -0.1115,
+          "lst_c": 37.49,
+          "ctrl_lst_c": 32.17,
+          "delta_lst_c": 5.51,
+          "sigma_t": 1.386,
+          "ctrl_sigma_t": 0.469,
+          "n_px": 63
+        },
+        {
+          "year": 2021,
+          "n_scenes": 4,
+          "rep_date": "2021-07-16",
+          "rep_item": "LC08_L2SP_015034_20210716_02_T1",
+          "ndvi": 0.8471,
+          "ctrl_ndvi": 0.8878,
+          "delta_ndvi": -0.0392,
+          "lst_c": 33.62,
+          "ctrl_lst_c": 31.6,
+          "delta_lst_c": 2.23,
+          "sigma_t": 0.72,
+          "ctrl_sigma_t": 0.331,
+          "n_px": 56
+        },
+        {
+          "year": 2022,
+          "n_scenes": 4,
+          "rep_date": "2022-08-03",
+          "rep_item": "LC09_L2SP_016034_20220803_02_T1",
+          "ndvi": 0.8715,
+          "ctrl_ndvi": 0.8847,
+          "delta_ndvi": -0.0118,
+          "lst_c": 33.03,
+          "ctrl_lst_c": 31.55,
+          "delta_lst_c": 1.64,
+          "sigma_t": 0.673,
+          "ctrl_sigma_t": 0.289,
+          "n_px": 63
+        },
+        {
+          "year": 2023,
+          "n_scenes": 4,
+          "rep_date": "2023-07-29",
+          "rep_item": "LC08_L2SP_016034_20230729_02_T1",
+          "ndvi": 0.8773,
+          "ctrl_ndvi": 0.8854,
+          "delta_ndvi": -0.0059,
+          "lst_c": 31.73,
+          "ctrl_lst_c": 30.45,
+          "delta_lst_c": 1.44,
+          "sigma_t": 0.571,
+          "ctrl_sigma_t": 0.333,
+          "n_px": 56
+        },
+        {
+          "year": 2024,
+          "n_scenes": 4,
+          "rep_date": "2024-07-15",
+          "rep_item": "LC08_L2SP_016034_20240715_02_T1",
+          "ndvi": 0.881,
+          "ctrl_ndvi": 0.8828,
+          "delta_ndvi": 0.0023,
+          "lst_c": 33.99,
+          "ctrl_lst_c": 31.87,
+          "delta_lst_c": 1.18,
+          "sigma_t": 0.384,
+          "ctrl_sigma_t": 0.318,
+          "n_px": 56
+        },
+        {
+          "year": 2025,
+          "n_scenes": 4,
+          "rep_date": "2025-07-27",
+          "rep_item": "LC08_L2SP_015034_20250727_02_T1",
+          "ndvi": 0.886,
+          "ctrl_ndvi": 0.8766,
+          "delta_ndvi": 0.0094,
+          "lst_c": 30.0,
+          "ctrl_lst_c": 29.23,
+          "delta_lst_c": 0.76,
+          "sigma_t": 0.309,
+          "ctrl_sigma_t": 0.394,
+          "n_px": 56
+        },
+        {
+          "year": 2026,
+          "n_scenes": 3,
+          "rep_date": "2026-07-30",
+          "rep_item": "LC08_L2SP_015034_20260730_02_T1",
+          "ndvi": 0.878,
+          "ctrl_ndvi": 0.8824,
+          "delta_ndvi": -0.0125,
+          "lst_c": 28.7,
+          "ctrl_lst_c": 28.06,
+          "delta_lst_c": 1.02,
+          "sigma_t": 0.445,
+          "ctrl_sigma_t": 0.345,
+          "n_px": 56
+        }
+      ]
+    },
+    "morven_pasture": {
+      "id": "morven_pasture",
+      "regime": "unirrigated_pasture",
+      "name": "Unirrigated Pasture (Morven Farm)",
+      "short": "Unirrigated pasture (Morven)",
+      "county": "Albemarle County (UVA Foundation)",
+      "cut_year": null,
+      "regen_type": "Unsubsidized arrested-succession grass",
+      "lat": 37.963,
+      "lon": -78.4765,
+      "half_m": 80,
+      "ctrl_lat": 37.9689,
+      "ctrl_lon": -78.487,
+      "ctrl_name": "Morven West mature hardwood forest",
+      "annual": [
+        {
+          "year": 2013,
+          "n_scenes": 2,
+          "rep_date": "2013-08-02",
+          "rep_item": "LC08_L2SP_016034_20130802_02_T1",
+          "ndvi": 0.6734,
+          "ctrl_ndvi": 0.9054,
+          "delta_ndvi": -0.232,
+          "lst_c": 31.36,
+          "ctrl_lst_c": 24.45,
+          "delta_lst_c": 6.92,
+          "sigma_t": 0.68,
+          "ctrl_sigma_t": 0.226,
+          "n_px": 42
+        },
+        {
+          "year": 2014,
+          "n_scenes": 4,
+          "rep_date": "2014-07-04",
+          "rep_item": "LC08_L2SP_016034_20140704_02_T1",
+          "ndvi": 0.7161,
+          "ctrl_ndvi": 0.9104,
+          "delta_ndvi": -0.2017,
+          "lst_c": 33.83,
+          "ctrl_lst_c": 27.5,
+          "delta_lst_c": 6.33,
+          "sigma_t": 1.248,
+          "ctrl_sigma_t": 0.203,
+          "n_px": 42
+        },
+        {
+          "year": 2015,
+          "n_scenes": 3,
+          "rep_date": "2015-07-07",
+          "rep_item": "LC08_L2SP_016034_20150707_02_T1",
+          "ndvi": 0.821,
+          "ctrl_ndvi": 0.9005,
+          "delta_ndvi": -0.0886,
+          "lst_c": 32.79,
+          "ctrl_lst_c": 28.28,
+          "delta_lst_c": 4.16,
+          "sigma_t": 0.863,
+          "ctrl_sigma_t": 0.18,
+          "n_px": 42
+        },
+        {
+          "year": 2016,
+          "n_scenes": 2,
+          "rep_date": "2016-08-26",
+          "rep_item": "LC08_L2SP_016034_20160826_02_T1",
+          "ndvi": 0.7517,
+          "ctrl_ndvi": 0.904,
+          "delta_ndvi": -0.1523,
+          "lst_c": 32.79,
+          "ctrl_lst_c": 27.62,
+          "delta_lst_c": 5.17,
+          "sigma_t": 1.555,
+          "ctrl_sigma_t": 0.234,
+          "n_px": 42
+        },
+        {
+          "year": 2017,
+          "n_scenes": 2,
+          "rep_date": "2017-07-12",
+          "rep_item": "LC08_L2SP_016034_20170712_02_T1",
+          "ndvi": 0.6157,
+          "ctrl_ndvi": 0.9044,
+          "delta_ndvi": -0.2888,
+          "lst_c": 38.09,
+          "ctrl_lst_c": 30.38,
+          "delta_lst_c": 7.71,
+          "sigma_t": 0.737,
+          "ctrl_sigma_t": 0.25,
+          "n_px": 35
+        },
+        {
+          "year": 2018,
+          "n_scenes": 2,
+          "rep_date": "2018-06-29",
+          "rep_item": "LC08_L2SP_016034_20180629_02_T1",
+          "ndvi": 0.6361,
+          "ctrl_ndvi": 0.8505,
+          "delta_ndvi": -0.2144,
+          "lst_c": 33.61,
+          "ctrl_lst_c": 25.37,
+          "delta_lst_c": 8.24,
+          "sigma_t": 1.091,
+          "ctrl_sigma_t": 0.403,
+          "n_px": 42
+        },
+        {
+          "year": 2019,
+          "n_scenes": 1,
+          "rep_date": "2019-08-19",
+          "rep_item": "LC08_L2SP_016034_20190819_02_T1",
+          "ndvi": 0.8644,
+          "ctrl_ndvi": 0.8903,
+          "delta_ndvi": -0.0259,
+          "lst_c": 37.85,
+          "ctrl_lst_c": 34.16,
+          "delta_lst_c": 3.69,
+          "sigma_t": 0.841,
+          "ctrl_sigma_t": 0.352,
+          "n_px": 35
+        },
+        {
+          "year": 2020,
+          "n_scenes": 2,
+          "rep_date": "2020-07-20",
+          "rep_item": "LC08_L2SP_016034_20200720_02_T1",
+          "ndvi": 0.7047,
+          "ctrl_ndvi": 0.9089,
+          "delta_ndvi": -0.2042,
+          "lst_c": 37.3,
+          "ctrl_lst_c": 31.57,
+          "delta_lst_c": 5.72,
+          "sigma_t": 1.714,
+          "ctrl_sigma_t": 0.179,
+          "n_px": 42
+        },
+        {
+          "year": 2021,
+          "n_scenes": 3,
+          "rep_date": "2021-08-24",
+          "rep_item": "LC08_L2SP_016034_20210824_02_T1",
+          "ndvi": 0.7589,
+          "ctrl_ndvi": 0.9058,
+          "delta_ndvi": -0.1381,
+          "lst_c": 35.03,
+          "ctrl_lst_c": 31.16,
+          "delta_lst_c": 5.31,
+          "sigma_t": 1.151,
+          "ctrl_sigma_t": 0.166,
+          "n_px": 42
+        },
+        {
+          "year": 2022,
+          "n_scenes": 3,
+          "rep_date": "2022-07-18",
+          "rep_item": "LC09_L2SP_016034_20220718_02_T1",
+          "ndvi": 0.8218,
+          "ctrl_ndvi": 0.8953,
+          "delta_ndvi": -0.0695,
+          "lst_c": 29.34,
+          "ctrl_lst_c": 25.88,
+          "delta_lst_c": 5.56,
+          "sigma_t": 0.911,
+          "ctrl_sigma_t": 0.31,
+          "n_px": 42
+        },
+        {
+          "year": 2023,
+          "n_scenes": 4,
+          "rep_date": "2023-07-29",
+          "rep_item": "LC08_L2SP_016034_20230729_02_T1",
+          "ndvi": 0.7526,
+          "ctrl_ndvi": 0.9059,
+          "delta_ndvi": -0.1532,
+          "lst_c": 31.19,
+          "ctrl_lst_c": 28.41,
+          "delta_lst_c": 5.35,
+          "sigma_t": 0.795,
+          "ctrl_sigma_t": 0.168,
+          "n_px": 42
+        },
+        {
+          "year": 2024,
+          "n_scenes": 4,
+          "rep_date": "2024-07-15",
+          "rep_item": "LC08_L2SP_016034_20240715_02_T1",
+          "ndvi": 0.7328,
+          "ctrl_ndvi": 0.8827,
+          "delta_ndvi": -0.15,
+          "lst_c": 39.3,
+          "ctrl_lst_c": 31.29,
+          "delta_lst_c": 7.32,
+          "sigma_t": 0.895,
+          "ctrl_sigma_t": 0.181,
+          "n_px": 35
+        },
+        {
+          "year": 2025,
+          "n_scenes": 1,
+          "rep_date": "2025-06-24",
+          "rep_item": "LC09_L2SP_016034_20250624_02_T1",
+          "ndvi": 0.8224,
+          "ctrl_ndvi": 0.865,
+          "delta_ndvi": -0.0426,
+          "lst_c": 35.91,
+          "ctrl_lst_c": 33.12,
+          "delta_lst_c": 2.79,
+          "sigma_t": 1.02,
+          "ctrl_sigma_t": 0.147,
+          "n_px": 42
+        },
+        {
+          "year": 2026,
+          "n_scenes": 2,
+          "rep_date": "2026-07-05",
+          "rep_item": "LC08_L2SP_016034_20260705_02_T1",
+          "ndvi": 0.7694,
+          "ctrl_ndvi": 0.8941,
+          "delta_ndvi": -0.1246,
+          "lst_c": 32.55,
+          "ctrl_lst_c": 28.23,
+          "delta_lst_c": 4.32,
+          "sigma_t": 0.764,
+          "ctrl_sigma_t": 0.187,
+          "n_px": 42
+        }
+      ]
+    },
+    "woodridge_pine": {
+      "id": "woodridge_pine",
+      "regime": "pine_monoculture",
+      "name": "Replanted Pine Monoculture (Woodridge / Albemarle)",
+      "short": "Pine plantation (Woodridge)",
+      "county": "Albemarle County (private timber)",
+      "cut_year": 2016,
+      "regen_type": "Evergreen loblolly pine plantation (winter NDVI 0.85)",
+      "lat": 37.90062,
+      "lon": -78.40863,
+      "half_m": 100,
+      "ctrl_lat": 37.89337,
+      "ctrl_lon": -78.40637,
+      "ctrl_name": "Adjacent intact hardwood (Woodridge)",
+      "annual": [
+        {
+          "year": 2013,
+          "n_scenes": 1,
+          "rep_date": "2013-08-02",
+          "rep_item": "LC08_L2SP_016034_20130802_02_T1",
+          "ndvi": 0.8651,
+          "ctrl_ndvi": 0.888,
+          "delta_ndvi": -0.0229,
+          "lst_c": 28.29,
+          "ctrl_lst_c": 29.17,
+          "delta_lst_c": -0.88,
+          "sigma_t": 0.109,
+          "ctrl_sigma_t": 0.448,
+          "n_px": 63
+        },
+        {
+          "year": 2014,
+          "n_scenes": 3,
+          "rep_date": "2014-07-04",
+          "rep_item": "LC08_L2SP_016034_20140704_02_T1",
+          "ndvi": 0.8637,
+          "ctrl_ndvi": 0.899,
+          "delta_ndvi": -0.0319,
+          "lst_c": 26.42,
+          "ctrl_lst_c": 27.1,
+          "delta_lst_c": -0.68,
+          "sigma_t": 0.103,
+          "ctrl_sigma_t": 0.554,
+          "n_px": 56
+        },
+        {
+          "year": 2015,
+          "n_scenes": 3,
+          "rep_date": "2015-07-07",
+          "rep_item": "LC08_L2SP_016034_20150707_02_T1",
+          "ndvi": 0.4677,
+          "ctrl_ndvi": 0.8784,
+          "delta_ndvi": -0.407,
+          "lst_c": 41.26,
+          "ctrl_lst_c": 30.48,
+          "delta_lst_c": 10.89,
+          "sigma_t": 1.062,
+          "ctrl_sigma_t": 0.349,
+          "n_px": 56
+        },
+        {
+          "year": 2016,
+          "n_scenes": 2,
+          "rep_date": "2016-08-26",
+          "rep_item": "LC08_L2SP_016034_20160826_02_T1",
+          "ndvi": 0.4319,
+          "ctrl_ndvi": 0.8635,
+          "delta_ndvi": -0.4316,
+          "lst_c": 43.02,
+          "ctrl_lst_c": 29.98,
+          "delta_lst_c": 13.04,
+          "sigma_t": 1.183,
+          "ctrl_sigma_t": 0.661,
+          "n_px": 56
+        },
+        {
+          "year": 2017,
+          "n_scenes": 3,
+          "rep_date": "2017-07-12",
+          "rep_item": "LC08_L2SP_016034_20170712_02_T1",
+          "ndvi": 0.596,
+          "ctrl_ndvi": 0.898,
+          "delta_ndvi": -0.3174,
+          "lst_c": 45.18,
+          "ctrl_lst_c": 30.54,
+          "delta_lst_c": 13.66,
+          "sigma_t": 1.801,
+          "ctrl_sigma_t": 0.555,
+          "n_px": 56
+        },
+        {
+          "year": 2018,
+          "n_scenes": 2,
+          "rep_date": "2018-06-29",
+          "rep_item": "LC08_L2SP_016034_20180629_02_T1",
+          "ndvi": 0.7003,
+          "ctrl_ndvi": 0.8871,
+          "delta_ndvi": -0.1868,
+          "lst_c": 34.7,
+          "ctrl_lst_c": 27.6,
+          "delta_lst_c": 7.1,
+          "sigma_t": 0.802,
+          "ctrl_sigma_t": 0.466,
+          "n_px": 56
+        },
+        {
+          "year": 2019,
+          "n_scenes": 2,
+          "rep_date": "2019-07-02",
+          "rep_item": "LC08_L2SP_016034_20190702_02_T1",
+          "ndvi": 0.7258,
+          "ctrl_ndvi": 0.8619,
+          "delta_ndvi": -0.1361,
+          "lst_c": 32.98,
+          "ctrl_lst_c": 28.81,
+          "delta_lst_c": 4.17,
+          "sigma_t": 0.513,
+          "ctrl_sigma_t": 0.489,
+          "n_px": 56
+        },
+        {
+          "year": 2020,
+          "n_scenes": 3,
+          "rep_date": "2020-07-04",
+          "rep_item": "LC08_L2SP_016034_20200704_02_T1",
+          "ndvi": 0.7658,
+          "ctrl_ndvi": 0.8731,
+          "delta_ndvi": -0.1261,
+          "lst_c": 38.11,
+          "ctrl_lst_c": 33.11,
+          "delta_lst_c": 5.0,
+          "sigma_t": 0.383,
+          "ctrl_sigma_t": 0.515,
+          "n_px": 56
+        },
+        {
+          "year": 2021,
+          "n_scenes": 4,
+          "rep_date": "2021-07-07",
+          "rep_item": "LC08_L2SP_016034_20210707_02_T1",
+          "ndvi": 0.8015,
+          "ctrl_ndvi": 0.8772,
+          "delta_ndvi": -0.0726,
+          "lst_c": 35.79,
+          "ctrl_lst_c": 32.1,
+          "delta_lst_c": 2.96,
+          "sigma_t": 0.261,
+          "ctrl_sigma_t": 0.438,
+          "n_px": 56
+        },
+        {
+          "year": 2022,
+          "n_scenes": 3,
+          "rep_date": "2022-07-18",
+          "rep_item": "LC09_L2SP_016034_20220718_02_T1",
+          "ndvi": 0.8286,
+          "ctrl_ndvi": 0.8805,
+          "delta_ndvi": -0.0343,
+          "lst_c": 31.56,
+          "ctrl_lst_c": 29.45,
+          "delta_lst_c": 2.11,
+          "sigma_t": 0.294,
+          "ctrl_sigma_t": 0.432,
+          "n_px": 56
+        },
+        {
+          "year": 2023,
+          "n_scenes": 3,
+          "rep_date": "2023-07-29",
+          "rep_item": "LC08_L2SP_016034_20230729_02_T1",
+          "ndvi": 0.8547,
+          "ctrl_ndvi": 0.9004,
+          "delta_ndvi": -0.0459,
+          "lst_c": 30.62,
+          "ctrl_lst_c": 30.49,
+          "delta_lst_c": 1.32,
+          "sigma_t": 0.161,
+          "ctrl_sigma_t": 0.444,
+          "n_px": 63
+        },
+        {
+          "year": 2024,
+          "n_scenes": 3,
+          "rep_date": "2024-07-15",
+          "rep_item": "LC08_L2SP_016034_20240715_02_T1",
+          "ndvi": 0.8659,
+          "ctrl_ndvi": 0.8984,
+          "delta_ndvi": -0.0325,
+          "lst_c": 34.84,
+          "ctrl_lst_c": 33.53,
+          "delta_lst_c": 1.31,
+          "sigma_t": 0.152,
+          "ctrl_sigma_t": 0.523,
+          "n_px": 63
+        },
+        {
+          "year": 2025,
+          "n_scenes": 3,
+          "rep_date": "2025-07-26",
+          "rep_item": "LC09_L2SP_016034_20250726_02_T1",
+          "ndvi": 0.8691,
+          "ctrl_ndvi": 0.8926,
+          "delta_ndvi": -0.0091,
+          "lst_c": 31.83,
+          "ctrl_lst_c": 32.27,
+          "delta_lst_c": -0.12,
+          "sigma_t": 0.145,
+          "ctrl_sigma_t": 0.493,
+          "n_px": 56
+        },
+        {
+          "year": 2026,
+          "n_scenes": 3,
+          "rep_date": "2026-07-05",
+          "rep_item": "LC08_L2SP_016034_20260705_02_T1",
+          "ndvi": 0.8488,
+          "ctrl_ndvi": 0.9033,
+          "delta_ndvi": -0.0522,
+          "lst_c": 30.43,
+          "ctrl_lst_c": 30.23,
+          "delta_lst_c": 0.99,
+          "sigma_t": 0.099,
+          "ctrl_sigma_t": 0.483,
+          "n_px": 54
+        }
+      ]
+    },
+    "farmington_turf": {
+      "id": "farmington_turf",
+      "regime": "irrigated_turf",
+      "name": "Irrigated Turfgrass (Farmington Fairways)",
+      "short": "Irrigated turfgrass (Farmington)",
+      "county": "Albemarle County (Charlottesville)",
+      "cut_year": null,
+      "regen_type": "Subsidized arrested-succession turf (irrigated)",
+      "lat": 38.056,
+      "lon": -78.5393,
+      "half_m": 75,
+      "ctrl_lat": 38.0672,
+      "ctrl_lon": -78.5472,
+      "ctrl_name": "Adjacent mature hardwood forest (Ivy/Farmington)",
+      "annual": [
+        {
+          "year": 2013,
+          "n_scenes": 3,
+          "rep_date": "2013-07-17",
+          "rep_item": "LC08_L2SP_016033_20130717_02_T1",
+          "ndvi": 0.7941,
+          "ctrl_ndvi": 0.8935,
+          "delta_ndvi": -0.0846,
+          "lst_c": 34.5,
+          "ctrl_lst_c": 28.85,
+          "delta_lst_c": 5.78,
+          "sigma_t": 0.263,
+          "ctrl_sigma_t": 0.096,
+          "n_px": 36
+        },
+        {
+          "year": 2014,
+          "n_scenes": 4,
+          "rep_date": "2014-07-04",
+          "rep_item": "LC08_L2SP_016033_20140704_02_T1",
+          "ndvi": 0.7943,
+          "ctrl_ndvi": 0.8933,
+          "delta_ndvi": -0.0984,
+          "lst_c": 32.72,
+          "ctrl_lst_c": 27.52,
+          "delta_lst_c": 4.89,
+          "sigma_t": 0.202,
+          "ctrl_sigma_t": 0.196,
+          "n_px": 42
+        },
+        {
+          "year": 2015,
+          "n_scenes": 3,
+          "rep_date": "2015-07-07",
+          "rep_item": "LC08_L2SP_016034_20150707_02_T1",
+          "ndvi": 0.7809,
+          "ctrl_ndvi": 0.8598,
+          "delta_ndvi": -0.0789,
+          "lst_c": 35.63,
+          "ctrl_lst_c": 30.13,
+          "delta_lst_c": 5.5,
+          "sigma_t": 0.498,
+          "ctrl_sigma_t": 0.133,
+          "n_px": 35
+        },
+        {
+          "year": 2016,
+          "n_scenes": 4,
+          "rep_date": "2016-07-25",
+          "rep_item": "LC08_L2SP_016033_20160725_02_T1",
+          "ndvi": 0.7723,
+          "ctrl_ndvi": 0.8688,
+          "delta_ndvi": -0.0956,
+          "lst_c": 34.62,
+          "ctrl_lst_c": 29.86,
+          "delta_lst_c": 4.75,
+          "sigma_t": 0.319,
+          "ctrl_sigma_t": 0.188,
+          "n_px": 35
+        },
+        {
+          "year": 2017,
+          "n_scenes": 4,
+          "rep_date": "2017-08-13",
+          "rep_item": "LC08_L2SP_016033_20170813_02_T1",
+          "ndvi": 0.7745,
+          "ctrl_ndvi": 0.8867,
+          "delta_ndvi": -0.1106,
+          "lst_c": 35.34,
+          "ctrl_lst_c": 30.0,
+          "delta_lst_c": 5.35,
+          "sigma_t": 0.355,
+          "ctrl_sigma_t": 0.205,
+          "n_px": 36
+        },
+        {
+          "year": 2018,
+          "n_scenes": 2,
+          "rep_date": "2018-06-29",
+          "rep_item": "LC08_L2SP_016033_20180629_02_T1",
+          "ndvi": 0.7966,
+          "ctrl_ndvi": 0.8609,
+          "delta_ndvi": -0.0644,
+          "lst_c": 31.01,
+          "ctrl_lst_c": 27.09,
+          "delta_lst_c": 3.92,
+          "sigma_t": 0.431,
+          "ctrl_sigma_t": 0.095,
+          "n_px": 30
+        },
+        {
+          "year": 2019,
+          "n_scenes": 2,
+          "rep_date": "2019-07-02",
+          "rep_item": "LC08_L2SP_016034_20190702_02_T1",
+          "ndvi": 0.7788,
+          "ctrl_ndvi": 0.8563,
+          "delta_ndvi": -0.0776,
+          "lst_c": 30.24,
+          "ctrl_lst_c": 24.79,
+          "delta_lst_c": 5.46,
+          "sigma_t": 0.304,
+          "ctrl_sigma_t": 0.255,
+          "n_px": 35
+        },
+        {
+          "year": 2020,
+          "n_scenes": 4,
+          "rep_date": "2020-07-04",
+          "rep_item": "LC08_L2SP_016034_20200704_02_T1",
+          "ndvi": 0.7794,
+          "ctrl_ndvi": 0.8704,
+          "delta_ndvi": -0.0943,
+          "lst_c": 36.14,
+          "ctrl_lst_c": 31.69,
+          "delta_lst_c": 5.61,
+          "sigma_t": 0.339,
+          "ctrl_sigma_t": 0.166,
+          "n_px": 35
+        },
+        {
+          "year": 2021,
+          "n_scenes": 4,
+          "rep_date": "2021-08-24",
+          "rep_item": "LC08_L2SP_016034_20210824_02_T1",
+          "ndvi": 0.7722,
+          "ctrl_ndvi": 0.878,
+          "delta_ndvi": -0.1058,
+          "lst_c": 37.75,
+          "ctrl_lst_c": 32.57,
+          "delta_lst_c": 5.19,
+          "sigma_t": 0.41,
+          "ctrl_sigma_t": 0.166,
+          "n_px": 35
+        },
+        {
+          "year": 2022,
+          "n_scenes": 4,
+          "rep_date": "2022-07-18",
+          "rep_item": "LC09_L2SP_016034_20220718_02_T1",
+          "ndvi": 0.7863,
+          "ctrl_ndvi": 0.877,
+          "delta_ndvi": -0.0827,
+          "lst_c": 36.31,
+          "ctrl_lst_c": 29.96,
+          "delta_lst_c": 6.54,
+          "sigma_t": 0.338,
+          "ctrl_sigma_t": 0.157,
+          "n_px": 35
+        },
+        {
+          "year": 2023,
+          "n_scenes": 3,
+          "rep_date": "2023-07-29",
+          "rep_item": "LC08_L2SP_016034_20230729_02_T1",
+          "ndvi": 0.7897,
+          "ctrl_ndvi": 0.878,
+          "delta_ndvi": -0.0883,
+          "lst_c": 35.2,
+          "ctrl_lst_c": 31.46,
+          "delta_lst_c": 4.46,
+          "sigma_t": 0.402,
+          "ctrl_sigma_t": 0.127,
+          "n_px": 42
+        },
+        {
+          "year": 2024,
+          "n_scenes": 4,
+          "rep_date": "2024-07-15",
+          "rep_item": "LC08_L2SP_016034_20240715_02_T1",
+          "ndvi": 0.7734,
+          "ctrl_ndvi": 0.8673,
+          "delta_ndvi": -0.0948,
+          "lst_c": 39.38,
+          "ctrl_lst_c": 35.16,
+          "delta_lst_c": 4.26,
+          "sigma_t": 0.349,
+          "ctrl_sigma_t": 0.331,
+          "n_px": 36
+        },
+        {
+          "year": 2025,
+          "n_scenes": 3,
+          "rep_date": "2025-08-27",
+          "rep_item": "LC09_L2SP_016034_20250827_02_T1",
+          "ndvi": 0.7798,
+          "ctrl_ndvi": 0.8462,
+          "delta_ndvi": -0.0662,
+          "lst_c": 41.18,
+          "ctrl_lst_c": 35.85,
+          "delta_lst_c": 5.34,
+          "sigma_t": 0.248,
+          "ctrl_sigma_t": 0.259,
+          "n_px": 35
+        },
+        {
+          "year": 2026,
+          "n_scenes": 3,
+          "rep_date": "2026-07-05",
+          "rep_item": "LC08_L2SP_016034_20260705_02_T1",
+          "ndvi": 0.8023,
+          "ctrl_ndvi": 0.8702,
+          "delta_ndvi": -0.0661,
+          "lst_c": 30.7,
+          "ctrl_lst_c": 27.6,
+          "delta_lst_c": 3.1,
+          "sigma_t": 0.317,
+          "ctrl_sigma_t": 0.369,
+          "n_px": 35
+        }
+      ]
+    }
+  },
+  "imagery": {
+    "dlst_scale_c": [
+      -3.0,
+      14.0
+    ],
+    "bboxes": {
+      "cumberland_regen": [
+        -78.248953,
+        37.501381,
+        -78.207047,
+        37.534619
+      ],
+      "appomattox_regen": [
+        -78.724156,
+        37.317626,
+        -78.682354,
+        37.350864
+      ],
+      "morven_pasture": [
+        -78.503969,
+        37.948433,
+        -78.459531,
+        37.983467
+      ],
+      "farmington_turf": [
+        -78.565498,
+        38.044083,
+        -78.521002,
+        38.079117
+      ]
+    },
+    "frames": {
+      "cumberland_regen": {
+        "2013": {
+          "rgb": "cumberland_regen_2013_rgb.png",
+          "thm": "cumberland_regen_2013_thm.png"
+        },
+        "2014": {
+          "rgb": "cumberland_regen_2014_rgb.png",
+          "thm": "cumberland_regen_2014_thm.png"
+        },
+        "2015": {
+          "rgb": "cumberland_regen_2015_rgb.png",
+          "thm": "cumberland_regen_2015_thm.png"
+        },
+        "2016": {
+          "rgb": "cumberland_regen_2016_rgb.png",
+          "thm": "cumberland_regen_2016_thm.png"
+        },
+        "2017": {
+          "rgb": "cumberland_regen_2017_rgb.png",
+          "thm": "cumberland_regen_2017_thm.png"
+        },
+        "2018": {
+          "rgb": "cumberland_regen_2018_rgb.png",
+          "thm": "cumberland_regen_2018_thm.png"
+        },
+        "2019": {
+          "rgb": "cumberland_regen_2019_rgb.png",
+          "thm": "cumberland_regen_2019_thm.png"
+        },
+        "2020": {
+          "rgb": "cumberland_regen_2020_rgb.png",
+          "thm": "cumberland_regen_2020_thm.png"
+        },
+        "2021": {
+          "rgb": "cumberland_regen_2021_rgb.png",
+          "thm": "cumberland_regen_2021_thm.png"
+        },
+        "2022": {
+          "rgb": "cumberland_regen_2022_rgb.png",
+          "thm": "cumberland_regen_2022_thm.png"
+        },
+        "2023": {
+          "rgb": "cumberland_regen_2023_rgb.png",
+          "thm": "cumberland_regen_2023_thm.png"
+        },
+        "2024": {
+          "rgb": "cumberland_regen_2024_rgb.png",
+          "thm": "cumberland_regen_2024_thm.png"
+        },
+        "2025": {
+          "rgb": "cumberland_regen_2025_rgb.png",
+          "thm": "cumberland_regen_2025_thm.png"
+        },
+        "2026": {
+          "rgb": "cumberland_regen_2026_rgb.png",
+          "thm": "cumberland_regen_2026_thm.png"
+        }
+      },
+      "appomattox_regen": {
+        "2013": {
+          "rgb": "appomattox_regen_2013_rgb.png",
+          "thm": "appomattox_regen_2013_thm.png"
+        },
+        "2014": {
+          "rgb": "appomattox_regen_2014_rgb.png",
+          "thm": "appomattox_regen_2014_thm.png"
+        },
+        "2015": {
+          "rgb": "appomattox_regen_2015_rgb.png",
+          "thm": "appomattox_regen_2015_thm.png"
+        },
+        "2016": {
+          "rgb": "appomattox_regen_2016_rgb.png",
+          "thm": "appomattox_regen_2016_thm.png"
+        },
+        "2017": {
+          "rgb": "appomattox_regen_2017_rgb.png",
+          "thm": "appomattox_regen_2017_thm.png"
+        },
+        "2018": {
+          "rgb": "appomattox_regen_2018_rgb.png",
+          "thm": "appomattox_regen_2018_thm.png"
+        },
+        "2019": {
+          "rgb": "appomattox_regen_2019_rgb.png",
+          "thm": "appomattox_regen_2019_thm.png"
+        },
+        "2020": {
+          "rgb": "appomattox_regen_2020_rgb.png",
+          "thm": "appomattox_regen_2020_thm.png"
+        },
+        "2021": {
+          "rgb": "appomattox_regen_2021_rgb.png",
+          "thm": "appomattox_regen_2021_thm.png"
+        },
+        "2022": {
+          "rgb": "appomattox_regen_2022_rgb.png",
+          "thm": "appomattox_regen_2022_thm.png"
+        },
+        "2023": {
+          "rgb": "appomattox_regen_2023_rgb.png",
+          "thm": "appomattox_regen_2023_thm.png"
+        },
+        "2024": {
+          "rgb": "appomattox_regen_2024_rgb.png",
+          "thm": "appomattox_regen_2024_thm.png"
+        },
+        "2025": {
+          "rgb": "appomattox_regen_2025_rgb.png",
+          "thm": "appomattox_regen_2025_thm.png"
+        },
+        "2026": {
+          "rgb": "appomattox_regen_2026_rgb.png",
+          "thm": "appomattox_regen_2026_thm.png"
+        }
+      },
+      "morven_pasture": {
+        "2014": {
+          "rgb": "morven_pasture_2014_rgb.png",
+          "thm": "morven_pasture_2014_thm.png"
+        },
+        "2017": {
+          "rgb": "morven_pasture_2017_rgb.png",
+          "thm": "morven_pasture_2017_thm.png"
+        },
+        "2018": {
+          "rgb": "morven_pasture_2018_rgb.png",
+          "thm": "morven_pasture_2018_thm.png"
+        },
+        "2021": {
+          "rgb": "morven_pasture_2021_rgb.png",
+          "thm": "morven_pasture_2021_thm.png"
+        },
+        "2024": {
+          "rgb": "morven_pasture_2024_rgb.png",
+          "thm": "morven_pasture_2024_thm.png"
+        },
+        "2026": {
+          "rgb": "morven_pasture_2026_rgb.png",
+          "thm": "morven_pasture_2026_thm.png"
+        }
+      },
+      "farmington_turf": {
+        "2014": {
+          "rgb": "farmington_turf_2014_rgb.png",
+          "thm": "farmington_turf_2014_thm.png"
+        },
+        "2017": {
+          "rgb": "farmington_turf_2017_rgb.png",
+          "thm": "farmington_turf_2017_thm.png"
+        },
+        "2018": {
+          "rgb": "farmington_turf_2018_rgb.png",
+          "thm": "farmington_turf_2018_thm.png"
+        },
+        "2021": {
+          "rgb": "farmington_turf_2021_rgb.png",
+          "thm": "farmington_turf_2021_thm.png"
+        },
+        "2024": {
+          "rgb": "farmington_turf_2024_rgb.png",
+          "thm": "farmington_turf_2024_thm.png"
+        },
+        "2026": {
+          "rgb": "farmington_turf_2026_rgb.png",
+          "thm": "farmington_turf_2026_thm.png"
+        }
+      }
+    }
+  }
+}
